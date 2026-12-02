@@ -1,0 +1,12 @@
+# The local stack (D-20): docker compose on the user's PC, the app at http://localhost:8480.
+database:
+  # The database container's name on the compose network.
+  host: postgres
+identity:
+  localOwner: true
+ai:
+  # Auto: the first of anthropic, openai, gemini whose key file is in the secrets folder (README,
+  # "AI gateway"); without one, AI features answer AI_NOT_CONFIGURED and everything else works.
+  provider: ""
+browserUrl: http://browser:3000
+userSecretsDir: /run/secrets

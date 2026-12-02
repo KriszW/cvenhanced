@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- Synthetic test page: a career page whose listing is only in schema.org JSON-LD (inside @graph, escaped HTML description). All content is fictional. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Open role – Copperleaf Studio</title>
+    <link rel="canonical" href="http://localhost:8484/careers/jsonld-only.html" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "WebSite", "name": "Copperleaf Studio" },
+          {
+            "@type": ["JobPosting"],
+            "title": "QA Engineer",
+            "hiringOrganization": "Copperleaf Studio",
+            "datePosted": "2026-11-20T09:00:00+01:00",
+            "validThrough": "2026-12-20",
+            "employmentType": ["FULL_TIME", "CONTRACTOR"],
+            "jobLocationType": "TELECOMMUTE",
+            "applicantLocationRequirements": { "@type": "Country", "name": "Hungary" },
+            "baseSalary": { "@type": "MonetaryAmount", "currency": "HUF", "value": { "@type": "QuantitativeValue", "minValue": 900000, "maxValue": 1200000, "unitText": "MONTH" } },
+            "description": "&lt;p&gt;Copperleaf Studio makes games for museums.&lt;/p&gt;&lt;h3&gt;Your tasks&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Write test plans for new exhibits.&lt;/li&gt;&lt;li&gt;Automate regression tests.&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Requirements&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Two years in software testing.&lt;/li&gt;&lt;li&gt;Patience with touch screens.&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Benefits&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Free museum entry.&lt;/li&gt;&lt;/ul&gt;"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <p>Loading…</p>
+  </body>
+</html>

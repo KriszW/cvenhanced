@@ -1,0 +1,143 @@
+{
+  "nav": {
+    "title": "Import CV"
+  },
+  "title": "Import a CV",
+  "intro": "Start from the CV you already have: a PDF, a Word document (DOCX) or a JSON Resume file of up to 10 MB. Nothing in your CV changes until you have reviewed the result and applied it.",
+  "privacy": "The text of a PDF or DOCX is sent to the configured AI provider, which arranges it into the sections of a CV. The file is kept for 7 days and then deleted; the result stays here.",
+  "upload": {
+    "title": "Upload a file",
+    "label": "CV file",
+    "description": "PDF, DOCX or JSON Resume, at most 10 MB",
+    "submit": "Upload and read",
+    "tooLarge": "The file is larger than 10 MB.",
+    "required": "Choose a file first.",
+    "clear": "Remove the chosen file"
+  },
+  "list": {
+    "title": "Earlier imports",
+    "label": "Earlier imports",
+    "empty": "No imports yet.",
+    "uploaded": "Uploaded {{time}}",
+    "sent": "Sent by the browser extension {{time}}",
+    "flags_one": "{{count}} note",
+    "flags_other": "{{count}} notes"
+  },
+  "format": {
+    "pdf": "PDF",
+    "docx": "DOCX",
+    "json_resume": "JSON Resume",
+    "linkedin_profile": "From LinkedIn profile"
+  },
+  "status": {
+    "pending": "Reading",
+    "ready": "Ready to review",
+    "failed": "Failed",
+    "applied": "Applied",
+    "discarded": "Discarded"
+  },
+  "ai": {
+    "notConfiguredTitle": "AI is not set up",
+    "aboutHint": "A PDF or DOCX needs AI to be read. A JSON Resume file works without it.",
+    "openAbout": "How to set up AI"
+  },
+  "back": "All imports",
+  "pending": {
+    "title": "Reading your CV…",
+    "body": "The text is being arranged into the sections of a CV. This usually takes less than a minute; you can leave this page and come back."
+  },
+  "failed": {
+    "title": "The CV could not be read",
+    "again": "Upload another file"
+  },
+  "closed": {
+    "applied": "This import was applied to your CV {{time}}.",
+    "discarded": "This import was discarded {{time}}.",
+    "openEditor": "Open the CV editor"
+  },
+  "review": {
+    "title": "Review the import",
+    "file": "{{name}} · {{format}} · {{size}}",
+    "profileFile": "{{name}} · read by the browser extension",
+    "stats": "{{words}} words in {{lines}} lines read",
+    "statsPages": "{{pages}} pages, {{words}} words read",
+    "truncated": "The text was longer than the AI reads; the end was left out.",
+    "fileDeleted": "The uploaded file has been deleted; the result stays.",
+    "draft": "Imported",
+    "current": "Your CV now",
+    "currentSample": "Your CV now: the sample, nothing saved yet",
+    "tabsLabel": "Imported and current CV",
+    "modeLabel": "How to apply it",
+    "replace": "Replace my CV",
+    "replaceDescription": "The imported CV becomes your CV. Your template, colours and photo stay. The CV you have now is kept in its history, so you can restore it.",
+    "merge": "Add what is new",
+    "mergeDescription": "Only entries your CV does not have yet are added, and empty personal details are filled in. Nothing you have changes.",
+    "duplicates_one": "{{count}} entry is already in your CV: adding what is new leaves it out.",
+    "duplicates_other": "{{count}} entries are already in your CV: adding what is new leaves them out.",
+    "apply": "Apply to my CV",
+    "discard": "Discard",
+    "discarded": "Import discarded",
+    "applied_one": "Your CV was updated: {{count}} entry added.",
+    "applied_other": "Your CV was updated: {{count}} entries added.",
+    "conflict": "Your CV was changed since this page loaded it. The current version is shown now; check it and apply again.",
+    "noName": "The import found no name. Replacing keeps the name your CV has."
+  },
+  "flags": {
+    "title": "Notes on the import",
+    "intro": "The AI may not invent anything: what your file does not contain was left out. Check the rest.",
+    "introProfile": "Nothing is made up: what could not be read from your profile was left out, and what needs a look is marked. Check the rest.",
+    "none": "Nothing was left out or needs checking.",
+    "dropped": "Left out",
+    "kept": "Check",
+    "value": "“{{value}}”",
+    "where": "In {{section}}",
+    "codes": {
+      "organisation_not_found": "An employer, school or organisation your file does not name",
+      "date_not_found": "A date your file does not have",
+      "date_month_unverified": "The month of this date is not in your file: check it",
+      "number_not_found": "A number your file does not have",
+      "contact_not_found": "Contact details your file does not have",
+      "name_not_found": "The name is not in your file: check it",
+      "invalid_value": "A value the CV cannot hold",
+      "level_mapped": "Language level converted: check it",
+      "text_shortened": "Text shortened to fit: check it",
+      "limit_exceeded": "More entries than the CV holds",
+      "not_imported": "Not imported: the CV has no place for it",
+      "not_in_text": "Not in your file"
+    }
+  },
+  "badges": {
+    "duplicate": "Already in your CV",
+    "check": "Check this"
+  },
+  "sections": {
+    "basics": "Personal details",
+    "summary": "Summary",
+    "work": "Experience",
+    "education": "Education",
+    "skills": "Skills",
+    "projects": "Projects",
+    "certifications": "Certifications",
+    "languages": "Languages",
+    "awards": "Awards",
+    "publications": "Publications",
+    "volunteer": "Volunteering",
+    "interests": "Interests",
+    "references": "References",
+    "custom": "Other sections"
+  },
+  "outline": {
+    "empty": "Empty",
+    "period": "{{from}} – {{to}}",
+    "now": "now",
+    "fluency": {
+      "A1": "A1",
+      "A2": "A2",
+      "B1": "B1",
+      "B2": "B2",
+      "C1": "C1",
+      "C2": "C2",
+      "native": "native"
+    }
+  }
+}

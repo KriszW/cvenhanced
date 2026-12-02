@@ -1,0 +1,42 @@
+{
+  "sections": {
+    "summary": "Profil",
+    "work": "Berufserfahrung",
+    "education": "Ausbildung",
+    "skills": "Kenntnisse",
+    "projects": "Projekte",
+    "certifications": "Zertifikate",
+    "languages": "Sprachen",
+    "awards": "Auszeichnungen",
+    "publications": "Veröffentlichungen",
+    "volunteer": "Ehrenamt",
+    "interests": "Interessen"
+  },
+  "contact": "Kontakt",
+  "present": "heute",
+  "profiles": "Profile",
+  "courses": "Kurse",
+  "photo": "Foto von {name}",
+  "fluency": {
+    "A1": "Anfänger (A1)",
+    "A2": "Grundkenntnisse (A2)",
+    "B1": "Mittelstufe (B1)",
+    "B2": "Gute Kenntnisse (B2)",
+    "C1": "Fließend (C1)",
+    "C2": "Verhandlungssicher (C2)",
+    "native": "Muttersprache"
+  },
+  "employment_type": {
+    "full_time": "Vollzeit",
+    "part_time": "Teilzeit",
+    "contract": "Vertrag",
+    "freelance": "Freiberuflich",
+    "internship": "Praktikum",
+    "apprenticeship": "Ausbildung",
+    "temporary": "Befristet"
+  },
+  "document_title": "{name} - Lebenslauf",
+  "cover_letter": "Anschreiben",
+  "letter_title": "{name} - Anschreiben",
+  "letter_subject": "Bewerbung: {title}"
+}

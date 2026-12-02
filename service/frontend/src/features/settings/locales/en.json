@@ -1,0 +1,87 @@
+{
+  "nav": {
+    "title": "Settings"
+  },
+  "title": "Settings",
+  "profile": {
+    "title": "Profile",
+    "description": "Your name and the language of the interface.",
+    "displayName": "Display name",
+    "displayNameDescription": "Shown in the app; up to 100 characters.",
+    "displayNameRequired": "Enter a name.",
+    "language": "Interface language",
+    "languages": {
+      "en": "English",
+      "hu": "Magyar",
+      "de": "Deutsch"
+    },
+    "save": "Save profile",
+    "saved": "Profile saved."
+  },
+  "discovery": {
+    "title": "Job discovery & alerts",
+    "description": "Manage your search profile, active job board sources, and Discord alert rules.",
+    "discover": "Browse discovered jobs",
+    "searchProfile": "Search profile",
+    "sources": "Job sources",
+    "alerts": "Alerts & Discord"
+  },
+  "reminders": {
+    "title": "Reminders",
+    "description": "Reminders about your job listings come to your inbox (the bell at the top). Nothing is sent anywhere else.",
+    "enabled": "Send me reminders",
+    "enabledDescription": "Switched off, no new reminders come; the inbox keeps the earlier ones.",
+    "deadline": "Before a listing's deadline",
+    "deadlineDescription": "For listings you saved but have not applied to yet. Choose up to {{max}}.",
+    "onTheDay": "On the day",
+    "daysBefore_one": "{{count}} day before",
+    "daysBefore_other": "{{count}} days before",
+    "followUp": "Remind me to follow up on an application",
+    "followUpDescription": "While the listing is still marked as applied.",
+    "followUpDays": "Days after applying",
+    "followUpRange": "Enter a whole number from {{min}} to {{max}}.",
+    "timeZone": "Time zone",
+    "timeZoneDescription": "Reminders come on the right day in this time zone.",
+    "noTimeZone": "No such time zone.",
+    "useBrowserZone": "Use this browser's time zone ({{zone}})",
+    "save": "Save reminders",
+    "saved": "Reminders saved."
+  },
+  "extension": {
+    "title": "Browser extension",
+    "description": "Pair the CVEnhanced extension with this app: give it the address below and a personal access token.",
+    "address": "Server address",
+    "addressDescription": "Enter this address in the extension’s settings.",
+    "copyAddress": "Copy address",
+    "addressCopied": "Address copied"
+  },
+  "tokens": {
+    "title": "Personal access tokens",
+    "description": "Each token lets one browser extension act for you. Revoke a token you no longer use.",
+    "list": "Your tokens",
+    "empty": "No tokens yet.",
+    "name": "Token name",
+    "namePlaceholder": "Chrome on my laptop",
+    "nameDescription": "Where you use it, so you recognise it later.",
+    "nameRequired": "Enter a name.",
+    "create": "Create token",
+    "prefix": "Starts with {{prefix}}",
+    "created": "Created {{date}}",
+    "lastUsed": "Last used {{date}}",
+    "neverUsed": "Never used",
+    "active": "Active",
+    "revoked": "Revoked {{date}}",
+    "revoke": "Revoke",
+    "revokeLabel": "Revoke “{{name}}”",
+    "revokeTitle": "Revoke this token?",
+    "revokeBody": "“{{name}}” stops working at once. An extension that uses it has to be paired again with a new token.",
+    "revokeConfirm": "Revoke token",
+    "revokeDone": "Token revoked.",
+    "createdTitle": "Your new token",
+    "createdWarning": "Copy the token now. It is shown only this once and can never be shown again.",
+    "createdTokenLabel": "Token for “{{name}}”",
+    "copyToken": "Copy token",
+    "tokenCopied": "Token copied",
+    "done": "I have copied it"
+  }
+}

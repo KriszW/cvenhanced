@@ -1,0 +1,126 @@
+{
+  "questions": [
+    {
+      "category": "technical",
+      "question": "How did you make the card payment API faster?",
+      "why_they_ask": "The team owns latency-sensitive payment services.",
+      "talking_points": [
+        {
+          "text": "Led the move of the card payment API to an event-driven design, cutting p95 latency by 40%.",
+          "evidence_item_ids": ["0193b3a4-6f3e-7c2a-9d1e-5b8f0c000001"]
+        },
+        {
+          "text": "Cut p95 latency by 60% in the first month.",
+          "evidence_item_ids": ["0193b3a4-6f3e-7c2a-9d1e-5b8f0c000001"]
+        }
+      ],
+      "answer_outline": "Situation: the card payment API was slow under load. Task: make it faster without downtime. Action: led the move to an event-driven design. Result: p95 latency down by 40%.",
+      "gap_requirement": null,
+      "gap_strategy": null
+    },
+    {
+      "category": "technical",
+      "question": "How do you run services on Kubernetes?",
+      "why_they_ask": "The listing asks for Kubernetes.",
+      "talking_points": [
+        {
+          "text": "Runs services on Kubernetes, with Terraform for the infrastructure.",
+          "evidence_item_ids": ["0193b3a4-6f3e-7c2a-9d1e-5b8f0c000006"]
+        }
+      ],
+      "answer_outline": null,
+      "gap_requirement": null,
+      "gap_strategy": null
+    },
+    {
+      "category": "behavioural",
+      "question": "Tell me about someone you mentored.",
+      "why_they_ask": "Senior engineers are expected to grow others.",
+      "talking_points": [
+        {
+          "text": "Mentored four engineers; two of them now lead teams.",
+          "evidence_item_ids": ["0193b3a4-6f3e-7c2a-9d1e-5b8f0c000001"]
+        }
+      ],
+      "answer_outline": "Situation: four engineers new to payments. Task: help them own services. Action: paired with them and reviewed their designs. Result: two of them now lead teams.",
+      "gap_requirement": null,
+      "gap_strategy": null
+    },
+    {
+      "category": "behavioural",
+      "question": "Tell me about a cost you cut.",
+      "why_they_ask": "They want to see that you weigh cost and value.",
+      "talking_points": [
+        {
+          "text": "Cut cloud costs by 25% by moving batch jobs to interruptible machines.",
+          "evidence_item_ids": ["0193b3a4-6f3e-7c2a-9d1e-5b8f0c000002"]
+        }
+      ],
+      "answer_outline": null,
+      "gap_requirement": null,
+      "gap_strategy": null
+    },
+    {
+      "category": "gap",
+      "question": "The team writes Rust. How would you get up to speed?",
+      "why_they_ask": "Your CV does not show Rust.",
+      "talking_points": [
+        {
+          "text": "Built the card payment API in Go on PostgreSQL and Kafka.",
+          "evidence_item_ids": ["0193b3a4-6f3e-7c2a-9d1e-5b8f0c000001"]
+        }
+      ],
+      "answer_outline": null,
+      "gap_requirement": "Rust",
+      "gap_strategy": "I have shipped Rust services. I have not used Rust in production; I have built the same kind of services in Go and would learn Rust on the job."
+    },
+    {
+      "category": "motivation",
+      "question": "Why do you want to join Example Systems Kft.?",
+      "why_they_ask": "They want to know what draws you to the role.",
+      "talking_points": [
+        {
+          "text": "Has built payment services for years at Example Payments Ltd.",
+          "evidence_item_ids": ["0193b3a4-6f3e-7c2a-9d1e-5b8f0c000001"]
+        }
+      ],
+      "answer_outline": null,
+      "gap_requirement": null,
+      "gap_strategy": null
+    },
+    {
+      "category": "company",
+      "question": "What do you know about our payment services?",
+      "why_they_ask": "Preparation shows interest.",
+      "talking_points": [],
+      "answer_outline": null,
+      "gap_requirement": null,
+      "gap_strategy": null
+    },
+    {
+      "category": "role",
+      "question": "Walk me through your CV.",
+      "why_they_ask": "A first impression of your path.",
+      "talking_points": [
+        {
+          "text": "Moved from route planning at Sample Logistics Kft. to card payments at Example Payments Ltd.",
+          "evidence_item_ids": ["0193b3a4-6f3e-7c2a-9d1e-5b8f0c000002", "0193b3a4-6f3e-7c2a-9d1e-5b8f0c000001"]
+        }
+      ],
+      "answer_outline": null,
+      "gap_requirement": null,
+      "gap_strategy": null
+    }
+  ],
+  "questions_to_ask_them": [
+    "What does a good first quarter look like in this role?",
+    "How is on-call shared in the team?",
+    "Which parts of the platform are written in Rust today?"
+  ],
+  "checklist": [
+    "Re-read the listing's requirements and responsibilities.",
+    "Prepare the latency story from Example Payments Ltd.",
+    "Prepare an honest answer about Rust.",
+    "Test the video call."
+  ]
+}

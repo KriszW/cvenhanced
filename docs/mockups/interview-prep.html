@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CVEnhanced: interview preparation (mockup)</title>
+<style>
+  /* Static mockup of the "Interview prep" tab (D-21: saved for review, not awaited). Colours mirror
+     service/frontend/src/theme.ts (brand teal, accent orange, dark scheme by default); in the app
+     every colour comes from the theme and every text from the message files. */
+  :root {
+    --brand-1: #c9f2ea; --brand-4: #3cc5ad; --brand-8: #067363;
+    --accent-1: #ffe8cc; --accent-4: #fdb766;
+    --body: #242424; --surface: #2e2e2e; --border: #424242; --text: #c9c9c9; --dimmed: #b8b8b8;
+    --red: #ff8787;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px; background: #121212; color: #e9e9e9; }
+  h1.page { font-size: 22px; margin: 0 0 4px; }
+  p.note { margin: 0 0 24px; color: #a0a0a0; max-width: 980px; }
+  .frames { display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 40px; }
+  .frame { border: 1px solid #555; border-radius: 12px; overflow: hidden; background: var(--body); color: var(--text); }
+  .frame-label { font-size: 13px; color: #a0a0a0; margin: 0 0 8px; }
+  .desktop { width: 1080px; }
+  .phone { width: 390px; }
+  .content { padding: 16px; }
+  .title { font-size: 24px; font-weight: 650; margin: 0 0 4px; color: #f0f0f0; }
+  .sub { font-size: 14px; color: var(--dimmed); margin: 0 0 12px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .spread { justify-content: space-between; }
+  .btn { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 8px; background: var(--brand-8); color: #fff; font-weight: 600; font-size: 14px; }
+  .btn.default { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+  .btn.light { background: #12342f; color: var(--brand-1); }
+  .btn.small { height: 26px; font-size: 12px; padding: 0 10px; }
+  .btn.off { opacity: .45; }
+  .card { border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+  .card h2 { font-size: 16px; margin: 0 0 8px; color: #f0f0f0; }
+  .card h3 { font-size: 18px; margin: 4px 0 8px; color: #f0f0f0; }
+  .badge { font-size: 11px; font-weight: 700; text-transform: uppercase; border-radius: 999px; padding: 2px 8px; display: inline-block; }
+  .b-ok { background: #12342f; color: var(--brand-1); }
+  .b-gap { background: #3a2a14; color: var(--accent-1); }
+  .tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); margin: 8px 0 12px; font-size: 14px; flex-wrap: wrap; }
+  .tabs span { padding: 8px 12px; }
+  .tabs .on { border-bottom: 2px solid var(--brand-4); color: #f0f0f0; font-weight: 600; }
+  .alert { border-radius: 8px; padding: 10px 12px; background: #1f2b1f; border: 1px solid #2f4a2f; font-size: 14px; margin-bottom: 10px; }
+  .alert.accent { background: #2f2414; border-color: #4a3a1f; }
+  .check { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; margin-right: 12px; }
+  .box { width: 16px; height: 16px; border: 1px solid var(--dimmed); border-radius: 4px; display: inline-block; }
+  .box.on { background: var(--brand-8); border-color: var(--brand-8); }
+  .field { border: 1px solid var(--border); border-radius: 8px; padding: 8px; background: var(--surface); font-size: 13px; margin: 4px 0 8px; min-height: 40px; }
+  .label { font-size: 13px; font-weight: 600; margin-top: 8px; }
+  .acc { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; }
+  .acc .head { padding: 10px 12px; font-weight: 600; font-size: 14px; display: flex; justify-content: space-between; }
+  .acc .body { padding: 0 12px 12px; font-size: 14px; }
+  ul.points { margin: 4px 0; padding-left: 18px; font-size: 14px; }
+  .ev { font-size: 12px; color: var(--dimmed); }
+  .status { font-size: 12px; color: var(--dimmed); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+</style>
+</head>
+<body>
+<h1 class="page">Interview preparation</h1>
+<p class="note">Mockup for review (D-21), built without waiting. A tab "Interview prep" on a tailoring's page: focus and
+number of questions → the background job writes the preparation (the page polls) → questions by category, each
+expandable, with talking points linked to the main CV's entries, outlines, honest gap framings and the owner's notes;
+practice mode; questions to ask; a checklist; PDF/DOCX. Without AI, a basic set built from the listing and the match.
+Fictional data only (D-24).</p>
+
+<div class="frames">
+  <div>
+    <p class="frame-label">1. Desktop: the tab, ready (one question expanded)</p>
+    <div class="frame desktop">
+      <div class="content">
+        <p class="title">Senior Go Engineer</p>
+        <p class="sub">Example Systems Kft. · English · ATS-classic</p>
+        <div class="tabs"><span>Tailored CV</span><span>Match</span><span>Compare with main CV</span><span>Cover letter</span><span class="on">Interview prep</span></div>
+        <div class="card">
+          <div class="row spread"><h2>Interview preparation</h2><span class="badge b-ok">Ready</span></div>
+          <p class="sub">Likely questions for this listing, what you can say from your main CV, and how to talk honestly about what your CV does not show.</p>
+          <div class="label">Focus on</div>
+          <div><span class="check"><span class="box"></span>The role</span><span class="check"><span class="box on"></span>Technical questions</span><span class="check"><span class="box"></span>Behavioural questions</span><span class="check"><span class="box"></span>Motivation</span><span class="check"><span class="box"></span>The company</span><span class="check"><span class="box"></span>Gaps in your CV</span></div>
+          <div class="row" style="margin-top:8px"><div><div class="label">Number of questions</div><div class="field" style="width:140px;min-height:0">12</div></div></div>
+          <span class="btn default">Prepare a new version</span>
+        </div>
+        <div class="card">
+          <div class="row spread"><div><h2>Questions</h2><span class="status">8 questions</span></div><span class="btn light">▶ Practice mode</span></div>
+          <div class="alert accent">2 AI suggestions were dropped to keep your answers truthful. <b>Show what and why</b></div>
+          <div class="row"><span class="btn">Download PDF</span><span class="btn default">Download DOCX</span></div>
+        </div>
+        <div class="card">
+          <h2>Technical questions</h2>
+          <div class="acc">
+            <div class="head"><span>How did you make the card payment API faster?</span><span>⌃</span></div>
+            <div class="body">
+              <div class="grid">
+                <div>
+                  <div class="label">Why they ask</div>
+                  <div>The team owns latency-sensitive payment services.</div>
+                  <div class="label">Talking points</div>
+                  <ul class="points"><li>Led the move of the card payment API to an event-driven design, cutting p95 latency by 40%.<br><span class="ev">From your CV: Senior Backend Engineer, Example Payments Ltd.</span></li></ul>
+                  <div class="label">Answer outline</div>
+                  <div>Situation: the card payment API was slow under load. Task: make it faster without downtime. Action: led the move to an event-driven design. Result: p95 latency down by 40%.</div>
+                </div>
+                <div>
+                  <div class="label">Your notes</div>
+                  <div class="field">Start with the 40% story, then the design.</div>
+                  <div class="label">Your answer</div>
+                  <div class="field" style="min-height:70px"></div>
+                  <div class="status">Saved</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="acc"><div class="head"><span>How do you run services on Kubernetes?</span><span>⌄</span></div></div>
+        </div>
+        <div class="card">
+          <h2>Gaps in your CV</h2>
+          <div class="acc">
+            <div class="head"><span>The team writes Rust. How would you get up to speed?</span><span>⌃</span></div>
+            <div class="body"><b>Missing requirement: Rust</b><div class="label">How to address it</div>I have not used Rust in production; I have built the same kind of services in Go and would learn Rust on the job.</div>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="card"><h2>Questions to ask them</h2><ul class="points"><li>What does a good first quarter look like in this role?</li><li>How is on-call shared in the team?</li></ul></div>
+          <div class="card"><h2>Checklist</h2><span class="status">Tick what you have done; it is saved with your notes.</span><div><span class="check"><span class="box on"></span>Re-read the listing's requirements and responsibilities.</span></div><div><span class="check"><span class="box"></span>Test the video call.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <p class="frame-label">2. Phone: practice mode (outline hidden until "Show")</p>
+    <div class="frame phone">
+      <div class="content">
+        <div class="tabs"><span>…</span><span class="on">Interview prep</span></div>
+        <div class="card">
+          <div class="row spread"><h2>Practice</h2><span class="btn default small">End practice</span></div>
+          <div class="row"><span class="status">Question 2 of 8</span><span class="badge b-ok">Technical questions</span></div>
+          <h3>How did you make the card payment API faster?</h3>
+          <p class="sub">Answer out loud first, then compare. The arrow keys move between questions.</p>
+          <span class="btn light">Show the outline</span>
+          <div class="label">Your notes</div><div class="field"></div>
+          <div class="label">Your answer</div><div class="field" style="min-height:70px"></div>
+          <div class="row spread" style="margin-top:8px"><span class="btn default">← Previous question</span><span class="btn">Next question →</span></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="frame-label" style="margin-top:24px">3. Phone: without AI, the basic set</p>
+    <div class="frame phone">
+      <div class="content">
+        <div class="alert accent"><b>AI is not set up</b><br>No AI provider is configured. Tailoring needs an AI provider. The About page says how to add a key.</div>
+        <div class="card"><div class="row spread"><h2>A basic preparation without AI</h2><span class="btn light small">▶ Practice mode</span></div>
+          <p class="sub">These questions come from the listing's requirements and your match.</p></div>
+        <div class="card"><h2>Technical questions</h2>
+          <div class="acc"><div class="head"><span>Tell me about your experience with Go and PostgreSQL in production.</span><span>⌃</span></div>
+            <div class="body"><div class="label">Talking points</div><ul class="points"><li>Senior Backend Engineer, Example Payments Ltd.</li></ul><div class="label">Tip</div>Pick one of these entries and tell it as situation, task, action and result.</div></div>
+        </div>
+        <div class="card"><h2>Gaps in your CV</h2><div class="acc"><div class="head"><span>The role asks for Rust. How would you handle that?</span><span>⌄</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

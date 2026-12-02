@@ -1,0 +1,16 @@
+{
+  "is_job_listing": true,
+  "confidence": 0.93,
+  "title": "Junior Platform Engineer",
+  "company": "Példa Felhő Kft.",
+  "location": "Szeged",
+  "employment_type": "full_time",
+  "workplace_type": "hybrid",
+  "salary_text": null,
+  "requirements": ["2+ years with Linux servers", "Basic Terraform knowledge", "A driving licence"],
+  "nice_to_have": ["Experience with Grafana"],
+  "responsibilities": ["Keep our build servers running"],
+  "benefits": ["Free language courses"],
+  "extra_info": [{ "label": "Application deadline", "value": "2027-01-31" }],
+  "language": "en"
+}

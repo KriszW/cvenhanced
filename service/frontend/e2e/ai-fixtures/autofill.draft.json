@@ -1,0 +1,11 @@
+{
+  "answers": [
+    {
+      "id": "q1",
+      "answer": "I want to build calm, reliable payment services in Go.",
+      "option_ids": [],
+      "checked": null,
+      "confidence": 0.8
+    }
+  ]
+}

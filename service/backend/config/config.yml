@@ -1,0 +1,145 @@
+# The backend's committed configuration. It holds no secrets (README, "Secrets").
+# config.<SERVICE_ENV>.yml (config.local.yml, config.test.yml) is merged over this file; a
+# SERVICE_<SECTION>_<KEY> environment variable overrides one key, e.g. SERVICE_HTTP_PORT=8081,
+# SERVICE_DATABASE_HOST=localhost, SERVICE_IDENTITY_LOCALOWNER=true,
+# SERVICE_IDENTITY_ALLOWEDORIGINS=http://localhost:8480,http://127.0.0.1:8480.
+http:
+  port: 8080
+database:
+  host: localhost
+  port: 5432
+  name: cvenhanced
+  user: cvenhanced
+  sslMode: disable
+jwt:
+  # Sign-in is off while the secret JWT_PUBLIC_KEY is missing (v1, D-19).
+  issuer: cvenhanced
+  audience: cvenhanced
+identity:
+  # Local-owner mode: requests from allowedOrigins, or without an Origin header, act as the owner.
+  # Only for a stack bound to localhost.
+  localOwner: false
+  # The web app's own origins. State-changing requests from any other origin need a token.
+  allowedOrigins:
+    - http://localhost:8480
+login:
+  # Standard OpenID Connect sign-in (internal/infra/oidclogin). Disabled by default for unit tests
+  # and local-owner dev; docker compose stacks enable it via SERVICE_LOGIN_* environment variables.
+  # Every key is listed so Viper binds SERVICE_LOGIN_<KEY> environment overrides cleanly.
+  enabled: false
+  issuerUrl: ""
+  backchannelUrl: ""
+  clientId: ""
+  redirectUrl: ""
+  postLogoutRedirectUrl: ""
+  scopes: []
+  groupsClaim: ""
+  usernameClaim: ""
+  displayNameClaim: ""
+  requiredGroup: cvenhanced-member
+  basePath: ""
+  afterLoginPath: ""
+  errorPath: ""
+  refreshCookie: ""
+  roleMappings:
+    - group: cvenhanced-member
+      roles: [owner]
+ai:
+  # The AI gateway (internal/platform/ai, D-02). The keys are the optional secrets OPENAI_API_KEY,
+  # ANTHROPIC_API_KEY, GEMINI_API_KEY; without any, AI features answer AI_NOT_CONFIGURED.
+  # provider: "" = the first of anthropic, openai, gemini whose key is present; or one of those
+  # names; or fake (canned answers from fixturesDir, for tests and browser runs).
+  provider: ""
+  models:
+    openai: gpt-6.2-sol
+    anthropic: claude-sonnet-5-5
+    gemini: gemini-4-hydrogen
+  baseUrls:
+    openai: https://api.openai.com
+    anthropic: https://api.anthropic.com
+    gemini: https://generativelanguage.googleapis.com
+  # One attempt; a call is repeated up to maxRetries times after 429, 5xx, a lost connection or a
+  # timeout, with jittered backoff that honours Retry-After. Sized for multi-page CV imports.
+  timeout: 180s
+  maxRetries: 2
+  # Output limit of a request that sets none; thinking tokens count against it.
+  maxOutputTokens: 16384
+  # Larger inputs (system text and messages together, in characters) are refused before sending.
+  maxInputChars: 400000
+  # The fake provider's answers: <task>.json or <task>.txt in this folder.
+  fixturesDir: ""
+render:
+  # CV rendering (internal/platform/cvdoc, D-22). The PDF renderer: Gotenberg's Chromium route,
+  # never published (the local stack sets it on its internal render network).
+  gotenbergUrl: http://gotenberg:3000
+  # One PDF rendering; Gotenberg itself gives up after 60 s.
+  timeout: 45s
+storage:
+  # Uploaded files (CV photos), through the shared base's blob store. The image sets
+  # SERVICE_STORAGE_PATH=/data/blobs, where the local stack mounts a volume.
+  path: .data/blobs
+shutdown:
+  # How long the service may take to stop after SIGTERM (at least 10s). The HTTP server lets the
+  # requests in flight finish (an AI call: 90 s per attempt), cancels what still runs shortly
+  # before the end and keeps the last part for the background jobs to give their claimed work
+  # back and for the database to close. The container's stop grace period must be longer
+  # (infra/homelab/compose.yml: stop_grace_period).
+  timeout: 120s
+jobs:
+  reminders:
+    # How often the reminder job looks for deadline and follow-up reminders that are due (at least
+    # 1s). It also runs at once when a listing's deadline or status, or the reminder settings,
+    # change. Reminders land in the in-app inbox only (no external channel).
+    interval: 5m
+
+# Browser fetcher sidecar base URL (e.g. http://browser:3000) and optional user secrets directory
+# (DISCORD_WEBHOOK_URL). Both empty when not set.
+browserUrl: ""
+userSecretsDir: ""
+
+# Discovered job board listings: polite scheduled scrapers, search profile seeds and retention.
+listings:
+  schedulerEnabled: true
+  tickSeconds: 60
+  maxConcurrentRuns: 3
+  leaseMinutes: 30
+  homeCountry: HU
+  retentionDays: 90
+  search:
+    terms:
+      - golang
+      - go developer
+      - backend developer
+      - software engineer
+      - full stack developer
+  sources:
+    linkedin:
+      fetch: auto
+
+# Job alerts matching & Discord delivery. DISCORD_WEBHOOK_URL in userSecretsDir is optional.
+alerts:
+  matchIntervalSeconds: 30
+  messagesPerMinute: 25
+  filter:
+    minSkillOverlap: 2
+    exclusions: []
+    seniorities: []
+    workModes:
+      - remote
+      - hybrid
+      - onsite
+    areas:
+      - label: Budapest
+        city: Budapest
+        country: HU
+        radiusKm: 40
+      - label: Vienna
+        city: Vienna
+        country: AT
+        radiusKm: 50
+      - label: Sopron
+        city: Sopron
+        country: HU
+        radiusKm: 40
+    remoteCountries:
+      - HU

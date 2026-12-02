@@ -1,0 +1,128 @@
+{
+  "nav": {
+    "title": "Források"
+  },
+  "title": "Források",
+  "description": "Ahol a CVEnhanced állásokat keres: az egyes források állapota, legutóbbi futásai és ütemezése.",
+  "loading": "Források betöltése…",
+  "empty": "Még nincs regisztrált forrás.",
+  "listLabel": "Források",
+  "newTab": "(új lapon nyílik meg)",
+  "summary": {
+    "label": "Források állapota",
+    "on": "Bekapcsolva",
+    "ofTotal": "{{on}} / {{total}}",
+    "ok": "Egészséges",
+    "attention": "Figyelmet igényel",
+    "recent": "Állás, elmúlt 72 óra"
+  },
+  "health": {
+    "off": "Kikapcsolva",
+    "running": "Fut",
+    "none": "Még nem futott",
+    "ok": "Egészséges",
+    "partial": "Részben működik",
+    "failed": "Sikertelen",
+    "blocked": "Blokkolva"
+  },
+  "card": {
+    "enabled": "Hirdetések gyűjtése",
+    "enabledLabel": "Hirdetések gyűjtése innen: {{name}}",
+    "on": "Bekapcsolva",
+    "off": "Kikapcsolva",
+    "recent_one": "{{count}} hirdetés az elmúlt 72 órában",
+    "recent_other": "{{count}} hirdetés az elmúlt 72 órában",
+    "nextRun": "Következő futás: {{when}}",
+    "nextRunDue": "Következő futás: most esedékes",
+    "terms": "A forrás feltételei",
+    "search": {
+      "role_one": "Az első {{searched}} / {{count}} munkakört keresi",
+      "role_other": "Az első {{searched}} / {{count}} munkakört keresi",
+      "skill_one": "Az első {{searched}} / {{count}} készséget keresi",
+      "skill_other": "Az első {{searched}} / {{count}} készséget keresi",
+      "term_one": "Az első {{searched}} / {{count}} keresési kifejezést keresi",
+      "term_other": "Az első {{searched}} / {{count}} keresési kifejezést keresi"
+    }
+  },
+  "every": {
+    "minutes_one": "percenként",
+    "minutes_other": "{{count}} percenként",
+    "hours_one": "óránként",
+    "hours_other": "{{count}} óránként"
+  },
+  "interval": {
+    "label": "Gyakoriság (perc)",
+    "hint": "Legalább {{min}} perc, ahogy a forrás feltételei előírják.",
+    "current": "Gyakoriság: {{every}}.",
+    "tooShort": "Legalább {{min}} perc.",
+    "tooLong": "Legfeljebb {{max}} perc.",
+    "save": "Mentés",
+    "saved": "Időköz mentve."
+  },
+  "lastRun": {
+    "title": "Utolsó futás",
+    "none": "Még nem volt futás.",
+    "running": "Éppen fut…",
+    "started": "Indult: {{when}}",
+    "duration": "időtartam: {{duration}}",
+    "counts": "{{fetched}} beolvasva, {{kept}} megtartva, {{new}} új, {{updated}} frissítve, {{merged}} összevonva",
+    "dropped": "{{tooOld}} túl régi, {{parseFailed}} olvashatatlan",
+    "reason": "Ok: {{reason}}"
+  },
+  "outcome": {
+    "ok": "Rendben",
+    "partial": "Részleges",
+    "failed": "Sikertelen",
+    "blocked": "Blokkolva",
+    "running": "Fut"
+  },
+  "trigger": {
+    "scheduled": "Ütemezett",
+    "manual": "Futtatás most"
+  },
+  "errorCode": {
+    "http_403": "Az oldal megtagadta a hozzáférést (HTTP 403).",
+    "http_404": "Az oldal nem található (HTTP 404).",
+    "http_429": "Az oldal lassítást kért (HTTP 429).",
+    "http_999": "Az oldal megtagadta az automatizált lekérdezést (HTTP 999).",
+    "timeout": "Az oldal túl lassan válaszolt.",
+    "network": "Az oldal nem érhető el.",
+    "cancelled": "A futás megszakadt.",
+    "internal": "A CVEnhanced hibába ütközött a futás közben.",
+    "parse": "Az oldal válasza nem volt olvasható.",
+    "bad_url": "A forrás érvénytelen webcímet adott meg.",
+    "too_large": "Az oldal válasza túl nagy volt.",
+    "robots_disallowed": "Az oldal robots.txt fájlja tiltja ennek az oldalnak az olvasását.",
+    "robots_unavailable": "Az oldal robots.txt fájlja nem volt olvasható.",
+    "no_browser": "Ehhez a forráshoz a böngészőszolgáltatás kell, amely nincs beállítva.",
+    "browser_unavailable": "A böngészőszolgáltatás nem érhető el.",
+    "browser_invalid": "A böngészőszolgáltatás visszautasította a kérést.",
+    "browser_failed": "A böngésző nem tudta betölteni az oldalt.",
+    "browser_blocked": "Az oldal blokkolta a böngészőt.",
+    "login_wall": "Az oldal bejelentkezőlapot mutatott állások helyett.",
+    "challenge": "Az oldal böngészőellenőrzést mutatott az oldal helyett.",
+    "captcha": "Az oldal emberi megerősítést (captcha) kért.",
+    "block_page": "Az oldal blokkolási figyelmeztetést mutatott.",
+    "abandoned": "A futás befejezés előtt leállt (a CVEnhanced újraindult)."
+  },
+  "errorCodeHttp": "Az oldal HTTP {{status}} válasszal felelt.",
+  "errorCodeUnknown": "Hibakód: {{code}}.",
+  "run": {
+    "now": "Futtatás most",
+    "nowLabel": "Futtatás most: {{name}}",
+    "requested": "Futtatás kérve: egy percen belül elindul.",
+    "disabled": "Kapcsold be a forrást a futtatáshoz."
+  },
+  "history": {
+    "open": "Futási előzmények",
+    "openLabel": "Futási előzmények: {{name}}",
+    "title": "{{name}} futásai",
+    "listLabel": "Futások",
+    "loading": "Futások betöltése…",
+    "loadingMore": "További futások betöltése…",
+    "loadMore": "Továbbiak betöltése",
+    "allShown": "Nincs több futás.",
+    "empty": "Ez a forrás még nem futott.",
+    "close": "Bezárás"
+  }
+}

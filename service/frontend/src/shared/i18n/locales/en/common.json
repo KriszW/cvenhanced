@@ -1,0 +1,61 @@
+{
+  "brand": "CVEnhanced",
+  "pageTitle": "{{page}} · {{brand}}",
+  "shell": {
+    "openNavigation": "Open navigation",
+    "closeNavigation": "Close navigation",
+    "mainNavigation": "Main navigation",
+    "toLight": "Switch to light theme",
+    "toDark": "Switch to dark theme",
+    "home": "CVEnhanced home"
+  },
+  "categories": {
+    "overview": "Overview",
+    "cv": "CV",
+    "discover": "Discover",
+    "applications": "Applications",
+    "account": "Account",
+    "system": "System"
+  },
+  "status": {
+    "ready": "Ready",
+    "beta": "Beta",
+    "coming-soon": "Coming soon"
+  },
+  "actions": {
+    "copy": "Copy",
+    "copied": "Copied",
+    "cancel": "Cancel",
+    "close": "Close",
+    "retry": "Try again",
+    "reload": "Reload page",
+    "loadMore": "Load more"
+  },
+  "loading": "Loading…",
+  "error": {
+    "title": "Something went wrong",
+    "traceId": "Trace id",
+    "copyTraceId": "Copy trace id",
+    "traceIdCopied": "Trace id copied"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "There is no page at this address.",
+    "home": "Go to the home page"
+  },
+  "auth": {
+    "signInTitle": "Sign in to CVEnhanced",
+    "signInBody": "Sign in with your account to view and manage your CVs, job listings, and application profile.",
+    "signInButton": "Sign in",
+    "signOut": "Sign out",
+    "errors": {
+      "cancelled": "Sign-in was cancelled.",
+      "invalid_request": "The sign-in request expired or was not valid. Try again.",
+      "not_allowed": "Your account does not have access to this service.",
+      "unavailable": "The identity provider could not be reached. Try again in a moment.",
+      "failed": "Sign-in could not be completed. Try again."
+    }
+  },
+  "yes": "Yes",
+  "no": "No"
+}

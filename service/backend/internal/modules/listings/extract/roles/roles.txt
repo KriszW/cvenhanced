@@ -1,0 +1,98 @@
+# The role dictionary of the CV import (D-27): software job titles in English, Hungarian and
+# German, one role per line.
+#
+#   role | language | aliases (comma-separated)
+#
+# The role is what a suggestion (and a search term) says. Aliases are matched in a CV's text as
+# whole words, without regard to case, accents or punctuation ("Back-End Engineer" is
+# "back end engineer"); the role itself is an alias too. An alias's last word also matches with
+# an "s" added (plurals). A "*" at the end of an alias lets its last word go on (inflections:
+# "fejlesztő*" matches "fejlesztőként", "entwickler*" matches "Entwicklerin"). Where aliases
+# overlap, the longest wins ("embedded software engineer" is not also "software engineer").
+# Seniority words are never part of a role: "Senior Backend Engineer" is "backend engineer".
+
+# English
+software engineer | en | swe
+software developer | en | software dev
+backend engineer | en | back end engineer, backend software engineer
+backend developer | en | back end developer, backend dev
+frontend engineer | en | front end engineer
+frontend developer | en | front end developer, frontend dev
+full stack engineer | en | fullstack engineer, full stack software engineer
+full stack developer | en | fullstack developer, full stack web developer, full stack dev
+web developer | en | web engineer
+mobile developer | en | mobile app developer, mobile application developer, mobile engineer
+ios developer | en | ios engineer
+android developer | en | android engineer
+devops engineer | en | dev ops engineer, devops specialist
+site reliability engineer | en | sre, sre engineer
+platform engineer | en | platform software engineer
+cloud engineer | en | cloud infrastructure engineer
+infrastructure engineer | en |
+data engineer | en | big data engineer
+data scientist | en |
+machine learning engineer | en | ml engineer, ai engineer
+qa engineer | en | quality assurance engineer, software quality engineer
+test automation engineer | en | automation test engineer, qa automation engineer, sdet, software development engineer in test
+software tester | en | qa tester, manual tester
+security engineer | en | application security engineer, appsec engineer
+embedded software engineer | en | embedded engineer, embedded developer, embedded software developer, firmware engineer
+tech lead | en | technical lead, technical team lead, lead engineer, lead developer
+team lead | en | team leader, development team lead
+engineering manager | en | software engineering manager, development manager
+software architect | en | application architect
+solution architect | en | solutions architect
+cloud architect | en |
+system administrator | en | systems administrator, sysadmin
+go developer | en | golang developer, go engineer, golang engineer, go software engineer
+java developer | en | java engineer, java software engineer
+python developer | en | python engineer
+javascript developer | en | js developer
+typescript developer | en |
+php developer | en |
+.net developer | en | dotnet developer, dot net developer
+react developer | en | react js developer, reactjs developer
+node.js developer | en | nodejs developer, node developer
+
+# Hungarian
+szoftverfejlesztő | hu | szoftverfejlesztő*, szoftver fejlesztő*
+backend fejlesztő | hu | backend fejlesztő*, back end fejlesztő*
+frontend fejlesztő | hu | frontend fejlesztő*, front end fejlesztő*
+full stack fejlesztő | hu | full stack fejlesztő*, fullstack fejlesztő*
+webfejlesztő | hu | webfejlesztő*, web fejlesztő*
+mobilfejlesztő | hu | mobilfejlesztő*, mobil fejlesztő*, mobilalkalmazás fejlesztő*
+szoftvermérnök | hu | szoftvermérnök*, szoftver mérnök*
+rendszermérnök | hu | rendszermérnök*
+rendszergazda | hu | rendszergazda*
+devops mérnök | hu | devops mérnök*
+adatmérnök | hu | adatmérnök*
+szoftvertesztelő | hu | szoftvertesztelő*, szoftver tesztelő*
+tesztautomatizálási mérnök | hu | tesztautomatizálási mérnök*, teszt automatizálási mérnök*
+szoftverarchitekt | hu | szoftverarchitekt*, szoftver architekt*
+java fejlesztő | hu | java fejlesztő*
+go fejlesztő | hu | go fejlesztő*, golang fejlesztő*
+python fejlesztő | hu | python fejlesztő*
+php fejlesztő | hu | php fejlesztő*
+.net fejlesztő | hu | .net fejlesztő*
+
+# German
+Softwareentwickler | de | softwareentwickler*, software entwickler*
+Backend-Entwickler | de | backend entwickler*, backendentwickler*
+Frontend-Entwickler | de | frontend entwickler*, frontendentwickler*
+Full-Stack-Entwickler | de | full stack entwickler*, fullstack entwickler*, fullstackentwickler*
+Webentwickler | de | webentwickler*, web entwickler*
+Anwendungsentwickler | de | anwendungsentwickler*
+App-Entwickler | de | app entwickler*, appentwickler*, mobile entwickler*
+Softwareingenieur | de | softwareingenieur*, software ingenieur*
+Systemadministrator | de | systemadministrator*
+Systemingenieur | de | systemingenieur*
+DevOps-Ingenieur | de | devops ingenieur*
+Dateningenieur | de | dateningenieur*
+Softwaretester | de | softwaretester*, testingenieur*
+Softwarearchitekt | de | softwarearchitekt*, software architekt*
+Fachinformatiker Anwendungsentwicklung | de | fachinformatiker für anwendungsentwicklung
+Entwicklungsleiter | de | entwicklungsleiter*
+Java-Entwickler | de | java entwickler*
+Go-Entwickler | de | go entwickler*, golang entwickler*
+Python-Entwickler | de | python entwickler*
+PHP-Entwickler | de | php entwickler*

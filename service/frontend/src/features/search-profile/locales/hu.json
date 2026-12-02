@@ -1,0 +1,61 @@
+{
+  "nav": {
+    "title": "Keresési profil"
+  },
+  "title": "Keresési profil",
+  "description": "A kifejezések, amelyekkel a CVEnhanced keres: munkakörök (pozíciók) és készségek (technológiák). A források a munkakörökkel, a technológia alapú források pedig a készségekkel keresnek.",
+  "loading": "Keresési profil betöltése…",
+  "terms": {
+    "roles": "Munkakörök",
+    "skills": "Készségek",
+    "rolesEmpty": "Még nincs munkakör.",
+    "skillsEmpty": "Még nincs készség.",
+    "count": "{{count}} / {{max}} kifejezés",
+    "remove": "{{term}} eltávolítása",
+    "toSkill": "Legyen a(z) {{term}} készség",
+    "toRole": "Legyen a(z) {{term}} munkakör"
+  },
+  "add": {
+    "label": "Kifejezés hozzáadása",
+    "placeholder": "pl. backend fejlesztő vagy Go",
+    "kind": "Az új kifejezés típusa",
+    "role": "Munkakör",
+    "skill": "Készség",
+    "submit": "Hozzáadás",
+    "duplicate": "Ez a kifejezés már szerepel a listán.",
+    "tooLong": "Legfeljebb {{max}} karakter.",
+    "full": "A lista megtelt (legfeljebb {{max}} kifejezés)."
+  },
+  "save": {
+    "submit": "Mentés",
+    "reset": "Változtatások visszavonása",
+    "unsaved": "Mentetlen változtatásaid vannak.",
+    "saved": "Keresési profil mentve."
+  },
+  "cv": {
+    "title": "Javaslatok az önéletrajzodból",
+    "privacy": "A javaslatok helyben készülnek külső szerver használata nélkül; a feltöltött fájlokat sosem tároljuk.",
+    "fromMainCv": "Javaslatok a fő önéletrajzomból",
+    "orUpload": "vagy olvass be egy fájlt",
+    "mainCvMissingTitle": "Még nincs mentett fő önéletrajz",
+    "mainCvMissingBody": "Előbb mentsd el a fő önéletrajzodat, vagy tölts fel egy fájlt lentebb a javaslatokhoz.",
+    "openMainCv": "Fő önéletrajz megnyitása",
+    "drop": "Húzz ide egy önéletrajzot: PDF, DOCX vagy szöveg, legfeljebb 5 MB.",
+    "dropLabel": "Önéletrajz-feltöltő zóna",
+    "choose": "Fájl kiválasztása",
+    "reading": "Önéletrajz olvasása…",
+    "tooLarge": "Ez a fájl nagyobb 5 MB-nál.",
+    "nothing": "Nem található munkakör vagy készség ebben az önéletrajzban.",
+    "roles": "Javasolt munkakörök",
+    "skills": "Javasolt készségek",
+    "mentioned_one": "egyszer említve",
+    "mentioned_other": "{{count}} alkalommal említve",
+    "mentionedInList_one": "egyszer említve, már a listán",
+    "mentionedInList_other": "{{count}} alkalommal említve, már a listán",
+    "addSelected_one": "{{count}} kijelölt kifejezés hozzáadása",
+    "addSelected_other": "{{count}} kijelölt kifejezés hozzáadása",
+    "added_one": "{{count}} kifejezés hozzáadva. Mentsd el a megtartásához.",
+    "added_other": "{{count}} kifejezés hozzáadva. Mentsd el a megtartásukhoz.",
+    "dismiss": "Javaslatok bezárása"
+  }
+}

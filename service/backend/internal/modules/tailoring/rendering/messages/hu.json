@@ -1,0 +1,21 @@
+{
+  "title": "Interjúfelkészülés",
+  "why_they_ask": "Miért kérdezik: {{text}}",
+  "from": "forrás: {{items}}",
+  "answer_outline": "Válaszvázlat: {{text}}",
+  "gap_requirement": "Hiányzó elvárás: {{text}}",
+  "gap_strategy": "Hogyan kezeld: {{text}}",
+  "notes": "Jegyzeteid: {{text}}",
+  "answer_draft": "Válaszod: {{text}}",
+  "questions_to_ask": "Amit te kérdezhetsz",
+  "checklist": "Ellenőrzőlista",
+  "done": "(kész)",
+  "categories": {
+    "role": "A munkakör",
+    "technical": "Szakmai kérdések",
+    "behavioural": "Viselkedési kérdések",
+    "motivation": "Motiváció",
+    "company": "A cég",
+    "gap": "Hiányok az önéletrajzodban"
+  }
+}

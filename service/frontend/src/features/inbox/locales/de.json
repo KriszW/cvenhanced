@@ -1,0 +1,43 @@
+{
+  "nav": {
+    "title": "Posteingang"
+  },
+  "title": "Posteingang",
+  "intro": "Erinnerungen zu deinen Stellenanzeigen: bevorstehende Fristen und Bewerbungen, bei denen sich ein Nachfassen lohnt.",
+  "bell": {
+    "label": "Benachrichtigungen",
+    "unread_one": "Benachrichtigungen, {{count}} ungelesen",
+    "unread_other": "Benachrichtigungen, {{count}} ungelesen",
+    "overflow": "99+"
+  },
+  "filter": {
+    "label": "Welche Benachrichtigungen angezeigt werden",
+    "all": "Alle",
+    "unread": "Ungelesen"
+  },
+  "list": {
+    "label": "Benachrichtigungen",
+    "empty": "Noch keine Benachrichtigungen. Erinnerungen zu Fristen und zum Nachfassen erscheinen hier.",
+    "emptyUnread": "Keine ungelesenen Benachrichtigungen.",
+    "unread": "Ungelesen"
+  },
+  "markRead": "Als gelesen markieren",
+  "markReadLabel": "Als gelesen markieren: {{text}}",
+  "markAllRead": "Alle als gelesen markieren",
+  "allRead": "Alle Benachrichtigungen als gelesen markiert.",
+  "settingsHint": "Wann Erinnerungen erscheinen, stellst du in den Einstellungen ein.",
+  "openSettings": "Erinnerungen einrichten",
+  "text": {
+    "listing": "{{title}} bei {{company}}",
+    "untitled": "unbenannte Stellenanzeige",
+    "deadline": {
+      "today": "Die Bewerbungsfrist für {{listing}} endet heute.",
+      "tomorrow": "Die Bewerbungsfrist für {{listing}} endet morgen, am {{date}}.",
+      "soon_one": "Die Bewerbungsfrist für {{listing}} endet in {{count}} Tag, am {{date}}.",
+      "soon_other": "Die Bewerbungsfrist für {{listing}} endet in {{count}} Tagen, am {{date}}."
+    },
+    "followUp_one": "Vor {{count}} Tag beworben bei {{listing}}. Zeit nachzufassen.",
+    "followUp_other": "Vor {{count}} Tagen beworben bei {{listing}}. Zeit nachzufassen.",
+    "unknown": "Du hast eine neue Benachrichtigung."
+  }
+}

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CVEnhanced extension: one-click tailoring mockup</title>
+<!--
+  Static mockup of the side panel's tailoring flow (D-21: saved for review, not awaited).
+  Five states: before tailoring, in progress, ready, without AI, Extract with AI review.
+  All content is fictional. Colours are the web app's theme (extension/src/theme.ts); no external assets.
+-->
+<style>
+  :root {
+    --body: #242424; --border: #424242; --text: #c9c9c9; --strong: #ffffff; --dimmed: #b8b8b8;
+    --brand: #067363; --brand-light: #3cc5ad; --brand-soft: rgba(36, 184, 160, 0.15);
+    --teal-soft: rgba(18, 184, 134, 0.18); --teal: #63e6be; --red-soft: rgba(250, 82, 82, 0.18); --red: #ff8787;
+    --gray-soft: rgba(134, 142, 150, 0.2); --yellow-bg: #733c00; --yellow-text: #ffe8cc; --orange: #f08c00;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif;
+  }
+  body { margin: 0; padding: 24px; background: #1a1b1e; color: var(--text); }
+  h1.page { color: var(--strong); font-size: 20px; margin: 0 0 4px; }
+  p.lead { margin: 0 0 20px; color: var(--dimmed); font-size: 14px; max-width: 1100px; }
+  .states { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+  .state { width: 360px; }
+  .state > h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--dimmed); margin: 0 0 8px; }
+  .panel { background: var(--body); border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 14px; }
+  .card { border: 1px solid var(--border); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .card h4 { margin: 0; color: var(--strong); font-size: 18px; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .btn { font: inherit; font-size: 13px; font-weight: 600; border-radius: 8px; padding: 5px 10px; border: 1px solid var(--border); background: #2e2e2e; color: var(--strong); }
+  .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .btn.big { width: 100%; padding: 10px; font-size: 15px; }
+  .btn.subtle { background: none; border: none; color: var(--strong); }
+  .btn[disabled] { opacity: .45; }
+  .title { color: var(--strong); font-size: 17px; font-weight: 650; margin: 0; }
+  .company { font-weight: 600; margin: 0; }
+  .muted { font-size: 13px; margin: 0; }
+  .xs { font-size: 12px; margin: 0; }
+  .pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill { font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 8px; background: var(--brand-soft); color: var(--brand-light); }
+  .pill.outline { background: none; border: 1px solid var(--text); color: var(--text); }
+  .pill.teal { background: var(--teal-soft); color: var(--teal); }
+  .pill.red { background: var(--red-soft); color: var(--red); }
+  .selects { display: flex; gap: 8px; }
+  .select { flex: 1; font-size: 12px; }
+  .select label { display: block; font-weight: 600; margin-bottom: 3px; color: var(--strong); }
+  .select div { border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; background: #2e2e2e; }
+  .bar { height: 10px; border-radius: 6px; background: #3b3b3b; overflow: hidden; }
+  .bar span { display: block; height: 100%; background: #12b886; }
+  .bar.orange span { background: var(--orange); }
+  ul.check { list-style: none; margin: 0; padding: 0; font-size: 13px; line-height: 1.7; }
+  ul.check li::before { content: '✓'; display: inline-block; width: 18px; color: var(--teal); }
+  ul.check li.no::before { content: '✕'; color: var(--red); }
+  ul.bullets { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.5; }
+  .note { border-radius: 8px; padding: 10px 12px; font-size: 13px; background: var(--brand-soft); color: var(--strong); }
+  .warn { border-radius: 8px; padding: 10px 12px; font-size: 13px; background: var(--yellow-bg); color: var(--yellow-text); }
+  .warn b, .note b { display: block; margin-bottom: 4px; }
+  .warn a { color: inherit; font-weight: 600; }
+  a { color: var(--brand-light); font-size: 13px; }
+  .spinner { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--brand-light); border-right-color: transparent; vertical-align: -3px; margin-right: 8px; }
+  .field { font-size: 12px; }
+  .field label { display: block; font-weight: 600; color: var(--strong); margin-bottom: 3px; }
+  .field div { border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; background: #2e2e2e; white-space: pre-line; }
+  .notes { margin-top: 28px; max-width: 1150px; font-size: 14px; line-height: 1.5; }
+  .notes h2 { color: var(--strong); font-size: 16px; }
+</style>
+</head>
+<body>
+<h1 class="page">CVEnhanced side panel: tailoring with one click</h1>
+<p class="lead">The listing's summary, then the CV section with the one button, then the listing's details (not drawn). Dark theme, English; Hungarian has the same layout. The worker follows a running tailoring, so the panel may be closed; a notification says when it is ready.</p>
+
+<div class="states">
+
+  <section class="state">
+    <h2>1 · Before tailoring</h2>
+    <div class="panel">
+      <div class="card">
+        <div class="row"><h4>Listing</h4><span><button class="btn">Edit</button> <button class="btn">Rescan</button></span></div>
+        <div><p class="title">Senior Go Engineer</p><p class="company">Example Systems Kft.</p><p class="muted">Budapest, HU</p></div>
+        <div class="pills"><span class="pill outline">Not saved in CVEnhanced</span></div>
+        <div><button class="btn">Save listing</button> <button class="btn">Mark as applied</button></div>
+        <p class="xs">Fields wrong or missing? <a href="#">✦ Extract with AI</a></p>
+      </div>
+      <div class="card">
+        <h4>CV</h4>
+        <div class="selects">
+          <div class="select"><label>CV language</label><div>The listing's (English) ▾</div></div>
+          <div class="select"><label>Template</label><div>Your main CV's ▾</div></div>
+        </div>
+        <button class="btn primary big">✦ Tailor CV</button>
+        <p class="xs">Saves the listing in CVEnhanced and tailors your main CV to it. The AI only selects, orders and rephrases what your CV says.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="state">
+    <h2>2 · In progress</h2>
+    <div class="panel">
+      <div class="card">
+        <h4>CV</h4>
+        <p class="company"><span class="spinner" aria-hidden="true"></span>Tailoring your CV to this listing…</p>
+        <p class="muted">This usually takes less than a minute. You can close the panel: the extension keeps watching and tells you when it is ready.</p>
+      </div>
+    </div>
+    <p class="xs" style="margin-top:10px">Before it: "Saving the listing and starting…", "Waiting for its turn…". Panel closed: a notification "Your tailored CV is ready — Senior Go Engineer at Example Systems Kft." opens the tailoring in the web app when clicked.</p>
+  </section>
+
+  <section class="state">
+    <h2>3 · Ready</h2>
+    <div class="panel">
+      <div class="card">
+        <div class="pills"><span class="pill teal">Saved</span><span class="pill teal">Tailored</span></div>
+      </div>
+      <div class="card">
+        <h4>CV</h4>
+        <div class="row"><span class="company">Match score</span><span class="title">75%</span></div>
+        <div class="bar"><span style="width:75%"></span></div>
+        <p class="company" style="font-size:13px">2 of 3 requirements covered</p>
+        <ul class="check"><li>Go and PostgreSQL in production</li><li>Kubernetes</li><li class="no">Rust</li></ul>
+        <p class="company" style="font-size:13px">Gaps: the listing asks, your CV does not say</p>
+        <div class="pills"><span class="pill red">Rust</span></div>
+        <div class="note">🛡 3 AI changes were reverted to keep your CV truthful.</div>
+        <p class="company" style="font-size:13px">Your tailored CV</p>
+        <p class="company">Senior Backend Engineer</p>
+        <p class="muted">Backend engineer with nine years of building payment services in Go and PostgreSQL…</p>
+        <ul class="bullets"><li>Introduced contract-first APIs: twelve services now generate their clients from OpenAPI.</li><li>Led the move of the card payment API to an event-driven design, cutting p95 latency by 40%.</li></ul>
+        <div class="row"><button class="btn primary" style="flex:1">⤓ Download PDF</button><button class="btn" style="flex:1">⤓ Download DOCX</button></div>
+        <p class="company" style="font-size:13px">Cover letter</p>
+        <button class="btn">✉ Write a cover letter</button>
+        <p class="muted">Saved to your downloads: Jordan Sample - Example Systems Kft - Senior Go Engineer.pdf</p>
+        <a href="#">Open in the web app ↗</a>
+        <button class="btn subtle">Tailor again</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="state">
+    <h2>4 · Without AI</h2>
+    <div class="panel">
+      <div class="card">
+        <h4>CV</h4>
+        <div class="warn"><b>AI is not set up</b>Tailoring needs an AI provider on your CVEnhanced backend. Until one is set up, the button saves the listing and shows how your CV's keywords match it.<br>To set one up, put an API key file (ANTHROPIC_API_KEY, OPENAI_API_KEY or GEMINI_API_KEY) into the backend's secrets folder and restart the backend.<br><a href="#">How AI is set up (web app)</a></div>
+        <p class="company" style="font-size:13px">Keyword match (without AI)</p>
+        <div class="row"><span class="muted">Keywords your CV mentions</span><span class="title">67%</span></div>
+        <div class="bar orange"><span style="width:67%"></span></div>
+        <p class="xs">In your CV</p>
+        <div class="pills"><span class="pill teal">PostgreSQL</span><span class="pill teal">Kubernetes</span></div>
+        <p class="xs">Not in your CV</p>
+        <div class="pills"><span class="pill red">Rust</span></div>
+        <button class="btn primary big">✦ Check the keyword match again</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="state">
+    <h2>5 · Extract with AI: check first</h2>
+    <div class="panel">
+      <div class="card">
+        <h4>Listing</h4>
+        <div class="note"><b>Check what the AI read</b>The AI read these fields from the page. Correct anything that is wrong; nothing is used until you choose "Use these fields". 2 items were left out because the page does not contain them.</div>
+        <div class="field"><label>Title</label><div>Junior Platform Engineer</div></div>
+        <div class="field"><label>Company</label><div>Példa Felhő Kft.</div></div>
+        <div class="field"><label>Requirements</label><div>2+ years with Linux servers
+Basic Terraform knowledge
+A driving licence</div></div>
+        <div class="row" style="justify-content:flex-end"><button class="btn">Cancel</button><button class="btn primary">Use these fields</button></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="notes">
+  <h2>Notes for review</h2>
+  <ul>
+    <li>The one click saves (or merges) the listing with the user's edits, then starts the tailoring; language and template default to the listing's and the main CV's.</li>
+    <li>Downloads are fetched by the extension's service worker with the token and saved in the browser's downloads folder under the backend's file name.</li>
+    <li>"Mark as applied" moves the listing in the web app's tracker; the row then says "Applied on &lt;date&gt;".</li>
+    <li>A failed tailoring shows the reason and "Try again"; a missing main CV links the web app's CV editor.</li>
+  </ul>
+</div>
+</body>
+</html>

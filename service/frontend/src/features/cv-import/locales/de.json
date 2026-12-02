@@ -1,0 +1,143 @@
+{
+  "nav": {
+    "title": "Lebenslauf importieren"
+  },
+  "title": "Lebenslauf importieren",
+  "intro": "Starte mit deinem vorhandenen Lebenslauf: PDF, Word-Dokument (DOCX) oder JSON Resume bis 10 MB. Dein Lebenslauf bleibt unverändert, bis du das Ergebnis prüfst und übernimmst.",
+  "privacy": "Der Text aus PDF oder DOCX wird an den konfigurierten KI-Anbieter gesendet, um ihn in Lebenslauf-Abschnitte zu gliedern. Die Datei wird nach 7 Tagen gelöscht; das Ergebnis bleibt hier.",
+  "upload": {
+    "title": "Datei hochladen",
+    "label": "Lebenslauf-Datei",
+    "description": "PDF, DOCX oder JSON Resume, höchstens 10 MB",
+    "submit": "Hochladen und einlesen",
+    "tooLarge": "Diese Datei ist größer als 10 MB.",
+    "required": "Wähle zuerst eine Datei.",
+    "clear": "Gewählte Datei entfernen"
+  },
+  "list": {
+    "title": "Frühere Importe",
+    "label": "Frühere Importe",
+    "empty": "Noch nichts importiert.",
+    "uploaded": "Hochgeladen {{time}}",
+    "sent": "Von der Browser-Erweiterung gesendet {{time}}",
+    "flags_one": "{{count}} Hinweis",
+    "flags_other": "{{count}} Hinweise"
+  },
+  "format": {
+    "pdf": "PDF",
+    "docx": "DOCX",
+    "json_resume": "JSON Resume",
+    "linkedin_profile": "Aus LinkedIn-Profil"
+  },
+  "status": {
+    "pending": "Wird eingelesen",
+    "ready": "Bereit zur Prüfung",
+    "failed": "Fehlgeschlagen",
+    "applied": "Übernommen",
+    "discarded": "Verworfen"
+  },
+  "ai": {
+    "notConfiguredTitle": "KI ist nicht konfiguriert",
+    "aboutHint": "Für das Einlesen von PDF oder DOCX wird KI benötigt. Eine JSON-Resume-Datei funktioniert auch ohne.",
+    "openAbout": "KI einrichten"
+  },
+  "back": "Alle Importe",
+  "pending": {
+    "title": "Dein Lebenslauf wird eingelesen…",
+    "body": "Der Text wird den Abschnitten des Lebenslaufs zugeordnet. Das dauert meist unter einer Minute; du kannst die Seite gerne verlassen."
+  },
+  "failed": {
+    "title": "Der Lebenslauf konnte nicht eingelesen werden",
+    "again": "Andere Datei hochladen"
+  },
+  "closed": {
+    "applied": "Dieser Import wurde am {{time}} in deinen Lebenslauf übernommen.",
+    "discarded": "Dieser Import wurde am {{time}} verworfen.",
+    "openEditor": "Lebenslauf-Editor öffnen"
+  },
+  "review": {
+    "title": "Import prüfen",
+    "file": "{{name}} · {{format}} · {{size}}",
+    "profileFile": "{{name}} · von der Browser-Erweiterung eingelesen",
+    "stats": "{{words}} Wörter, {{lines}} Zeilen eingelesen",
+    "statsPages": "{{pages}} Seiten, {{words}} Wörter eingelesen",
+    "truncated": "Der Text war länger als die KI lesen kann; das Ende wurde ausgelassen.",
+    "fileDeleted": "Die hochgeladene Datei wurde gelöscht; das Ergebnis ist erhalten geblieben.",
+    "draft": "Importiert",
+    "current": "Dein aktueller Lebenslauf",
+    "currentSample": "Dein aktueller Lebenslauf: das Beispiel, noch nichts gespeichert",
+    "tabsLabel": "Importierter und aktueller Lebenslauf",
+    "modeLabel": "Wie übernehmen",
+    "replace": "Meinen Lebenslauf ersetzen",
+    "replaceDescription": "Der importierte Lebenslauf wird dein neuer Lebenslauf. Vorlage, Farben und Foto bleiben erhalten. Dein bisheriger Lebenslauf wird im Verlauf gespeichert, damit du ihn wiederherstellen kannst.",
+    "merge": "Nur neue Einträge hinzufügen",
+    "mergeDescription": "Nur Einträge, die noch nicht in deinem Lebenslauf stehen, werden ergänzt sowie leere Kontaktdaten ausgefüllt. Vorhandenes wird nicht verändert.",
+    "duplicates_one": "{{count}} Eintrag steht bereits in deinem Lebenslauf: Er wird beim Ergänzen übersprungen.",
+    "duplicates_other": "{{count}} Einträge stehen bereits in deinem Lebenslauf: Sie werden beim Ergänzen übersprungen.",
+    "apply": "Auf meinen Lebenslauf anwenden",
+    "discard": "Verwerfen",
+    "discarded": "Import verworfen",
+    "applied_one": "Dein Lebenslauf wurde aktualisiert: {{count}} Eintrag hinzugefügt.",
+    "applied_other": "Dein Lebenslauf wurde aktualisiert: {{count}} Einträge hinzugefügt.",
+    "conflict": "Dein Lebenslauf wurde geändert, seit diese Seite geladen wurde. Du siehst jetzt die aktuelle Version; prüfe sie und wende den Import erneut an.",
+    "noName": "Der Import hat keinen Namen gefunden. Beim Ersetzen bleibt der Name aus deinem Lebenslauf erhalten."
+  },
+  "flags": {
+    "title": "Hinweise zu diesem Import",
+    "intro": "Die KI darf nichts erfinden: Was nicht in deiner Datei steht, wurde ausgelassen. Prüfe den Rest.",
+    "introProfile": "Nichts wurde erfunden: Was sich aus deinem Profil nicht lesen ließ, wurde ausgelassen, und unsichere Stellen sind markiert. Prüfe den Rest.",
+    "none": "Nichts wurde ausgelassen und nichts muss geprüft werden.",
+    "dropped": "Ausgelassen",
+    "kept": "Bitte prüfen",
+    "value": "„{{value}}“",
+    "where": "In {{section}}",
+    "codes": {
+      "organisation_not_found": "Unternehmen, Schule oder Organisation steht nicht in deiner Datei",
+      "date_not_found": "Datum steht nicht in deiner Datei",
+      "date_month_unverified": "Der Monat des Datums steht nicht in deiner Datei: bitte prüfen",
+      "number_not_found": "Zahl steht nicht in deiner Datei",
+      "contact_not_found": "Kontaktdaten stehen nicht in deiner Datei",
+      "name_not_found": "Name steht nicht in deiner Datei: bitte prüfen",
+      "invalid_value": "Wert kann im Lebenslauf nicht gespeichert werden",
+      "level_mapped": "Sprachniveau zugeordnet: bitte prüfen",
+      "text_shortened": "Text gekürzt: bitte prüfen",
+      "limit_exceeded": "Mehr Einträge als in den Lebenslauf passen",
+      "not_imported": "Nicht importiert: im Lebenslauf gibt es dafür kein Feld",
+      "not_in_text": "Kommt in deiner Datei nicht vor"
+    }
+  },
+  "badges": {
+    "duplicate": "Bereits in deinem Lebenslauf",
+    "check": "Prüfen"
+  },
+  "sections": {
+    "basics": "Persönliche Daten",
+    "summary": "Zusammenfassung",
+    "work": "Berufserfahrung",
+    "education": "Ausbildung",
+    "skills": "Fähigkeiten",
+    "projects": "Projekte",
+    "certifications": "Zertifikate",
+    "languages": "Sprachen",
+    "awards": "Auszeichnungen",
+    "publications": "Publikationen",
+    "volunteer": "Ehrenamt",
+    "interests": "Interessen",
+    "references": "Referenzen",
+    "custom": "Eigene Abschnitte"
+  },
+  "outline": {
+    "empty": "Leer",
+    "period": "{{from}} – {{to}}",
+    "now": "aktuell",
+    "fluency": {
+      "A1": "A1",
+      "A2": "A2",
+      "B1": "B1",
+      "B2": "B2",
+      "C1": "C1",
+      "C2": "C2",
+      "native": "Muttersprache"
+    }
+  }
+}

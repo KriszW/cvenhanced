@@ -1,0 +1,87 @@
+{
+  "nav": {
+    "title": "Einstellungen"
+  },
+  "title": "Einstellungen",
+  "profile": {
+    "title": "Profil",
+    "description": "Dein Name und die Sprache der Oberfläche.",
+    "displayName": "Anzeigename",
+    "displayNameDescription": "Wird in der App angezeigt; bis zu 100 Zeichen.",
+    "displayNameRequired": "Gib einen Namen ein.",
+    "language": "Sprache der Oberfläche",
+    "languages": {
+      "en": "English",
+      "hu": "Magyar",
+      "de": "Deutsch"
+    },
+    "save": "Profil speichern",
+    "saved": "Profil gespeichert."
+  },
+  "discovery": {
+    "title": "Jobsuche & Benachrichtigungen",
+    "description": "Verwalte dein Suchprofil, aktive Jobbörsen-Quellen und Discord-Benachrichtigungen.",
+    "discover": "Entdeckte Stellen ansehen",
+    "searchProfile": "Suchprofil",
+    "sources": "Quellen",
+    "alerts": "Alerts & Discord"
+  },
+  "reminders": {
+    "title": "Erinnerungen",
+    "description": "Erinnerungen zu deinen Stellenanzeigen erscheinen in deinem Posteingang (die Glocke oben). Sonst wird nichts versendet.",
+    "enabled": "Erinnerungen aktivieren",
+    "enabledDescription": "Wenn deaktiviert, kommen keine neuen Erinnerungen; frühere bleiben im Posteingang.",
+    "deadline": "Vor der Frist einer Stellenanzeige",
+    "deadlineDescription": "Für gespeicherte Stellen, auf die du dich noch nicht beworben hast. Wähle bis zu {{max}}.",
+    "onTheDay": "Am selben Tag",
+    "daysBefore_one": "{{count}} Tag vorher",
+    "daysBefore_other": "{{count}} Tage vorher",
+    "followUp": "An Nachfrage nach einer Bewerbung erinnern",
+    "followUpDescription": "Solange die Stelle noch als beworben markiert ist.",
+    "followUpDays": "Tage nach der Bewerbung",
+    "followUpRange": "Gib eine ganze Zahl von {{min}} bis {{max}} ein.",
+    "timeZone": "Zeitzone",
+    "timeZoneDescription": "Erinnerungen erscheinen in dieser Zeitzone am richtigen Tag.",
+    "noTimeZone": "Keine solche Zeitzone gefunden.",
+    "useBrowserZone": "Zeitzone dieses Browsers verwenden ({{zone}})",
+    "save": "Erinnerungen speichern",
+    "saved": "Erinnerungen gespeichert."
+  },
+  "extension": {
+    "title": "Browser-Erweiterung",
+    "description": "Kopple die CVEnhanced-Erweiterung mit dieser App: Gib ihr die unten stehende Adresse und ein persönliches Zugriffstoken.",
+    "address": "Serveradresse",
+    "addressDescription": "Trage diese Adresse in den Einstellungen der Erweiterung ein.",
+    "copyAddress": "Adresse kopieren",
+    "addressCopied": "Adresse kopiert"
+  },
+  "tokens": {
+    "title": "Persönliche Zugriffstoken",
+    "description": "Jedes Token erlaubt es einer Browser-Erweiterung, in deinem Namen zu handeln. Widerrufe Token, die du nicht mehr nutzt.",
+    "list": "Deine Token",
+    "empty": "Noch keine Token.",
+    "name": "Token-Name",
+    "namePlaceholder": "Chrome auf meinem Laptop",
+    "nameDescription": "Wo du es verwendest, damit du es später wiedererkennst.",
+    "nameRequired": "Gib einen Namen ein.",
+    "create": "Token erstellen",
+    "prefix": "Beginnt mit {{prefix}}",
+    "created": "Erstellt {{date}}",
+    "lastUsed": "Zuletzt verwendet {{date}}",
+    "neverUsed": "Noch nie verwendet",
+    "active": "Aktiv",
+    "revoked": "Widerrufen {{date}}",
+    "revoke": "Widerrufen",
+    "revokeLabel": "„{{name}}“ widerrufen",
+    "revokeTitle": "Dieses Token widerrufen?",
+    "revokeBody": "„{{name}}“ funktioniert sofort nicht mehr. Eine Erweiterung, die es nutzt, muss mit einem neuen Token neu gekoppelt werden.",
+    "revokeConfirm": "Token widerrufen",
+    "revokeDone": "Token widerrufen.",
+    "createdTitle": "Dein neues Token",
+    "createdWarning": "Kopiere das Token jetzt. Es wird nur dieses eine Mal angezeigt und kann später nicht erneut eingesehen werden.",
+    "createdTokenLabel": "Token für „{{name}}“",
+    "copyToken": "Token kopieren",
+    "tokenCopied": "Token kopiert",
+    "done": "Ich habe es kopiert"
+  }
+}

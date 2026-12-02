@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CVEnhanced extension: side panel mockup</title>
+<!--
+  Static mockup of the browser extension's side panel (D-21: saved for review, not awaited).
+  Three states: a listing detected, nothing detected, not paired. All content is fictional.
+  Colours are the web app's theme (extension/src/theme.ts); no external assets.
+-->
+<style>
+  :root {
+    --body: #242424; --border: #424242; --text: #c9c9c9; --strong: #ffffff;
+    --dimmed: #b8b8b8; --brand: #067363; --brand-light: #3cc5ad; --brand-soft: rgba(36, 184, 160, 0.15);
+    --gray-soft: rgba(134, 142, 150, 0.2); --yellow-soft: rgba(250, 176, 5, 0.15); --yellow: #ffd43b;
+    --teal-dot: #12b886; --gray-dot: #868e96;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif;
+  }
+  body { margin: 0; padding: 24px; background: #1a1b1e; color: var(--text); }
+  h1.page { color: var(--strong); font-size: 20px; margin: 0 0 4px; }
+  p.lead { margin: 0 0 20px; color: var(--dimmed); font-size: 14px; }
+  .states { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+  .state { width: 360px; }
+  .state > h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--dimmed); margin: 0 0 8px; }
+  .browser { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .chrome-bar { background: #2e2e2e; padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--dimmed); }
+  .action { position: relative; width: 22px; height: 22px; border-radius: 5px; background: var(--brand); }
+  .action .badge { position: absolute; right: -10px; bottom: -6px; background: var(--brand); color: #fff; font-size: 9px; font-weight: 700; padding: 1px 3px; border-radius: 3px; border: 1px solid #2e2e2e; }
+  .panel { background: var(--body); padding: 12px; display: flex; flex-direction: column; gap: 14px; }
+  .head { display: flex; justify-content: space-between; align-items: center; }
+  .head h3 { margin: 0; color: var(--strong); font-size: 20px; }
+  .gear { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; color: var(--brand-light); }
+  .card { border: 1px solid var(--border); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .card h4 { margin: 0; color: var(--strong); font-size: 18px; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .btn { font: inherit; font-size: 13px; font-weight: 600; border-radius: 8px; padding: 5px 10px; border: 1px solid var(--border); background: #2e2e2e; color: var(--strong); }
+  .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .btn[disabled] { opacity: .45; }
+  .title { color: var(--strong); font-size: 17px; font-weight: 650; margin: 0; }
+  .company { font-weight: 600; margin: 0; }
+  .muted { font-size: 13px; margin: 0; }
+  .pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill { font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 8px; background: var(--brand-soft); color: var(--brand-light); }
+  .pill.gray { background: var(--gray-soft); color: var(--text); }
+  .sec h5 { margin: 0 0 4px; font-size: 13px; color: var(--strong); }
+  .sec ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.5; }
+  dl { margin: 0; font-size: 12px; display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; }
+  dt { font-weight: 600; } dd { margin: 0; }
+  a { color: var(--brand-light); font-size: 13px; }
+  .alert { border-radius: 8px; padding: 8px 10px; font-size: 13px; background: var(--yellow-soft); color: var(--yellow); }
+  .footer { border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+  .dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--strong); }
+  .dot::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--teal-dot); }
+  .dot.off::before { background: var(--gray-dot); }
+  .hint { font-size: 12px; margin: 0; }
+  .notes { margin-top: 28px; max-width: 1150px; font-size: 14px; line-height: 1.5; }
+  .notes h2 { color: var(--strong); font-size: 16px; }
+</style>
+</head>
+<body>
+<h1 class="page">CVEnhanced side panel</h1>
+<p class="lead">Opened from the toolbar button; follows the active tab. Dark theme (the web app's), English shown; Hungarian has the same layout.</p>
+
+<div class="states">
+
+  <!-- 1. A listing detected -->
+  <section class="state">
+    <h2>1 · Listing detected</h2>
+    <div class="browser">
+      <div class="chrome-bar"><span>careers.lumenorchard.example/jobs/product-designer</span><span class="action"><span class="badge">JOB</span></span></div>
+      <div class="panel">
+        <div class="head"><h3>CVEnhanced</h3><span class="gear" aria-hidden="true">⚙</span></div>
+        <div class="card">
+          <div class="row"><h4>Listing</h4><span><button class="btn">Edit</button> <button class="btn">Rescan</button></span></div>
+          <div>
+            <p class="title">Product Designer</p>
+            <p class="company">Lumen Orchard</p>
+            <p class="muted">Lisbon, Portugal (Hybrid)</p>
+          </div>
+          <div class="pills"><span class="pill">HYBRID</span><span class="pill gray">full_time</span></div>
+          <div class="sec"><h5>Requirements</h5><ul><li>A portfolio of shipped product work.</li><li>Comfort with prototyping tools.</li></ul></div>
+          <div class="sec"><h5>Nice to have</h5><ul><li>You grow your own vegetables.</li></ul></div>
+          <div class="sec"><h5>Responsibilities</h5><ul><li>Own the design of the planting calendar.</li><li>Run usability sessions every month.</li></ul></div>
+          <div class="sec"><h5>Benefits</h5><ul><li>Four-day week in summer.</li></ul></div>
+          <div class="sec"><h5>More information</h5><dl><dt>Apply by</dt><dd>20 Dec 2026</dd></dl></div>
+          <div class="sec"><h5>Description</h5><p class="muted">Lumen Orchard makes a planning app for community gardens…</p><a href="#">Show the full description</a></div>
+          <dl><dt>Source</dt><dd>Other site</dd><dt>Found by</dt><dd>Structured data on the page</dd><dt>Confidence</dt><dd>95%</dd><dt>Language</dt><dd>en</dd></dl>
+          <a href="#">Open the application page</a>
+        </div>
+        <div class="card"><h4>CV</h4><p class="muted">Tailoring your CV for this listing, its preview and the download arrive in a later version.</p></div>
+        <div class="card"><h4>Application</h4><p class="muted">Filling in the application form arrives in a later version.</p></div>
+        <div class="footer"><span class="dot">Connected as Alex Example</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Nothing detected -->
+  <section class="state">
+    <h2>2 · Nothing detected</h2>
+    <div class="browser">
+      <div class="chrome-bar"><span>ledger.example/news/labour-market</span><span class="action"></span></div>
+      <div class="panel">
+        <div class="head"><h3>CVEnhanced</h3><span class="gear" aria-hidden="true">⚙</span></div>
+        <div class="card">
+          <h4>Listing</h4>
+          <p class="company">No job listing found on this page</p>
+          <p class="muted">Open a job listing, or scan this page if you think it is one.</p>
+          <div><button class="btn primary">Scan this page</button> <button class="btn" disabled>Extract with AI</button></div>
+          <p class="hint">Extraction with AI arrives in a later version.</p>
+        </div>
+        <div class="card"><h4>CV</h4><p class="muted">Tailoring your CV for this listing, its preview and the download arrive in a later version.</p></div>
+        <div class="card"><h4>Application</h4><p class="muted">Filling in the application form arrives in a later version.</p></div>
+        <div class="footer"><span class="dot">Connected as Alex Example</span></div>
+      </div>
+    </div>
+    <p class="hint" style="margin-top:10px">After "Scan this page" on a page that is probably not a listing:</p>
+    <div class="alert" style="margin-top:6px">This page may not be a job listing (30% sure). Check the fields before you use them.</div>
+  </section>
+
+  <!-- 3. Not paired -->
+  <section class="state">
+    <h2>3 · Not paired</h2>
+    <div class="browser">
+      <div class="chrome-bar"><span>careers.ironbark.example/jobs/sre</span><span class="action"><span class="badge">JOB</span></span></div>
+      <div class="panel">
+        <div class="head"><h3>CVEnhanced</h3><span class="gear" aria-hidden="true">⚙</span></div>
+        <div class="card">
+          <div class="row"><h4>Listing</h4><span><button class="btn">Edit</button> <button class="btn">Rescan</button></span></div>
+          <div><p class="title">Site Reliability Engineer</p><p class="company">Ironbark Freight</p><p class="muted">Remote — Europe</p></div>
+          <div class="pills"><span class="pill">REMOTE</span><span class="pill gray">Full-time</span></div>
+          <div class="sec"><h5>Requirements</h5><ul><li>Experience running services on a public cloud.</li><li>Good debugging habits.</li></ul></div>
+          <div class="sec"><h5>Nice to have</h5><ul><li>Experience in logistics.</li></ul></div>
+        </div>
+        <div class="card"><h4>CV</h4><p class="muted">Tailoring your CV for this listing, its preview and the download arrive in a later version.</p></div>
+        <div class="card"><h4>Application</h4><p class="muted">Filling in the application form arrives in a later version.</p></div>
+        <div class="footer"><span class="dot off">Not paired with CVEnhanced</span><a href="#">Open settings</a></div>
+      </div>
+    </div>
+    <p class="hint" style="margin-top:10px">A refused token instead shows "Not connected", the reason ("The backend refused the token. It may have been revoked: create a new one in the web app."), "Check again" and "Open settings".</p>
+  </section>
+</div>
+
+<div class="notes">
+  <h2>Notes for review</h2>
+  <ul>
+    <li>The toolbar badge "JOB" appears only on tabs that hold a detected listing and follows single-page navigation.</li>
+    <li>"Edit" turns the listing into a form (every field; lists one item per line); the panel then marks it "Edited by you", and automatic rescans keep the edit.</li>
+    <li>The CV and Application sections are where the flows slice adds Tailor / preview with match score and gaps / download (D-11) and Fill (D-15 to D-17).</li>
+    <li>The options page (gear) holds the backend address, the token, Test connection, Forget token and the interface language.</li>
+  </ul>
+</div>
+</body>
+</html>

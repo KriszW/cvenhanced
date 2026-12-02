@@ -1,0 +1,195 @@
+{
+  "nav": {
+    "title": "Job listings"
+  },
+  "title": "Job listings",
+  "intro": "What you applied to, or might, and where each application stands.",
+  "add": "Add listing",
+  "views": {
+    "label": "View",
+    "list": "List",
+    "board": "Board"
+  },
+  "search": {
+    "label": "Search listings",
+    "placeholder": "Title or company"
+  },
+  "tabs": {
+    "label": "Show listings by status",
+    "active": "Active",
+    "all": "All"
+  },
+  "status": {
+    "saved": "Saved",
+    "applied": "Applied",
+    "interviewing": "Interviewing",
+    "offer": "Offer",
+    "rejected": "Rejected",
+    "withdrawn": "Withdrawn",
+    "archived": "Archived"
+  },
+  "workplace": {
+    "onsite": "On site",
+    "hybrid": "Hybrid",
+    "remote": "Remote"
+  },
+  "list": {
+    "label": "Listings",
+    "empty": "No listings yet. Add one here, or save one with the browser extension.",
+    "noMatch": "No listing matches.",
+    "untitled": "Untitled listing",
+    "noCompany": "Company not stated",
+    "saved": "Saved {{date}}",
+    "applied": "Applied {{date}}",
+    "deadline": "Deadline {{date}}",
+    "addedAutomatically": "Added automatically"
+  },
+  "board": {
+    "label": "Applications by status",
+    "count_one": "{{count}} listing",
+    "count_other": "{{count}} listings",
+    "empty": "Nothing here.",
+    "move": "Move",
+    "moveLabel": "Move {{title}} to another status",
+    "moveTo": "Move to {{status}}",
+    "moved": "{{title}} is now {{status}}.",
+    "archivedHint": "Archived listings are in the list's Archived tab."
+  },
+  "detail": {
+    "back": "All listings",
+    "statusLabel": "Status",
+    "sections": {
+      "requirements": "Requirements",
+      "niceToHave": "Nice to have",
+      "responsibilities": "Responsibilities",
+      "benefits": "Benefits",
+      "extraInfo": "More information",
+      "description": "Description"
+    },
+    "noneFound": "None found in the listing.",
+    "showDescription": "Show the whole text",
+    "hideDescription": "Hide the text",
+    "noDescription": "The listing has no text.",
+    "incomplete": "The browser extension added this application by itself, from an application page that said little about the job. Some details are missing: use Edit to add the company, the listing's address and its text.",
+    "details": "Details",
+    "fields": {
+      "page": "Listing page",
+      "openPage": "Open {{host}}",
+      "noPage": "Added by hand, no page",
+      "apply": "Apply at",
+      "employmentType": "Employment",
+      "workplaceType": "Workplace",
+      "salary": "Salary",
+      "language": "Language",
+      "posted": "Posted",
+      "saved": "Saved",
+      "foundBy": "Found by"
+    },
+    "detection": {
+      "site": "the site's own layout",
+      "json_ld": "structured data on the page",
+      "heuristic": "the page's layout",
+      "manual": "you, by hand",
+      "discover": "job discovery"
+    },
+    "notStated": "Not stated"
+  },
+  "statusChange": {
+    "title": "Change status",
+    "to": "New status",
+    "when": "When it happened",
+    "whenHint": "Leave empty for now.",
+    "save": "Change status",
+    "restore": "Restore",
+    "restoreTitle": "Restore this listing",
+    "archivedNote": "This listing is archived. Restore it to move it in the tracker again.",
+    "done": "Status changed to {{status}}.",
+    "futureDate": "The date cannot be in the future."
+  },
+  "history": {
+    "title": "Status history",
+    "saved": "Saved",
+    "moved": "{{from}} → {{to}}",
+    "recorded": "Recorded {{date}}",
+    "byExtensionAuto": "Added automatically by the browser extension when you sent the application",
+    "byExtension": "From the browser extension"
+  },
+  "notes": {
+    "title": "Notes",
+    "label": "Your notes",
+    "save": "Save notes",
+    "saved": "Notes saved."
+  },
+  "deadline": {
+    "title": "Deadline",
+    "label": "Application deadline",
+    "save": "Save deadline",
+    "clear": "Clear deadline",
+    "saved": "Deadline saved.",
+    "none": "No deadline set."
+  },
+  "refine": {
+    "button": "Refine with AI",
+    "hint": "Reads the listing's text again and splits it into sections. The text is sent to the configured AI provider.",
+    "changed_one": "Refined: {{count}} field updated.",
+    "changed_other": "Refined: {{count}} fields updated.",
+    "nothing": "The AI found nothing to add.",
+    "dropped_one": "{{count}} item the AI suggested is not in the text and was left out.",
+    "dropped_other": "{{count}} items the AI suggested are not in the text and were left out."
+  },
+  "ai": {
+    "notConfiguredTitle": "AI is not set up",
+    "aboutHint": "The About page explains how to add the key of an AI provider.",
+    "openAbout": "Open About"
+  },
+  "edit": {
+    "button": "Edit",
+    "title": "Edit listing",
+    "save": "Save changes",
+    "saved": "Listing saved."
+  },
+  "form": {
+    "url": "Address of the listing",
+    "urlHint": "The page you found it on, if you have it.",
+    "title": "Title",
+    "company": "Company",
+    "location": "Location",
+    "employmentType": "Employment type",
+    "workplaceType": "Workplace",
+    "workplaceNone": "Not stated",
+    "salary": "Salary (as written)",
+    "language": "Language",
+    "languageHint": "A language tag such as en or hu.",
+    "applyUrl": "Where to apply",
+    "description": "Listing text",
+    "descriptionHint": "Paste the whole listing; at most 60 000 characters.",
+    "requirements": "Requirements",
+    "niceToHave": "Nice to have",
+    "responsibilities": "Responsibilities",
+    "benefits": "Benefits",
+    "itemsHint": "One per line.",
+    "extraInfo": "More information",
+    "extraInfoHint": "One per line, as label: value.",
+    "required": "This is needed.",
+    "invalidUrl": "Enter an address that starts with http:// or https://.",
+    "tooLong": "At most {{max}} characters.",
+    "tooMany": "At most {{max}} lines.",
+    "invalidLanguage": "Use a language tag such as en or hu."
+  },
+  "addPage": {
+    "title": "Add listing",
+    "intro": "Paste the listing's text. AI can fill in the other fields from it; check them before you save.",
+    "extract": "Extract with AI",
+    "extractHint": "The text is sent to the configured AI provider.",
+    "needText": "Paste the listing's text first.",
+    "extracted": "The AI filled in the fields below from the text. Check them before you save.",
+    "save": "Save listing",
+    "cancel": "Cancel",
+    "saved": "Listing saved.",
+    "openSaved": "Open the saved listing"
+  },
+  "slot": {
+    "tailorTitle": "Tailor CV",
+    "tailorSoon": "A CV tailored to this listing will be made here once tailoring is available."
+  }
+}

@@ -1,0 +1,12 @@
+# Automated tests and CI. Tests put the database address in place themselves (TEST_DATABASE_URL).
+identity:
+  localOwner: false
+ai:
+  # Never a real provider in tests: canned answers only. Browser runs point fixturesDir at their
+  # answers (SERVICE_AI_FIXTURESDIR); without it every AI call answers AI_PROVIDER_FAILED.
+  provider: fake
+# Automated tests never hit live job boards.
+listings:
+  schedulerEnabled: false
+alerts:
+  matchIntervalSeconds: 3

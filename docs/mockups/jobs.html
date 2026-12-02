@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CVEnhanced: job listings and application tracker (mockup)</title>
+<style>
+  /* Static mockup of the jobs feature (D-21: saved for review, not awaited). Colours mirror
+     service/frontend/src/theme.ts (brand teal, accent orange, dark scheme by default); in the app
+     every colour comes from the theme and every text from the message files. */
+  :root {
+    --brand-1: #c9f2ea; --brand-4: #3cc5ad; --brand-8: #067363;
+    --accent-1: #ffe8cc; --accent-4: #fdb766;
+    --body: #242424; --surface: #2e2e2e; --border: #424242; --text: #c9c9c9; --dimmed: #b8b8b8;
+    --red: #ff8787; --green: #8ce99a; --gray: #a6a7ab;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px; background: #121212; color: #e9e9e9; }
+  h1.page { font-size: 22px; margin: 0 0 4px; }
+  p.note { margin: 0 0 24px; color: #a0a0a0; max-width: 960px; }
+  .frames { display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 40px; }
+  .frame { border: 1px solid #555; border-radius: 12px; overflow: hidden; background: var(--body); color: var(--text); }
+  .frame-label { font-size: 13px; color: #a0a0a0; margin: 0 0 8px; }
+  .desktop { width: 1180px; min-height: 640px; display: grid; grid-template-rows: 56px 1fr; grid-template-columns: 240px 1fr; }
+  .phone { width: 390px; min-height: 844px; display: grid; grid-template-rows: 56px 1fr; }
+  .bar { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid var(--border); font-weight: 700; color: #f0f0f0; }
+  .menu { border-right: 1px solid var(--border); padding: 12px; font-size: 14px; }
+  .cat { font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 0 10px; margin: 8px 0 4px; }
+  .navlink { padding: 8px 10px; border-radius: 8px; }
+  .navlink.active { background: #12342f; color: var(--brand-1); }
+  .content { padding: 16px; }
+  .title { font-size: 28px; font-weight: 650; margin: 0 0 4px; color: #f0f0f0; }
+  .sub { font-size: 14px; color: var(--dimmed); margin: 0 0 16px; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .spread { justify-content: space-between; }
+  .btn { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 8px; background: var(--brand-8); color: #fff; font-weight: 600; font-size: 14px; }
+  .btn.default { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+  .btn.small { height: 28px; font-size: 12px; padding: 0 10px; }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; font-size: 14px; }
+  .seg span { padding: 6px 14px; }
+  .seg .on { background: var(--surface); color: #f0f0f0; font-weight: 600; }
+  .input { border: 1px solid var(--border); border-radius: 8px; height: 36px; padding: 0 12px; display: flex; align-items: center; background: var(--surface); font-size: 14px; color: var(--dimmed); }
+  .tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); margin: 16px 0 12px; font-size: 14px; flex-wrap: wrap; }
+  .tabs span { padding: 8px 12px; }
+  .tabs .on { border-bottom: 2px solid var(--brand-4); color: #f0f0f0; font-weight: 600; }
+  .card { border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 8px; }
+  .card .t { font-weight: 600; color: #f0f0f0; }
+  .meta { font-size: 13px; display: flex; gap: 14px; flex-wrap: wrap; margin-top: 4px; }
+  .badge { font-size: 11px; font-weight: 700; text-transform: uppercase; border-radius: 999px; padding: 2px 8px; display: inline-block; }
+  .saved { background: #373a40; color: var(--gray); }
+  .applied { background: #1b2a3d; color: #a5d8ff; }
+  .interviewing { background: #3a2a14; color: var(--accent-1); }
+  .offer { background: #12342f; color: var(--brand-1); }
+  .rejected { background: #3b1d1d; color: var(--red); }
+  .withdrawn { border: 1px solid #777; color: var(--text); }
+  .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .col { border: 1px solid var(--border); border-radius: 8px; padding: 10px; background: #272727; }
+  .col h3 { margin: 0 0 8px; font-size: 15px; color: #f0f0f0; display: flex; justify-content: space-between; }
+  .menu-pop { border: 1px solid var(--border); border-radius: 8px; background: var(--surface); width: 190px; font-size: 13px; padding: 4px; margin-top: 6px; }
+  .menu-pop div { padding: 6px 8px; border-radius: 6px; }
+  .menu-pop .focus { background: #3a3a3a; outline: 2px solid var(--brand-4); }
+  .grid2 { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+  .section { border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+  .section h2 { margin: 0 0 8px; font-size: 17px; color: #f0f0f0; }
+  ul.items { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 14px; }
+  dt { color: var(--dimmed); }
+  .timeline { border-left: 2px solid var(--brand-8); margin-left: 6px; padding-left: 14px; font-size: 13px; }
+  .timeline div { margin-bottom: 10px; position: relative; }
+  .timeline div::before { content: ''; position: absolute; left: -21px; top: 3px; width: 10px; height: 10px; border-radius: 50%; background: var(--brand-4); }
+  .slot { border: 1px dashed var(--accent-4); border-radius: 8px; padding: 12px; font-size: 13px; }
+  .alert { border-radius: 8px; padding: 10px 12px; font-size: 14px; margin-bottom: 12px; }
+  .alert.info { background: #12342f; color: var(--brand-1); }
+  .alert.warn { background: #3a2a14; color: var(--accent-1); }
+  .label { display: block; font-size: 14px; font-weight: 500; margin: 10px 0 2px; }
+  .area { border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; background: var(--surface); font-size: 13px; color: var(--text); min-height: 90px; white-space: pre-line; }
+  .legend { max-width: 960px; font-size: 14px; color: #c0c0c0; line-height: 1.5; }
+  .legend li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<h1 class="page">CVEnhanced: job listings and application tracker</h1>
+<p class="note">Mockup for review (D-21), built without waiting for approval. Dark scheme (the default); English
+texts shown, Hungarian from the same keys. One page at <code>/jobs</code>: the list, the board
+(<code>?view=board</code>), a listing (<code>?listing=&lt;id&gt;</code>) and "Add listing" (<code>?new=1</code>).</p>
+
+<div class="frames">
+  <div>
+    <p class="frame-label">Desktop: list with status tabs and search</p>
+    <div class="frame desktop">
+      <div class="bar">CVEnhanced <span>☾</span></div>
+      <nav class="menu">
+        <div class="cat">Workspace</div>
+        <div class="navlink">Home</div>
+        <div class="navlink active">Job listings</div>
+        <div class="cat">Account</div>
+        <div class="navlink">Settings</div>
+      </nav>
+      <main class="content">
+        <div class="row spread">
+          <div><div class="title">Job listings</div><p class="sub">What you applied to, or might, and where each application stands.</p></div>
+          <span class="btn">+ Add listing</span>
+        </div>
+        <div class="row spread">
+          <div class="seg"><span class="on">List</span><span>Board</span></div>
+          <div class="input" style="width:360px">Search title or company…</div>
+        </div>
+        <div class="tabs"><span class="on">Active</span><span>Saved</span><span>Applied</span><span>Interviewing</span><span>Offer</span><span>Rejected</span><span>Withdrawn</span><span>Archived</span><span>All</span></div>
+        <div class="card"><div class="row spread"><span class="t">Senior Go Developer</span><span class="badge interviewing">Interviewing</span></div>
+          <div class="meta"><span>Example Systems Kft.</span><span>Budapest · Hybrid</span><span>Saved 28 Nov 2026</span><span>Deadline 15 Dec 2026</span></div></div>
+        <div class="card"><div class="row spread"><span class="t">Platform Engineer</span><span class="badge applied">Applied</span></div>
+          <div class="meta"><span>Sample Cloud Ltd.</span><span>Remote</span><span>Saved 26 Nov 2026</span></div></div>
+        <div class="card"><div class="row spread"><span class="t">Backend Fejlesztő</span><span class="badge saved">Saved</span></div>
+          <div class="meta"><span>Minta Zrt.</span><span>Debrecen</span><span>Saved 25 Nov 2026</span></div></div>
+        <span class="btn default">Load more</span>
+      </main>
+    </div>
+  </div>
+
+  <div>
+    <p class="frame-label">Desktop: board (columns by status, "Move" menu open, keyboard focus on "Offer")</p>
+    <div class="frame desktop">
+      <div class="bar">CVEnhanced <span>☾</span></div>
+      <nav class="menu"><div class="cat">Workspace</div><div class="navlink">Home</div><div class="navlink active">Job listings</div></nav>
+      <main class="content">
+        <div class="row spread"><div class="title">Job listings</div><span class="btn">+ Add listing</span></div>
+        <div class="row spread" style="margin:12px 0"><div class="seg"><span>List</span><span class="on">Board</span></div><div class="input" style="width:360px">Search title or company…</div></div>
+        <div class="board">
+          <div class="col"><h3>Saved <span class="badge saved">3</span></h3>
+            <div class="card"><div class="t">Backend Fejlesztő</div><div class="meta">Minta Zrt.</div><span class="btn default small" style="margin-top:6px">Move ▾</span></div></div>
+          <div class="col"><h3>Applied <span class="badge applied">1</span></h3>
+            <div class="card"><div class="t">Platform Engineer</div><div class="meta">Sample Cloud Ltd.</div><span class="btn default small" style="margin-top:6px">Move ▾</span></div></div>
+          <div class="col"><h3>Interviewing <span class="badge interviewing">1</span></h3>
+            <div class="card"><div class="t">Senior Go Developer</div><div class="meta">Example Systems Kft.</div><span class="btn default small" style="margin-top:6px">Move ▾</span>
+              <div class="menu-pop"><div>Saved</div><div>Applied</div><div class="focus">Offer</div><div>Rejected</div><div>Withdrawn</div><div>Archive</div></div></div></div>
+          <div class="col"><h3>Offer <span class="badge offer">0</span></h3><p class="sub">Nothing here.</p></div>
+          <div class="col"><h3>Rejected <span class="badge rejected">0</span></h3><p class="sub">Nothing here.</p></div>
+          <div class="col"><h3>Withdrawn <span class="badge withdrawn">0</span></h3><p class="sub">Nothing here.</p></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div>
+    <p class="frame-label">Desktop: a listing (sections, notes, deadline, history, AI refine, the tailoring slot)</p>
+    <div class="frame desktop">
+      <div class="bar">CVEnhanced <span>☾</span></div>
+      <nav class="menu"><div class="cat">Workspace</div><div class="navlink">Home</div><div class="navlink active">Job listings</div></nav>
+      <main class="content">
+        <p class="sub">← All listings</p>
+        <div class="row spread"><div><div class="title">Senior Go Developer</div><p class="sub">Example Systems Kft. · Budapest · Hybrid</p></div>
+          <div class="row"><span class="badge interviewing">Interviewing</span><span class="btn default">Change status ▾</span><span class="btn default">Edit</span><span class="btn default">✦ Refine with AI</span></div></div>
+        <div class="grid2">
+          <div>
+            <div class="section"><h2>Requirements</h2><ul class="items"><li>5+ years of Go in production</li><li>PostgreSQL and SQL performance tuning</li><li>Experience with Kubernetes</li></ul></div>
+            <div class="section"><h2>Nice to have</h2><ul class="items"><li>Hungarian language skills</li></ul></div>
+            <div class="section"><h2>Responsibilities</h2><ul class="items"><li>Design and build backend services</li></ul></div>
+            <div class="section"><h2>Benefits</h2><ul class="items"><li>Flexible hours</li></ul></div>
+            <div class="section"><h2>More information</h2><dl><dt>Team</dt><dd>Platform</dd><dt>Contract</dt><dd>Permanent</dd></dl></div>
+            <div class="section"><h2>Description</h2><p class="sub">Show the whole text ▾</p></div>
+          </div>
+          <div>
+            <div class="slot"><b>Tailor CV</b> — slot for the tailoring slice (a "Tailor CV" button and its result appear here).</div>
+            <div class="section" style="margin-top:12px"><h2>Details</h2><dl><dt>Source</dt><dd>Open the listing page ↗</dd><dt>Employment</dt><dd>full_time</dd><dt>Salary</dt><dd>As stated on the page</dd><dt>Language</dt><dd>en</dd><dt>Captured</dt><dd>28 Nov 2026, 09:15</dd></dl></div>
+            <div class="section"><h2>Deadline</h2><div class="row"><div class="input">2026-12-15</div><span class="btn small">Save</span></div></div>
+            <div class="section"><h2>Notes</h2><div class="area">Ask about on-call.</div><span class="btn small" style="margin-top:8px">Save notes</span></div>
+            <div class="section"><h2>Status history</h2><div class="timeline"><div>Saved · 25 Nov 2026, 10:02</div><div>Applied · 26 Nov 2026, 12:00</div><div>Interviewing · 28 Nov 2026, 09:30</div></div></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div>
+    <p class="frame-label">Phone: "Add listing" after "Extract with AI"</p>
+    <div class="frame phone">
+      <div class="bar">☰ CVEnhanced <span>☾</span></div>
+      <main class="content">
+        <div class="title">Add listing</div>
+        <div class="alert info">The AI filled in the fields below from the text. Check them before you save.</div>
+        <div class="alert warn">1 item the AI suggested was not found in the text and was left out.</div>
+        <span class="label">Listing text *</span><div class="area">Senior Go Developer — Example Systems Kft.
+We are looking for…</div>
+        <div class="row" style="margin-top:8px"><span class="btn default">✦ Extract with AI</span></div>
+        <span class="label">Title *</span><div class="input">Senior Go Developer</div>
+        <span class="label">Company *</span><div class="input">Example Systems Kft.</div>
+        <span class="label">Address of the listing</span><div class="input">https://jobs.example.com/123</div>
+        <span class="label">Requirements (one per line)</span><div class="area">5+ years of Go in production
+PostgreSQL and SQL performance tuning</div>
+        <div class="row" style="margin-top:12px"><span class="btn">Save listing</span><span class="btn default">Cancel</span></div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<ul class="legend">
+  <li>Status colours come from theme colour names (gray, blue, accent, brand, red; checked for contrast in both schemes); the badge text always names the status, so colour is never the only cue.</li>
+  <li>The board's columns are the six active statuses; archived listings appear only in the list's "Archived" tab. A card moves with its "Move" menu (keyboard: Enter opens, arrows choose, Enter moves); there is no drag and drop.</li>
+  <li>Leaving "Archived" needs "Restore": the status control of an archived listing offers only restore targets.</li>
+  <li>"Refine with AI" and "Extract with AI" show the error's text when AI is not set up (AI_NOT_CONFIGURED), with a link to About, which explains how to add a key.</li>
+  <li>The dashed box is the slot the tailoring slice fills through the registry; until then it says that tailoring is coming.</li>
+</ul>
+</body>
+</html>

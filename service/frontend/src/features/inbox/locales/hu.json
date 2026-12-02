@@ -1,0 +1,43 @@
+{
+  "nav": {
+    "title": "Értesítések"
+  },
+  "title": "Értesítések",
+  "intro": "Emlékeztetők az álláshirdetéseidről: közeledő határidők és jelentkezések, amelyek után érdemes érdeklődnöd.",
+  "bell": {
+    "label": "Értesítések",
+    "unread_one": "Értesítések: {{count}} olvasatlan",
+    "unread_other": "Értesítések: {{count}} olvasatlan",
+    "overflow": "99+"
+  },
+  "filter": {
+    "label": "Mely értesítések látszódjanak",
+    "all": "Mind",
+    "unread": "Olvasatlan"
+  },
+  "list": {
+    "label": "Értesítések",
+    "empty": "Még nincs értesítésed. A határidőkről és az érdeklődésről szóló emlékeztetők ide érkeznek.",
+    "emptyUnread": "Nincs olvasatlan értesítésed.",
+    "unread": "Olvasatlan"
+  },
+  "markRead": "Olvasottnak jelölöm",
+  "markReadLabel": "Olvasottnak jelölöm: {{text}}",
+  "markAllRead": "Mindet olvasottnak jelölöm",
+  "allRead": "Minden értesítést elolvastál.",
+  "settingsHint": "Azt, hogy mikor érkezzenek emlékeztetők, a Beállításokban adhatod meg.",
+  "openSettings": "Emlékeztetők beállításai",
+  "text": {
+    "listing": "{{title}} ({{company}})",
+    "untitled": "cím nélküli álláshirdetés",
+    "deadline": {
+      "today": "Ma jár le a jelentkezési határidő: {{listing}}.",
+      "tomorrow": "Holnap, {{date}} jár le a jelentkezési határidő: {{listing}}.",
+      "soon_one": "{{count}} nap múlva, {{date}} jár le a jelentkezési határidő: {{listing}}.",
+      "soon_other": "{{count}} nap múlva, {{date}} jár le a jelentkezési határidő: {{listing}}."
+    },
+    "followUp_one": "{{count}} napja jelentkeztél: {{listing}}. Ideje érdeklődni.",
+    "followUp_other": "{{count}} napja jelentkeztél: {{listing}}. Ideje érdeklődni.",
+    "unknown": "Új értesítésed érkezett."
+  }
+}

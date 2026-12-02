@@ -1,0 +1,129 @@
+<!doctype html>
+<!-- Mockup (D-21) of the side panel's Profile section: importing the owner's own LinkedIn profile
+     (D-06, D-30), and the panel in the light and the dark scheme. Static, for review; the built
+     panel is extension/src/sidepanel/ProfileSection.tsx. Fictional data (D-24). The colours below
+     are Mantine's and the brand palette of src/theme.ts, written out because a mockup has no
+     build step. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Mockup: profile import in the extension</title>
+    <style>
+      :root { font: 14px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+      body { margin: 0; padding: 24px; background: #e9ecef; color: #212529; }
+      h1 { font-size: 20px; margin: 0 0 4px; }
+      p.lead { margin: 0 0 20px; max-width: 70ch; }
+      .row { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+      figure { margin: 0; }
+      figcaption { font-size: 12px; margin: 6px 0 0; max-width: 360px; }
+      .panel { width: 360px; border-radius: 8px; padding: 12px; box-sizing: border-box; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); }
+      .light { background: #ffffff; color: #212529; }
+      .dark { background: #242424; color: #c9c9c9; }
+      .brand { font-weight: 650; font-size: 18px; margin: 0 0 10px; }
+      .dark .brand, .dark h2 { color: #ffffff; }
+      .card { border: 1px solid #dee2e6; border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+      .dark .card { border-color: #424242; }
+      h2 { font-size: 16px; margin: 0 0 8px; }
+      .note { border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; background: #e6fcf8; color: #035c4f; }
+      .dark .note { background: rgba(21, 162, 140, 0.15); color: #98e3d5; }
+      .note strong { display: block; margin-bottom: 2px; }
+      .badge { display: inline-block; border-radius: 6px; padding: 2px 8px; font-size: 12px; background: #f1f3f5; color: #495057; margin-bottom: 8px; }
+      .dark .badge { background: #2e2e2e; color: #c9c9c9; }
+      .buttons { display: flex; gap: 6px; margin: 6px 0; flex-wrap: wrap; }
+      button { font: inherit; border-radius: 8px; padding: 5px 12px; border: 1px solid #ced4da; background: #ffffff; color: #212529; }
+      .dark button { background: #2e2e2e; color: #ffffff; border-color: #424242; }
+      button.primary { background: #067363; color: #ffffff; border-color: #067363; }
+      button[disabled] { opacity: 0.55; }
+      ul { margin: 4px 0 6px; padding-left: 18px; }
+      li { margin: 2px 0; }
+      .dim { font-size: 12px; color: #495057; }
+      .dark .dim { color: #a6a6a6; }
+      .ok { border-radius: 8px; padding: 8px 10px; background: #e6fcf5; color: #0b5c46; }
+      .dark .ok { background: rgba(18, 184, 134, 0.15); color: #96f2d7; }
+      a { color: inherit; font-weight: 600; }
+      .footer { border: 1px solid #dee2e6; border-radius: 8px; padding: 6px 10px; font-size: 13px; }
+      .dark .footer { border-color: #424242; }
+    </style>
+  </head>
+  <body>
+    <h1>Profile import in the side panel</h1>
+    <p class="lead">
+      On a LinkedIn profile page the Profile section takes the listing's place. Nothing is read until the owner presses
+      “Read this page”; the profile page shows the first entries of a section, so the owner opens “Show all” and reads
+      that page too. “Send to CVEnhanced” makes an import (no AI), reviewed and applied in the web app. The panel follows the
+      browser's scheme (left: light, right: dark) unless the options say Light or Dark.
+    </p>
+    <div class="row">
+      <figure>
+        <div class="panel light">
+          <p class="brand">CVEnhanced</p>
+          <div class="card">
+            <h2>Profile</h2>
+            <div class="note"><strong>Import your own profile</strong>Use this on your own profile only. Nothing is read until you press “Read this page”, and only the page you see. The profile page shows the first entries of each section: open “Show all” for a section and read that page too.</div>
+            <span class="badge">This page: your profile</span>
+            <div class="buttons"><button class="primary">Read this page</button></div>
+            <p><em>Nothing read yet.</em></p>
+            <div class="buttons"><button disabled>Send to CVEnhanced</button></div>
+            <p class="dim">CVEnhanced makes an import of it, without AI. Nothing in your CV changes until you review and apply it in the web app.</p>
+          </div>
+          <div class="footer">● Connected as Alex Example</div>
+        </div>
+        <figcaption>1. On the profile page, before reading (light scheme).</figcaption>
+      </figure>
+
+      <figure>
+        <div class="panel light">
+          <p class="brand">CVEnhanced</p>
+          <div class="card">
+            <h2>Profile</h2>
+            <span class="badge">This page: all of “Experience”</span>
+            <div class="buttons"><button class="primary">Read this page again</button><button>Clear</button></div>
+            <p><strong>Read so far: Alex Example</strong></p>
+            <ul>
+              <li>Name and headline: read from the profile page</li>
+              <li>About: read from the profile page</li>
+              <li>Experience: 6 positions from the details page</li>
+              <li>Education: 1 school from the profile page</li>
+              <li>Skills: 2 skills from the profile page<br /><span class="dim">The profile page shows only the first ones: open “Show all” and read that page too.</span></li>
+              <li>Languages: 2 languages from the profile page</li>
+            </ul>
+            <div class="buttons"><button>Send again</button></div>
+            <div class="ok">Sent. The import is ready to review.<br /><a href="#">Review in the web app</a></div>
+          </div>
+        </div>
+        <figcaption>2. After reading the profile page and the experience “Show all” page, and sending.</figcaption>
+      </figure>
+
+      <figure>
+        <div class="panel dark">
+          <p class="brand">CVEnhanced</p>
+          <div class="card">
+            <h2>Profile</h2>
+            <span class="badge">This page: your profile</span>
+            <div class="buttons"><button class="primary">Read this page</button><button>Clear</button></div>
+            <p><strong>Read so far: Alex Example</strong></p>
+            <ul>
+              <li>Experience: 3 positions from the profile page<br /><span class="dim">The profile page shows only the first ones: open “Show all” and read that page too.</span><br /><span class="dim">1 entry could not be read (no dates found).</span></li>
+            </ul>
+            <p class="dim">Pair the extension with CVEnhanced to send your profile. <a href="#">Open settings</a></p>
+          </div>
+          <div class="footer">● Not paired with CVEnhanced</div>
+        </div>
+        <figcaption>3. The same section in the dark scheme, not paired yet.</figcaption>
+      </figure>
+
+      <figure>
+        <div class="panel light">
+          <p class="brand">CVEnhanced settings</p>
+          <div class="card">
+            <h2>Appearance</h2>
+            <p>Colour scheme<br /><span class="dim">For the side panel, this page and the bar the extension shows on a form it filled.</span></p>
+            <div class="buttons"><button>System (follow the browser) ▾</button></div>
+            <p class="dim">Options: System (follow the browser) · Light · Dark</p>
+          </div>
+        </div>
+        <figcaption>4. The options page's new Appearance section.</figcaption>
+      </figure>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "nav": {
+    "title": "About"
+  },
+  "title": "About CVEnhanced",
+  "backend": "Server",
+  "webApp": "Web app",
+  "version": "Version",
+  "commit": "Commit",
+  "environment": "Environment",
+  "signIn": "Sign-in",
+  "signInOn": "Switched on",
+  "signInOff": "Switched off (single owner)",
+  "ownerMode": "Local-owner mode",
+  "ai": "AI",
+  "aiConfigured": "Configured",
+  "aiConfiguredWith": "Configured ({{provider}})",
+  "aiNotConfigured": "Not configured",
+  "aiHint": "AI features (CV import, tailoring, cover letters) need the key of one AI provider. Put a file named ANTHROPIC_API_KEY, OPENAI_API_KEY or GEMINI_API_KEY, holding only the key, into the secrets folder of the stack and restart the backend."
+}

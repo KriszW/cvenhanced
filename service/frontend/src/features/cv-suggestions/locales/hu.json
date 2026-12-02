@@ -1,0 +1,102 @@
+{
+  "nav": {
+    "title": "Önéletrajz javítása"
+  },
+  "title": "Az önéletrajzom javítása",
+  "intro": "Ellenőrzések a gyakori hibákra, és MI-javaslatok az önéletrajzod minden részéhez. Te döntesz: elfogadsz egy javaslatot (ha akarod, előbb átírod), vagy elveted. Az elfogadott szöveg rögtön az önéletrajzodba kerül; az előző változat megmarad az előzmények között.",
+  "privacy": "Az elemzés elküldi az önéletrajzodat a beállított MI-szolgáltatónak. Az ellenőrzések MI nélkül is működnek.",
+  "run": "Önéletrajz elemzése",
+  "runAgain": "Újraelemzés",
+  "empty": "Még nincs elemzés. Futtass egyet, és megmutatjuk, min lehet javítani.",
+  "pending": "Az MI olvassa az önéletrajzodat. Az ellenőrzések eredménye már lent van.",
+  "analysed": "Az önéletrajzod {{revision}}. változatát elemeztük, {{time}}",
+  "analysedSample": "A minta-önéletrajzot elemeztük, {{time}}",
+  "outdated": "Az önéletrajzod megváltozott az elemzés óta. Elemezd újra, hogy a mostani változatra kapj javaslatokat.",
+  "ai": {
+    "notConfiguredTitle": "Az MI-javaslatok nincsenek beállítva",
+    "notConfigured": "MI-szolgáltató nélkül csak az ellenőrzéseket kapod.",
+    "openAbout": "Az MI beállítása",
+    "failedTitle": "Az MI-javaslatok nem sikerültek",
+    "dropped_one": "{{count}} javaslatot kivettünk, mert kitalált számot tartalmazott.",
+    "dropped_other": "{{count}} javaslatot kivettünk, mert kitalált számokat tartalmaztak."
+  },
+  "checks": {
+    "title": "Ellenőrzések",
+    "none": "Az ellenőrzések nem találtak semmit."
+  },
+  "suggestions": {
+    "title": "Javaslatok",
+    "none": "Az MI-nek nincs javaslata."
+  },
+  "kinds": {
+    "weak_verb": "Gyenge ige",
+    "missing_metric": "Nincs mérőszám",
+    "too_long": "Túl hosszú",
+    "vague": "Homályos",
+    "typo": "Helyesírás",
+    "tense": "Igeidő",
+    "duplicate": "Ismétlés",
+    "ats_risk": "ATS-kockázat",
+    "other": "Egyéb"
+  },
+  "codes": {
+    "use_strong_verb": "Kezdd egy erős igével, amely elmondja, mit csináltál.",
+    "add_metric": "Mutasd meg az eredményt egy számmal.",
+    "shorten": "Rövidítsd le.",
+    "be_specific": "Fogalmazz konkrétabban.",
+    "fix_spelling": "Javítsd a helyesírást vagy a nyelvtant.",
+    "fix_tense": "Egy igeidőt használj.",
+    "remove_duplicate": "Ez egy másik pontot ismétel.",
+    "ats_wording": "A jelentkezéskezelő rendszerek ezt rosszul olvashatják.",
+    "improve_wording": "Ezt jobban is meg lehetne fogalmazni.",
+    "empty_highlights": "Ennél a tételnél nincs sem felsoroláspont, sem leírás.",
+    "long_bullet": "Ez a felsoroláspont nagyon hosszú.",
+    "missing_dates": "Ennél a tételnél nincsenek dátumok.",
+    "missing_email": "Az önéletrajzodban nincs e-mail-cím.",
+    "missing_phone": "Az önéletrajzodban nincs telefonszám.",
+    "missing_location": "Az önéletrajzod nem mondja meg, hol laksz.",
+    "mixed_date_precision": "Egyes dátumokban van nap, másokban csak hónap: írd őket egyformán."
+  },
+  "sections": {
+    "basics": "Személyes adatok",
+    "work": "Szakmai tapasztalat",
+    "education": "Tanulmányok",
+    "projects": "Projektek",
+    "volunteer": "Önkéntes munka",
+    "awards": "Díjak",
+    "publications": "Publikációk",
+    "custom": "Saját szakaszok",
+    "whole": "Az egész önéletrajz"
+  },
+  "fields": {
+    "headline": "Címsor",
+    "summary": "Összefoglaló",
+    "position": "Munkakör",
+    "description": "Leírás",
+    "area": "Szak",
+    "email": "E-mail",
+    "phone": "Telefon",
+    "location": "Lakhely",
+    "dates": "Dátumok",
+    "highlights": "Felsoroláspontok",
+    "highlight": "{{number}}. felsoroláspont"
+  },
+  "item": {
+    "gone": "Egy tétel, amely már nincs az önéletrajzodban",
+    "now": "Most",
+    "empty": "(üres)",
+    "rationale": "Miért: {{text}}",
+    "text": "A szöveged",
+    "proposalHint": "A javasolt szöveg: elfogadás előtt nyugodtan írd át.",
+    "noProposal": "Írd meg magad az új szöveget.",
+    "removes": "Ha üres szöveggel fogadod el, ez a felsoroláspont törlődik.",
+    "placeholders": "Előbb cseréld le ezeket a saját adataidra: {{placeholders}}.",
+    "accept": "Elfogadás",
+    "dismiss": "Elvetés",
+    "openEditor": "Módosítás a szerkesztőben",
+    "accepted": "Elfogadva",
+    "dismissed": "Elvetve",
+    "acceptedNotice": "Az önéletrajzod frissült.",
+    "conflict": "Az önéletrajzodat máshol módosították. Újra betöltöttük; próbáld meg még egyszer."
+  }
+}

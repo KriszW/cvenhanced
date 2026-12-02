@@ -1,0 +1,20 @@
+/* A cover letter: the CV's header from the template's stylesheet, then plain paragraphs. No
+   colour is written here; the variables come from the renderer. */
+.letter .letter-contact { margin-top: .8em; }
+.letter .letter-contact .contact { font-size: .95em; }
+.letter .letter-meta { margin-top: 2em; }
+.letter .letter-date { color: var(--muted); }
+.letter .letter-recipient { margin-top: .4em; font-weight: 600; }
+.letter .letter-subject {
+  margin-top: 1.6em;
+  font-size: 1.05em;
+  font-weight: 700;
+  color: var(--accent);
+  border: 0;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.letter .letter-body { margin-top: 1.2em; line-height: 1.5; }
+.letter .letter-body p { margin-top: .85em; white-space: pre-line; break-inside: avoid; page-break-inside: avoid; }
+.letter .letter-body p:first-child { margin-top: 0; }
+.letter .letter-signature { font-weight: 600; margin-top: .4em; }

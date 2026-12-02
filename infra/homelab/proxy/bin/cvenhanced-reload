@@ -1,0 +1,6 @@
+#!/bin/sh
+# Reload nginx after a blue/green slot switch (deploy/deploy.yml, proxy_reload_cmd): validate the
+# configuration first so a broken upstream file never replaces the active workers.
+set -eu
+nginx -t -q
+exec nginx -s reload

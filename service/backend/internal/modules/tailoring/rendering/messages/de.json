@@ -1,0 +1,21 @@
+{
+  "title": "Vorbereitung auf das Vorstellungsgespräch",
+  "why_they_ask": "Warum sie fragen: {{text}}",
+  "from": "aus: {{items}}",
+  "answer_outline": "Antwortskizze: {{text}}",
+  "gap_requirement": "Fehlende Anforderung: {{text}}",
+  "gap_strategy": "So gehst du damit um: {{text}}",
+  "notes": "Deine Notizen: {{text}}",
+  "answer_draft": "Deine Antwort: {{text}}",
+  "questions_to_ask": "Fragen an das Unternehmen",
+  "checklist": "Checkliste",
+  "done": "(erledigt)",
+  "categories": {
+    "role": "Die Stelle",
+    "technical": "Fachliche Fragen",
+    "behavioural": "Verhaltensfragen",
+    "motivation": "Motivation",
+    "company": "Das Unternehmen",
+    "gap": "Lücken im Lebenslauf"
+  }
+}

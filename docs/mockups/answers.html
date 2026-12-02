@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CVEnhanced: answer library and how autofill works (mockup)</title>
+<style>
+  /* Static mockup of the answers feature (D-21: saved for review, not awaited). Colours mirror
+     service/frontend/src/theme.ts (brand teal, accent orange, dark scheme by default); in the app
+     every colour comes from the theme and every text from the message files. */
+  :root {
+    --brand-1: #c9f2ea; --brand-4: #3cc5ad; --brand-8: #067363;
+    --accent-1: #ffe8cc; --accent-4: #fdb766;
+    --body: #242424; --surface: #2e2e2e; --border: #424242; --text: #c9c9c9; --dimmed: #b8b8b8;
+    --red: #ff8787; --green: #8ce99a; --gray: #a6a7ab;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px; background: #121212; color: #e9e9e9; }
+  h1.page { font-size: 22px; margin: 0 0 4px; }
+  p.note { margin: 0 0 24px; color: #a0a0a0; max-width: 980px; }
+  .frames { display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 40px; }
+  .frame { border: 1px solid #555; border-radius: 12px; overflow: hidden; background: var(--body); color: var(--text); }
+  .frame-label { font-size: 13px; color: #a0a0a0; margin: 0 0 8px; }
+  .desktop { width: 1180px; }
+  .phone { width: 390px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; padding: 0 16px; height: 56px; border-bottom: 1px solid var(--border); font-weight: 700; color: #f0f0f0; }
+  .shell { display: grid; grid-template-columns: 220px 1fr; }
+  .nav { border-right: 1px solid var(--border); padding: 12px; font-size: 14px; }
+  .nav div { padding: 8px 10px; border-radius: 6px; }
+  .nav .on { background: #12342f; color: var(--brand-1); font-weight: 600; }
+  .content { padding: 16px; }
+  .title { font-size: 26px; font-weight: 650; margin: 0 0 4px; color: #f0f0f0; }
+  .sub { font-size: 14px; color: var(--dimmed); margin: 0 0 12px; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .spread { justify-content: space-between; align-items: flex-start; }
+  .btn { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 8px; background: var(--brand-8); color: #fff; font-weight: 600; font-size: 14px; white-space: nowrap; }
+  .btn.default { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+  .btn.red { background: #8a2a2a; }
+  .btn.subtle { background: transparent; color: var(--red); }
+  .btn.small { height: 28px; font-size: 12px; padding: 0 10px; }
+  .card { border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+  .card h2 { font-size: 16px; margin: 0 0 8px; color: #f0f0f0; }
+  .card h3 { font-size: 14px; margin: 0 0 6px; color: #f0f0f0; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  ul.check { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+  ul.check li { padding: 4px 0 4px 26px; position: relative; }
+  ul.check li::before { content: '✓'; position: absolute; left: 0; width: 18px; height: 18px; border-radius: 50%; background: #12342f; color: var(--brand-1); display: grid; place-items: center; font-size: 11px; }
+  ul.never li::before { content: '✕'; background: #4a1f1f; color: #ffc9c9; }
+  .badge { font-size: 11px; font-weight: 700; text-transform: uppercase; border-radius: 999px; padding: 2px 8px; display: inline-block; }
+  .b-learned { background: #3a2a14; color: var(--accent-1); }
+  .b-manual { background: #12342f; color: var(--brand-1); }
+  .b-outline { border: 1px solid var(--border); color: var(--gray); }
+  .b-ai { border: 1px solid var(--accent-4); color: var(--accent-1); }
+  .field { border: 1px solid var(--border); border-radius: 8px; padding: 8px; background: var(--surface); font-size: 13px; margin: 4px 0 8px; }
+  .meta { font-size: 12px; color: var(--dimmed); display: flex; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
+  .answer { white-space: pre-wrap; font-size: 14px; margin: 6px 0; }
+  .label { font-size: 13px; font-weight: 600; color: #f0f0f0; }
+  .help { font-size: 12px; color: var(--dimmed); }
+  .alert { border-radius: 8px; padding: 10px 12px; background: #3a1f1f; border: 1px solid #6a2f2f; font-size: 13px; margin-bottom: 12px; }
+  .modal { width: 560px; border: 1px solid var(--border); border-radius: 10px; background: var(--body); padding: 16px; }
+  .modal h2 { margin: 0 0 12px; font-size: 18px; color: #f0f0f0; }
+</style>
+</head>
+<body>
+<h1 class="page">Answer library and how autofill works</h1>
+<p class="note">Mockup for review (D-21), built without waiting. Route <code>/answers</code> (menu: "Answer library").
+The page explains what the extension's autofill fills, what it never fills (sensitive questions, consents) and that it
+never submits; then the owner's saved answers: search, add, edit, remove, and which came from the extension's
+"Save answers" (with the site they were saved on and how often autofill used them). Fictional data only (D-24).</p>
+
+<p class="frame-label">1. The page (desktop)</p>
+<div class="frames">
+  <div class="frame desktop">
+    <div class="bar"><span>CVEnhanced</span><span>☾</span></div>
+    <div class="shell">
+      <div class="nav"><div>Home</div><div>Main CV</div><div>Job listings</div><div>Tailored CVs</div><div class="on">Answer library</div><div>Settings</div></div>
+      <div class="content">
+        <div class="row spread">
+          <div>
+            <h1 class="title">Answer library</h1>
+            <p class="sub">Your answers to the questions application forms ask. The browser extension reuses them when a form asks something similar, and its Save answers button keeps the answers you give on a form.</p>
+          </div>
+          <span class="btn">＋ Add answer</span>
+        </div>
+        <div class="card" role="region" aria-label="How autofill works">
+          <h2>How autofill works</h2>
+          <p class="sub">When you ask the browser extension to fill in an application form, it goes through the form field by field. You see what it filled and where each value came from.</p>
+          <div class="cols">
+            <div>
+              <h3>What it fills</h3>
+              <ul class="check">
+                <li>Contact details, address, links, work authorisation, salary expectation, notice period, start date … from your application profile.</li>
+                <li>Your current job, years of experience (counted from the dates in your CV), education and languages.</li>
+                <li>Questions you have answered before, from this library (a similar question is marked to check).</li>
+                <li>Other open questions get an AI draft from your CV and the listing, always marked to check.</li>
+                <li>CV upload fields get the CV tailored to the listing as a PDF, or your main CV.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>What it never fills</h3>
+              <ul class="check never">
+                <li>Sensitive questions: gender, pronouns, ethnicity, disability, veteran status, sexual orientation, religion, age, marital or family status, health, criminal record, union membership, political opinion. Highlighted for you, never sent to AI, never saved here.</li>
+                <li>Consents and declarations: only you can give them.</li>
+                <li>It never submits a form.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div style="max-width: 440px"><span class="label">Search answers</span><div class="field">🔍 salary</div></div>
+        <div class="card" aria-label="How did you hear about us?">
+          <div class="row spread"><b>How did you hear about us?</b><span class="row"><span class="btn small default">✎ Edit</span><span class="btn small subtle">🗑 Remove</span></span></div>
+          <p class="answer">From a former colleague who works in the payments team.</p>
+          <div class="row"><span class="badge b-learned">From the extension</span><span class="badge b-outline">English</span></div>
+          <div class="meta"><span>Used 3 times</span><span>Last used 27 Nov 2026, 10:00</span><span>Saved on careers.example.com</span><span>Changed 21 Nov 2026, 09:00</span></div>
+        </div>
+        <div class="card" aria-label="Why do you want to work with us?">
+          <div class="row spread"><b>Why do you want to work with us?</b><span class="row"><span class="btn small default">✎ Edit</span><span class="btn small subtle">🗑 Remove</span></span></div>
+          <p class="answer">I want to build calm, reliable payment services in Go for a team that ships often.</p>
+          <div class="row"><span class="badge b-learned">From the extension</span><span class="badge b-ai">Started as an AI draft</span><span class="badge b-outline">Any language</span><span class="badge b-outline">• motivation</span></div>
+          <div class="meta"><span>Not used yet</span><span>Saved on jobs.example.org</span><span>Changed 20 Nov 2026, 15:30</span></div>
+        </div>
+        <div class="card" aria-label="Miért szeretnél nálunk dolgozni?">
+          <div class="row spread"><b>Miért szeretnél nálunk dolgozni?</b><span class="row"><span class="btn small default">✎ Edit</span><span class="btn small subtle">🗑 Remove</span></span></div>
+          <p class="answer">Mert stabil, jól mérhető Go szolgáltatásokat szeretnék építeni.</p>
+          <div class="row"><span class="badge b-manual">Added by you</span><span class="badge b-outline">Hungarian</span></div>
+          <div class="meta"><span>Used once</span><span>Changed 18 Nov 2026, 08:10</span></div>
+        </div>
+        <span class="btn default">Load more</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="frames">
+  <div>
+    <p class="frame-label">2. Add or edit an answer (dialog)</p>
+    <div class="modal" role="dialog" aria-label="Add an answer">
+      <h2>Add an answer</h2>
+      <span class="label">Question *</span><div class="help">As forms ask it, for example “How did you hear about us?”</div>
+      <div class="field">Why do you want to work with us?</div>
+      <span class="label">Answer *</span>
+      <div class="field" style="min-height: 80px">I want to build calm, reliable payment services in Go…</div>
+      <span class="label">Language</span><div class="help">Autofill uses an answer only on forms in its language.</div>
+      <div class="field">English ▾ (Any language, English, Hungarian, German, French, …)</div>
+      <span class="label">Tags</span><div class="help">Optional words to find the answer by.</div>
+      <div class="field"><span class="badge b-outline">motivation ✕</span></div>
+      <div class="row" style="justify-content: flex-end"><span class="btn default">Cancel</span><span class="btn">Save</span></div>
+    </div>
+  </div>
+  <div>
+    <p class="frame-label">3. A sensitive question is refused (the API's 422 AUTOFILL_SENSITIVE_QUESTION)</p>
+    <div class="modal" role="dialog" aria-label="Add an answer" style="width: 480px">
+      <h2>Add an answer</h2>
+      <span class="label">Question *</span><div class="field">What is your gender?</div>
+      <span class="label">Answer *</span><div class="field">Prefer not to say</div>
+      <div class="alert">⚠ Something went wrong<br>This is a sensitive question (such as gender, ethnicity, disability or age). Autofill never answers these, so its answer is not saved.</div>
+      <div class="row" style="justify-content: flex-end"><span class="btn default">Cancel</span><span class="btn">Save</span></div>
+    </div>
+    <p class="frame-label" style="margin-top: 24px">4. Remove (confirmation)</p>
+    <div class="modal" role="dialog" aria-label="Remove this answer?" style="width: 480px">
+      <h2>Remove this answer?</h2>
+      <p class="sub">Autofill will no longer use your answer to “How did you hear about us?”.</p>
+      <div class="row" style="justify-content: flex-end"><span class="btn default">Cancel</span><span class="btn red">Remove</span></div>
+    </div>
+  </div>
+  <div>
+    <p class="frame-label">5. Phone: one column, the explainer's lists stacked</p>
+    <div class="frame phone">
+      <div class="bar"><span>CVEnhanced</span><span>☰</span></div>
+      <div class="content">
+        <h1 class="title" style="font-size: 22px">Answer library</h1>
+        <p class="sub">Your answers to the questions application forms ask…</p>
+        <span class="btn">＋ Add answer</span>
+        <div class="card" style="margin-top: 12px"><h2>How autofill works</h2><h3>What it fills</h3><p class="help">✓ Profile · ✓ CV · ✓ This library · ✓ AI drafts to check · ✓ CV file</p><h3>What it never fills</h3><p class="help">✕ Sensitive questions · ✕ Consents · ✕ Never submits</p></div>
+        <div class="field">🔍 Search answers</div>
+        <div class="card"><b>How did you hear about us?</b><p class="answer">From a former colleague…</p><div class="row"><span class="badge b-learned">From the extension</span></div><div class="row" style="margin-top: 8px"><span class="btn small default">Edit</span><span class="btn small subtle">Remove</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

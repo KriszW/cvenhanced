@@ -1,0 +1,258 @@
+{
+  "headline": null,
+  "summary": "Backend engineer with nine years of building payment services in Go and PostgreSQL. I like simple designs, measurable results and teams that ship calmly.",
+  "section_order": [
+    "summary",
+    "skills",
+    "work",
+    "education",
+    "projects",
+    "certifications",
+    "languages",
+    "awards",
+    "publications",
+    "volunteer",
+    "custom:0193b3a4-6f3e-7c2a-9d1e-5b8f0c000012",
+    "interests"
+  ],
+  "hidden_sections": [],
+  "work": [
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c000001",
+      "company": "Example Payments Ltd.",
+      "position": "Senior Backend Engineer",
+      "location": "Budapest",
+      "employment_type": "full_time",
+      "start_date": "2021-03",
+      "end_date": "",
+      "url": "",
+      "summary": "Card payments platform team of eight engineers.",
+      "highlights": [
+        "Introduced contract-first APIs: twelve services now generate their clients from OpenAPI.",
+        "Led the move of the card payment API to an event-driven design, cutting p95 latency by 60%.",
+        "Mentored four engineers; two of them now lead teams."
+      ],
+      "keywords": [
+        "Go",
+        "PostgreSQL",
+        "Kafka",
+        "OpenAPI",
+        "Kubernetes"
+      ]
+    },
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c000002",
+      "company": "Sample Logistics Zrt.",
+      "position": "Backend Developer",
+      "location": "Debrecen",
+      "employment_type": "full_time",
+      "start_date": "2017-09",
+      "end_date": "2021-02",
+      "url": "",
+      "summary": "",
+      "highlights": [
+        "Built the route planning service behind 3,000 deliveries a day.",
+        "Cut cloud costs by 25% by moving batch jobs to interruptible machines."
+      ],
+      "keywords": [
+        "Java",
+        "Spring",
+        "AWS"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c000004",
+      "institution": "Example University of Technology",
+      "area": "Computer Science",
+      "study_type": "MSc",
+      "start_date": "2015-09",
+      "end_date": "2017-06",
+      "score": "Distinction",
+      "courses": [
+        "Distributed systems",
+        "Database internals"
+      ],
+      "highlights": [
+        "Thesis: consistent caching for read-heavy services."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c000005",
+      "name": "Backend",
+      "level": "Expert",
+      "category": "",
+      "keywords": [
+        "Go",
+        "PostgreSQL",
+        "Kafka",
+        "REST",
+        "gRPC",
+        "Java",
+        "Rust"
+      ]
+    },
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c000006",
+      "name": "Cloud and operations",
+      "level": "Advanced",
+      "category": "",
+      "keywords": [
+        "Kubernetes",
+        "Terraform",
+        "AWS",
+        "Observability"
+      ]
+    },
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c000007",
+      "name": "Ways of working",
+      "level": "",
+      "category": "",
+      "keywords": [
+        "Code review",
+        "Test-driven development",
+        "Incident reviews"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c000008",
+      "name": "Open-source task queue",
+      "description": "A small, dependable task queue on PostgreSQL.",
+      "highlights": [
+        "Used in production by three companies."
+      ],
+      "keywords": [
+        "Go",
+        "PostgreSQL"
+      ],
+      "url": "https://example.com/task-queue",
+      "start_date": "2022-01",
+      "end_date": ""
+    }
+  ],
+  "certifications": [
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c000009",
+      "name": "Example Cloud Architect Professional",
+      "issuer": "Example Cloud Institute",
+      "date": "2023-05",
+      "url": ""
+    }
+  ],
+  "languages": [
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c00000a",
+      "language": "Hungarian",
+      "fluency": "native"
+    },
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c00000b",
+      "language": "English",
+      "fluency": "C1"
+    },
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c00000c",
+      "language": "German",
+      "fluency": "B1"
+    }
+  ],
+  "awards": [
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c00000d",
+      "title": "Engineer of the Year",
+      "awarder": "Example Payments Ltd.",
+      "date": "2023-12",
+      "summary": "For the payment platform migration without downtime."
+    }
+  ],
+  "publications": [
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c00000e",
+      "name": "Queues on PostgreSQL without the pain",
+      "publisher": "Example Engineering Blog",
+      "release_date": "2024-10",
+      "url": "https://example.com/blog/queues",
+      "summary": ""
+    }
+  ],
+  "volunteer": [
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c00000f",
+      "organization": "Example Code Club",
+      "position": "Mentor",
+      "start_date": "2019-01",
+      "end_date": "",
+      "summary": "Weekly programming lessons for teenagers.",
+      "highlights": []
+    }
+  ],
+  "interests": [
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c000010",
+      "name": "Climbing",
+      "keywords": []
+    },
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c000011",
+      "name": "Board games",
+      "keywords": []
+    }
+  ],
+  "custom_sections": [
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c000012",
+      "title": "Speaking",
+      "items": [
+        {
+          "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c000013",
+          "title": "Example DevDays",
+          "subtitle": "Boring technology, happy teams",
+          "date": "2025",
+          "description": "",
+          "highlights": []
+        }
+      ]
+    }
+  ],
+  "match": {
+    "score": 75,
+    "matched_keywords": [
+      "Go",
+      "PostgreSQL",
+      "Kubernetes"
+    ],
+    "missing_keywords": [
+      "Rust"
+    ],
+    "requirement_coverage": [
+      {
+        "requirement": "Go and PostgreSQL in production",
+        "covered": true,
+        "evidence_item_ids": [
+          "0193b3a4-6f3e-7c2a-9d1e-5b8f0c000001"
+        ]
+      },
+      {
+        "requirement": "Kubernetes",
+        "covered": true,
+        "evidence_item_ids": [
+          "0193b3a4-6f3e-7c2a-9d1e-5b8f0c000006"
+        ]
+      },
+      {
+        "requirement": "Rust",
+        "covered": false,
+        "evidence_item_ids": []
+      }
+    ],
+    "notes": [
+      "Lead with the payments platform work: it matches the listing's first requirement."
+    ]
+  }
+}

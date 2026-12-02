@@ -1,0 +1,68 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--mantine-spacing-lg);
+  align-items: start;
+}
+
+@media (min-width: 75em) {
+  .layout {
+    grid-template-columns: minmax(0, 3fr) minmax(20rem, 2fr);
+  }
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.countFigure {
+  font-variant-numeric: tabular-nums;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 2px 2px 2px var(--mantine-spacing-md);
+  border: 1px solid var(--cve-border-strong);
+  border-radius: var(--mantine-radius-xl);
+  background-color: var(--cve-surface-subtle);
+}
+
+.chip[data-kind='role'] {
+  border-color: var(--cve-brand-ink);
+}
+
+.chipText {
+  overflow-wrap: anywhere;
+  font-weight: 500;
+}
+
+.addInput {
+  flex: 1 1 14rem;
+}
+
+.privacy {
+  padding: var(--mantine-spacing-sm) var(--mantine-spacing-md);
+  border-radius: var(--mantine-radius-md);
+  background-color: var(--cve-surface-subtle);
+}
+
+.privacyIcon {
+  flex: none;
+  color: var(--cve-brand-ink);
+}
+
+.dropzone {
+  border: 2px dashed var(--cve-border-strong);
+  border-radius: var(--mantine-radius-lg);
+  padding: var(--mantine-spacing-xl) var(--mantine-spacing-lg);
+  transition: border-color 160ms var(--cve-ease-out), background-color 160ms var(--cve-ease-out);
+}
+
+.dropzone[data-dragging] {
+  border-color: var(--cve-brand-ink);
+  background-color: var(--cve-brand-tint);
+}

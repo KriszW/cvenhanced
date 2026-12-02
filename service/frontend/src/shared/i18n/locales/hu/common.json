@@ -1,0 +1,61 @@
+{
+  "brand": "CVEnhanced",
+  "pageTitle": "{{page}} · {{brand}}",
+  "shell": {
+    "openNavigation": "Navigáció megnyitása",
+    "closeNavigation": "Navigáció bezárása",
+    "mainNavigation": "Fő navigáció",
+    "toLight": "Váltás világos témára",
+    "toDark": "Váltás sötét témára",
+    "home": "CVEnhanced kezdőlap"
+  },
+  "categories": {
+    "overview": "Áttekintés",
+    "cv": "Önéletrajz",
+    "discover": "Felfedezés",
+    "applications": "Jelentkezések",
+    "account": "Fiók",
+    "system": "Rendszer"
+  },
+  "status": {
+    "ready": "Kész",
+    "beta": "Béta",
+    "coming-soon": "Hamarosan"
+  },
+  "actions": {
+    "copy": "Másolás",
+    "copied": "Másolva",
+    "cancel": "Mégse",
+    "close": "Bezárás",
+    "retry": "Újrapróbálás",
+    "reload": "Oldal újratöltése",
+    "loadMore": "Továbbiak betöltése"
+  },
+  "loading": "Betöltés…",
+  "error": {
+    "title": "Hiba történt",
+    "traceId": "Nyomkövetési azonosító",
+    "copyTraceId": "Nyomkövetési azonosító másolása",
+    "traceIdCopied": "Azonosító másolva"
+  },
+  "notFound": {
+    "title": "Az oldal nem található",
+    "body": "Ezen a címen nincs oldal.",
+    "home": "Ugrás a kezdőlapra"
+  },
+  "auth": {
+    "signInTitle": "Bejelentkezés a CVEnhanced-be",
+    "signInBody": "Jelentkezz be a fiókoddal az önéletrajzaid, az álláshirdetések és a profilod kezeléséhez.",
+    "signInButton": "Bejelentkezés",
+    "signOut": "Kijelentkezés",
+    "errors": {
+      "cancelled": "A bejelentkezést megszakítottad.",
+      "invalid_request": "A bejelentkezési kérés lejárt vagy érvénytelen volt. Próbáld újra.",
+      "not_allowed": "A fiókodnak nincs hozzáférése ehhez a szolgáltatáshoz.",
+      "unavailable": "A bejelentkezési szolgáltató jelenleg nem érhető el. Próbáld újra hamarosan.",
+      "failed": "A bejelentkezés nem sikerült. Próbáld újra."
+    }
+  },
+  "yes": "Igen",
+  "no": "Nem"
+}

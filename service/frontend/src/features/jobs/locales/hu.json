@@ -1,0 +1,195 @@
+{
+  "nav": {
+    "title": "Álláshirdetések"
+  },
+  "title": "Álláshirdetések",
+  "intro": "Ahová jelentkeztél vagy jelentkeznél, és hogy hol tart az egyes jelentkezés.",
+  "add": "Álláshirdetés hozzáadása",
+  "views": {
+    "label": "Nézet",
+    "list": "Lista",
+    "board": "Tábla"
+  },
+  "search": {
+    "label": "Keresés az álláshirdetések között",
+    "placeholder": "Pozíció vagy cég"
+  },
+  "tabs": {
+    "label": "Álláshirdetések állapot szerint",
+    "active": "Aktív",
+    "all": "Összes"
+  },
+  "status": {
+    "saved": "Mentve",
+    "applied": "Jelentkeztem",
+    "interviewing": "Interjú",
+    "offer": "Ajánlat",
+    "rejected": "Elutasítva",
+    "withdrawn": "Visszaléptem",
+    "archived": "Archiválva"
+  },
+  "workplace": {
+    "onsite": "Helyszíni",
+    "hybrid": "Hibrid",
+    "remote": "Távmunka"
+  },
+  "list": {
+    "label": "Álláshirdetések",
+    "empty": "Még nincs álláshirdetésed. Adj hozzá egyet itt, vagy ments egyet a böngészőbővítménnyel.",
+    "noMatch": "Nincs a keresésnek megfelelő álláshirdetés.",
+    "untitled": "Cím nélküli álláshirdetés",
+    "noCompany": "A cég nincs megadva",
+    "saved": "Mentve: {{date}}",
+    "applied": "Jelentkezés: {{date}}",
+    "deadline": "Határidő: {{date}}",
+    "addedAutomatically": "Automatikusan hozzáadva"
+  },
+  "board": {
+    "label": "Jelentkezések állapot szerint",
+    "count_one": "{{count}} álláshirdetés",
+    "count_other": "{{count}} álláshirdetés",
+    "empty": "Itt nincs semmi.",
+    "move": "Áthelyezés",
+    "moveLabel": "{{title}} áthelyezése másik állapotba",
+    "moveTo": "Áthelyezés ide: {{status}}",
+    "moved": "{{title}} új állapota: {{status}}.",
+    "archivedHint": "Az archivált álláshirdetéseket a lista Archiválva fülén találod."
+  },
+  "detail": {
+    "back": "Összes álláshirdetés",
+    "statusLabel": "Állapot",
+    "sections": {
+      "requirements": "Elvárások",
+      "niceToHave": "Előny",
+      "responsibilities": "Feladatok",
+      "benefits": "Amit kínálnak",
+      "extraInfo": "További információk",
+      "description": "Leírás"
+    },
+    "noneFound": "Az álláshirdetésben nincs ilyen.",
+    "showDescription": "A teljes szöveg megjelenítése",
+    "hideDescription": "A szöveg elrejtése",
+    "noDescription": "Az álláshirdetésnek nincs szövege.",
+    "incomplete": "Ezt a jelentkezést a böngészőbővítmény magától vette fel egy jelentkezési oldalról, amely keveset árult el az állásról. Néhány adat hiányzik: a Szerkesztés gombbal add meg a céget, az álláshirdetés oldalát és szövegét.",
+    "details": "Adatok",
+    "fields": {
+      "page": "Az álláshirdetés oldala",
+      "openPage": "{{host}} megnyitása",
+      "noPage": "Kézzel hozzáadva, oldal nélkül",
+      "apply": "Jelentkezés helye",
+      "employmentType": "Foglalkoztatás",
+      "workplaceType": "Munkavégzés helye",
+      "salary": "Fizetés",
+      "language": "Nyelv",
+      "posted": "Feladva",
+      "saved": "Mentve",
+      "foundBy": "Felismerés módja"
+    },
+    "detection": {
+      "site": "az oldal saját felépítése",
+      "json_ld": "az oldal strukturált adatai",
+      "heuristic": "az oldal elrendezése",
+      "manual": "kézzel, általad",
+      "discover": "az állásfelfedező"
+    },
+    "notStated": "Nincs megadva"
+  },
+  "statusChange": {
+    "title": "Állapot módosítása",
+    "to": "Új állapot",
+    "when": "Mikor történt",
+    "whenHint": "Hagyd üresen, ha most.",
+    "save": "Állapot módosítása",
+    "restore": "Visszaállítás",
+    "restoreTitle": "Az álláshirdetés visszaállítása",
+    "archivedNote": "Ez az álláshirdetés archiválva van. Állítsd vissza, hogy újra mozgathasd a nyilvántartásban.",
+    "done": "Az új állapot: {{status}}.",
+    "futureDate": "A dátum nem lehet a jövőben."
+  },
+  "history": {
+    "title": "Állapotok története",
+    "saved": "Mentve",
+    "moved": "{{from}} → {{to}}",
+    "recorded": "Rögzítve: {{date}}",
+    "byExtensionAuto": "A böngészőbővítmény magától vette fel, amikor elküldted a jelentkezést",
+    "byExtension": "A böngészőbővítményből"
+  },
+  "notes": {
+    "title": "Jegyzetek",
+    "label": "A jegyzeteid",
+    "save": "Jegyzetek mentése",
+    "saved": "Jegyzetek mentve."
+  },
+  "deadline": {
+    "title": "Határidő",
+    "label": "Jelentkezési határidő",
+    "save": "Határidő mentése",
+    "clear": "Határidő törlése",
+    "saved": "Határidő mentve.",
+    "none": "Nincs határidő megadva."
+  },
+  "refine": {
+    "button": "Pontosítás MI-vel",
+    "hint": "Újra elolvassa az álláshirdetés szövegét, és részekre bontja. A szöveg a beállított MI-szolgáltatóhoz kerül.",
+    "changed_one": "Pontosítva: {{count}} mező frissült.",
+    "changed_other": "Pontosítva: {{count}} mező frissült.",
+    "nothing": "Az MI nem talált semmi újat.",
+    "dropped_one": "Az MI {{count}} javaslata nem szerepel a szövegben, ezért kimaradt.",
+    "dropped_other": "Az MI {{count}} javaslata nem szerepel a szövegben, ezért kimaradt."
+  },
+  "ai": {
+    "notConfiguredTitle": "Az MI nincs beállítva",
+    "aboutHint": "A Névjegy oldal leírja, hogyan adhatod meg egy MI-szolgáltató kulcsát.",
+    "openAbout": "Névjegy megnyitása"
+  },
+  "edit": {
+    "button": "Szerkesztés",
+    "title": "Álláshirdetés szerkesztése",
+    "save": "Módosítások mentése",
+    "saved": "Álláshirdetés mentve."
+  },
+  "form": {
+    "url": "Az álláshirdetés webcíme",
+    "urlHint": "Az oldal, ahol találtad, ha megvan.",
+    "title": "Pozíció",
+    "company": "Cég",
+    "location": "Helyszín",
+    "employmentType": "Foglalkoztatás típusa",
+    "workplaceType": "Munkavégzés helye",
+    "workplaceNone": "Nincs megadva",
+    "salary": "Fizetés (ahogy írják)",
+    "language": "Nyelv",
+    "languageHint": "Nyelvkód, például en vagy hu.",
+    "applyUrl": "Jelentkezés helye",
+    "description": "Az álláshirdetés szövege",
+    "descriptionHint": "Másold be a teljes álláshirdetést; legfeljebb 60 000 karakter.",
+    "requirements": "Elvárások",
+    "niceToHave": "Előny",
+    "responsibilities": "Feladatok",
+    "benefits": "Amit kínálnak",
+    "itemsHint": "Soronként egy.",
+    "extraInfo": "További információk",
+    "extraInfoHint": "Soronként egy, így: címke: érték.",
+    "required": "Ezt meg kell adni.",
+    "invalidUrl": "http:// vagy https:// kezdetű címet adj meg.",
+    "tooLong": "Legfeljebb {{max}} karakter.",
+    "tooMany": "Legfeljebb {{max}} sor.",
+    "invalidLanguage": "Nyelvkódot adj meg, például en vagy hu."
+  },
+  "addPage": {
+    "title": "Álláshirdetés hozzáadása",
+    "intro": "Másold be az álláshirdetés szövegét. Az MI kitöltheti belőle a többi mezőt; mentés előtt ellenőrizd őket.",
+    "extract": "Kitöltés MI-vel",
+    "extractHint": "A szöveg a beállított MI-szolgáltatóhoz kerül.",
+    "needText": "Előbb másold be az álláshirdetés szövegét.",
+    "extracted": "Az MI a szövegből kitöltötte az alábbi mezőket. Mentés előtt ellenőrizd őket.",
+    "save": "Álláshirdetés mentése",
+    "cancel": "Mégse",
+    "saved": "Álláshirdetés mentve.",
+    "openSaved": "A mentett álláshirdetés megnyitása"
+  },
+  "slot": {
+    "tailorTitle": "Önéletrajz testreszabása",
+    "tailorSoon": "Itt készül majd az álláshirdetéshez igazított önéletrajz, amint a testreszabás elérhető lesz."
+  }
+}

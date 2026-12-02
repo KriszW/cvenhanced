@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Read(**/config.development.yml)",
+      "Edit(**/config.development.yml)",
+      "Read(**/config.production.yml)",
+      "Edit(**/config.production.yml)",
+      "Read(**/.env)",
+      "Edit(**/.env)",
+      "Read(**/.env.*)",
+      "Edit(**/.env.*)",
+      "Read(**/*.pem)",
+      "Edit(**/*.pem)",
+      "Read(//run/secrets/**)",
+      "Bash(*config.development.yml*)",
+      "Bash(*config.production.yml*)",
+      "Bash(*/run/secrets*)",
+      "Bash(env)",
+      "Bash(env *)",
+      "Bash(printenv)",
+      "Bash(printenv *)",
+      "Bash(export -p*)",
+      "Bash(docker inspect *)",
+      "Bash(docker container inspect *)",
+      "Bash(docker * inspect *)",
+      "Bash(docker compose config*)",
+      "Bash(docker compose * config*)",
+      "Read(~/.cvenhanced-secrets/**)",
+      "Edit(~/.cvenhanced-secrets/**)",
+      "Bash(*.cvenhanced-secrets*)"
+    ],
+    "allow": [
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)"
+    ]
+  }
+}

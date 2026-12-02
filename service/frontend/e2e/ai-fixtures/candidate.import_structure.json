@@ -1,0 +1,210 @@
+{
+  "awards": [
+    {
+      "awarder": "Example Payments Ltd.",
+      "date": "2023-12",
+      "summary": "For the payment platform migration without downtime.",
+      "title": "Engineer of the Year"
+    }
+  ],
+  "basics": {
+    "email": "jordan.sample@example.com",
+    "headline": "Senior Backend Engineer",
+    "location": {
+      "address": "",
+      "city": "Budapest",
+      "country_code": "HU",
+      "postal_code": "",
+      "region": ""
+    },
+    "name": "Jordan Sample",
+    "phone": "+36 1 555 0123",
+    "profiles": [
+      {
+        "network": "Portfolio",
+        "url": "https://portfolio.example.com/jordan-sample",
+        "username": "jordan-sample"
+      }
+    ],
+    "summary": "Backend engineer with nine years of building payment and logistics services. I like simple designs, measurable results and teams that ship calmly.",
+    "website": "https://jordan.example.com"
+  },
+  "certifications": [
+    {
+      "date": "2023-05",
+      "issuer": "Example Cloud Institute",
+      "name": "Example Cloud Architect Professional",
+      "url": ""
+    }
+  ],
+  "education": [
+    {
+      "area": "Computer Science",
+      "courses": [
+        "Distributed systems",
+        "Database internals"
+      ],
+      "end_date": "2017-06",
+      "highlights": [
+        "Thesis: consistent caching for read-heavy services."
+      ],
+      "institution": "Example University of Technology",
+      "score": "Distinction",
+      "start_date": "2015-09",
+      "study_type": "MSc"
+    }
+  ],
+  "interests": [
+    {
+      "keywords": [],
+      "name": "Climbing"
+    },
+    {
+      "keywords": [],
+      "name": "Board games"
+    }
+  ],
+  "language": "en",
+  "languages": [
+    {
+      "fluency": "native",
+      "language": "Hungarian"
+    },
+    {
+      "fluency": "C1",
+      "language": "English"
+    },
+    {
+      "fluency": "B1",
+      "language": "German"
+    }
+  ],
+  "projects": [
+    {
+      "description": "A small, dependable task queue on PostgreSQL.",
+      "end_date": "",
+      "highlights": [
+        "Used in production by three companies."
+      ],
+      "keywords": [
+        "Go",
+        "PostgreSQL"
+      ],
+      "name": "Open-source task queue",
+      "start_date": "2022-01",
+      "url": "https://example.com/task-queue"
+    }
+  ],
+  "publications": [
+    {
+      "name": "Queues on PostgreSQL without the pain",
+      "publisher": "Example Engineering Blog",
+      "release_date": "2024-10",
+      "summary": "",
+      "url": "https://example.com/blog/queues"
+    }
+  ],
+  "skills": [
+    {
+      "category": "",
+      "keywords": [
+        "Go",
+        "Java",
+        "PostgreSQL",
+        "Kafka",
+        "REST",
+        "gRPC"
+      ],
+      "level": "Expert",
+      "name": "Backend"
+    },
+    {
+      "category": "",
+      "keywords": [
+        "Kubernetes",
+        "Terraform",
+        "AWS",
+        "Observability"
+      ],
+      "level": "Advanced",
+      "name": "Cloud and operations"
+    },
+    {
+      "category": "",
+      "keywords": [
+        "Code review",
+        "Test-driven development",
+        "Incident reviews"
+      ],
+      "level": "",
+      "name": "Ways of working"
+    }
+  ],
+  "volunteer": [
+    {
+      "end_date": "",
+      "highlights": [],
+      "organization": "Example Code Club",
+      "position": "Mentor",
+      "start_date": "2019-01",
+      "summary": "Weekly programming lessons for teenagers."
+    }
+  ],
+  "work": [
+    {
+      "company": "Example Payments Ltd.",
+      "employment_type": "full_time",
+      "end_date": "",
+      "highlights": [
+        "Led the move of the card payment API to an event-driven design, cutting p95 latency by 40%.",
+        "Introduced contract-first APIs: twelve services now generate their clients from OpenAPI.",
+        "Mentored four engineers; two of them now lead teams."
+      ],
+      "location": "Budapest",
+      "position": "Senior Backend Engineer",
+      "start_date": "2021-03",
+      "summary": "Card payments platform team of eight engineers.",
+      "url": ""
+    },
+    {
+      "company": "Sample Logistics Kft.",
+      "employment_type": "full_time",
+      "end_date": "2021-02",
+      "highlights": [
+        "Built the route planning service behind 3,000 deliveries a day.",
+        "Cut cloud costs by 25% by moving batch jobs to interruptible machines."
+      ],
+      "location": "Debrecen",
+      "position": "Backend Developer",
+      "start_date": "2017-09",
+      "summary": "",
+      "url": ""
+    },
+    {
+      "company": "Example Studio",
+      "employment_type": "internship",
+      "end_date": "2017-08",
+      "highlights": [
+        "Wrote the booking module of a web shop for a chain of climbing gyms."
+      ],
+      "location": "Budapest",
+      "position": "Developer intern",
+      "start_date": "2016-06",
+      "summary": "",
+      "url": ""
+    },
+    {
+      "company": "Invented Holdings Ltd.",
+      "employment_type": "",
+      "end_date": "2016-05",
+      "highlights": [
+        "Grew the team to 40 engineers."
+      ],
+      "location": "",
+      "position": "Chief Technology Officer",
+      "start_date": "2015-01",
+      "summary": "",
+      "url": ""
+    }
+  ]
+}

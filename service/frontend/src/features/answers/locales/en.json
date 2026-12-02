@@ -1,0 +1,72 @@
+{
+  "nav": {
+    "title": "Answer library"
+  },
+  "title": "Answer library",
+  "intro": "Your answers to the questions application forms ask. The browser extension reuses them when a form asks something similar, and its Save answers button keeps the answers you give on a form.",
+  "how": {
+    "title": "How autofill works",
+    "summary": "When you ask the browser extension to fill in an application form, it goes through the form field by field. You see what it filled and where each value came from.",
+    "filled": {
+      "title": "What it fills",
+      "profile": "Contact details, address, links, work authorisation, salary expectation, notice period, start date, relocation, work arrangement and driving licence, from your application profile.",
+      "cv": "Your current job, years of experience (counted from the dates in your CV), education and languages, from your CV or the CV tailored to the listing.",
+      "library": "Questions you have answered before, from this library. An answer to a question that is only similar is marked for you to check.",
+      "ai": "Other open questions get a draft from AI, written from your CV and the listing, when AI is set up. Drafts are always marked for you to check, and sentences with facts your CV does not have are removed.",
+      "file": "CV upload fields get the CV tailored to the listing as a PDF, or your main CV. A cover letter upload field gets the cover letter you wrote for the tailored CV, marked for you to check."
+    },
+    "never": {
+      "title": "What it never fills",
+      "sensitive": "Sensitive questions: gender, pronouns, ethnicity, disability, veteran status, sexual orientation, religion, age or date of birth, marital or family status, health, criminal record, union membership and political opinion. They are highlighted for you, never sent to AI and never saved here.",
+      "consent": "Consents and declarations, such as accepting a privacy policy or signing: only you can give them.",
+      "submit": "It never submits a form. You check the fields and send the application yourself."
+    }
+  },
+  "search": {
+    "label": "Search answers",
+    "placeholder": "Words of the question or the answer"
+  },
+  "add": "Add answer",
+  "list": {
+    "label": "Saved answers",
+    "empty": "No saved answers yet. Add one here, or use Save answers in the extension after filling in a form.",
+    "noMatch": "No saved answer matches your search.",
+    "learned": "From the extension",
+    "manual": "Added by you",
+    "aiDraft": "Started as an AI draft",
+    "learnedOn": "Saved on {{host}}",
+    "used_one": "Used once",
+    "used_other": "Used {{count}} times",
+    "neverUsed": "Not used yet",
+    "lastUsed": "Last used {{date}}",
+    "updated": "Changed {{date}}",
+    "anyLanguage": "Any language",
+    "edit": "Edit",
+    "editLabel": "Edit the answer to “{{question}}”",
+    "retire": "Remove",
+    "retireLabel": "Remove the answer to “{{question}}”"
+  },
+  "form": {
+    "addTitle": "Add an answer",
+    "editTitle": "Edit the answer",
+    "question": "Question",
+    "questionHelp": "As forms ask it, for example “How did you hear about us?”",
+    "answer": "Answer",
+    "language": "Language",
+    "languageHelp": "Autofill uses an answer only on forms in its language.",
+    "anyLanguage": "Any language",
+    "tags": "Tags",
+    "tagsHelp": "Optional words to find the answer by.",
+    "tagsTooMany": "At most {{max}} tags.",
+    "save": "Save",
+    "saved": "Answer saved.",
+    "required": "Required.",
+    "tooLong": "At most {{max}} characters."
+  },
+  "retire": {
+    "title": "Remove this answer?",
+    "body": "Autofill will no longer use your answer to “{{question}}”.",
+    "confirm": "Remove",
+    "done": "Answer removed."
+  }
+}

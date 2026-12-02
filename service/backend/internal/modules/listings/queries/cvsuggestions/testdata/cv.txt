@@ -1,0 +1,11 @@
+﻿Jonas Feldbrügge
+Softwareentwickler
+jonas.feldbruegge@example.com · Wien
+
+Berufserfahrung
+Seit 2022: Senior Backend-Entwickler (m/w/d), Lindenhain Software GmbH – Java, Kotlin, Spring Boot, PostgreSQL.
+2019–2022: Softwareentwickler, Ahornweg Digital AG – Java, Angular, MySQL.
+2017–2019: Webentwickler, Kleinstadt Medien KG – PHP, JavaScript.
+
+Kenntnisse
+Java, Kotlin, Spring Boot, PostgreSQL, Docker, Angular

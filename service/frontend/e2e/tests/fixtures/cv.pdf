@@ -1,0 +1,73 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<<  /Length 623 >>
+stream
+BT
+/F1 11 Tf
+14 TL
+50 790 Td
+(Mira Tollanek) Tj T*
+(Senior Backend Engineer) Tj T*
+(mira.tollanek@example.com - Budapest, Hungary) Tj T*
+() Tj T*
+(Summary) Tj T*
+(Backend engineer with eight years of experience building Go services on Kubernetes.) Tj T*
+() Tj T*
+(Experience) Tj T*
+(Senior Backend Engineer - Bluefinch Logistics Kft. \(2021 - today\)) Tj T*
+(Go microservices with PostgreSQL and Kafka, gRPC APIs, deployed with Docker and Kubernetes.) Tj T*
+(Backend Engineer - Quarrystone Analytics GmbH \(2018 - 2021\)) Tj T*
+(Go and Python services on AWS, infrastructure with Terraform, PostgreSQL and Redis.) Tj T*
+ET
+
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<<  /Length 377 >>
+stream
+BT
+/F1 11 Tf
+14 TL
+50 790 Td
+(Software Engineer - Harrowgate Labs \(2016 - 2018\)) Tj T*
+(Java and Spring Boot backends, a React and TypeScript admin front end.) Tj T*
+() Tj T*
+(Skills) Tj T*
+(Go, PostgreSQL, Kubernetes, Docker, Kafka, gRPC, Terraform, AWS, Python, Redis, React, TypeScript) Tj T*
+() Tj T*
+(Languages) Tj T*
+(English \(fluent\), Hungarian \(native\)) Tj T*
+ET
+
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000344 00000 n 
+0000001019 00000 n 
+0000001145 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+1574
+%%EOF

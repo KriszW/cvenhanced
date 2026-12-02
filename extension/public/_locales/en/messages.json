@@ -1,0 +1,22 @@
+{
+  "extName": {
+    "message": "CVEnhanced",
+    "description": "The extension's name (the brand)."
+  },
+  "extShortName": {
+    "message": "CVEnhanced",
+    "description": "Short name where space is tight."
+  },
+  "extDescription": {
+    "message": "Recognises job listings and their requirements, and connects them to your CVEnhanced CV.",
+    "description": "The extension's description in the extensions page."
+  },
+  "actionTitle": {
+    "message": "Open CVEnhanced",
+    "description": "Tooltip of the toolbar button, which opens the side panel."
+  },
+  "badgeJob": {
+    "message": "JOB",
+    "description": "Toolbar badge when the tab holds a job listing. At most 4 characters."
+  }
+}

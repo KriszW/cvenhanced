@@ -1,0 +1,42 @@
+{
+  "sections": {
+    "summary": "Összefoglaló",
+    "work": "Szakmai tapasztalat",
+    "education": "Tanulmányok",
+    "skills": "Készségek",
+    "projects": "Projektek",
+    "certifications": "Tanúsítványok",
+    "languages": "Nyelvtudás",
+    "awards": "Díjak",
+    "publications": "Publikációk",
+    "volunteer": "Önkéntes munka",
+    "interests": "Érdeklődés"
+  },
+  "contact": "Elérhetőség",
+  "present": "jelenleg",
+  "profiles": "Profilok",
+  "courses": "Kurzusok",
+  "photo": "{name} fényképe",
+  "fluency": {
+    "A1": "Kezdő (A1)",
+    "A2": "Alapszint (A2)",
+    "B1": "Alapfok (B1)",
+    "B2": "Középfok (B2)",
+    "C1": "Felsőfok (C1)",
+    "C2": "Mesterfok (C2)",
+    "native": "Anyanyelv"
+  },
+  "employment_type": {
+    "full_time": "Teljes munkaidő",
+    "part_time": "Részmunkaidő",
+    "contract": "Szerződéses",
+    "freelance": "Szabadúszó",
+    "internship": "Gyakornok",
+    "apprenticeship": "Tanulószerződés",
+    "temporary": "Határozott idejű"
+  },
+  "document_title": "{name} - önéletrajz",
+  "cover_letter": "Motivációs levél",
+  "letter_title": "{name} - motivációs levél",
+  "letter_subject": "Jelentkezés: {title}"
+}

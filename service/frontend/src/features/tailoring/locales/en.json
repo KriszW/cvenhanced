@@ -1,0 +1,313 @@
+{
+  "nav": {
+    "title": "Tailored CVs"
+  },
+  "title": "Tailored CVs",
+  "intro": "Every CV tailored to a job listing, newest first. Each one says only what your main CV says.",
+  "list": {
+    "label": "Tailored CVs",
+    "empty": "Nothing tailored yet. Open a job listing and choose “Tailor CV”.",
+    "openJobs": "Go to job listings",
+    "untitled": "Untitled listing",
+    "made": "Made {{date}}",
+    "score": "{{score}}% match",
+    "reverted_one": "{{count}} AI change reverted",
+    "reverted_other": "{{count}} AI changes reverted"
+  },
+  "status": {
+    "pending": "Waiting",
+    "running": "Working",
+    "ready": "Ready",
+    "failed": "Failed"
+  },
+  "templates": {
+    "ats_classic": "ATS-classic",
+    "modern_two_column": "Modern two-column",
+    "compact": "Compact"
+  },
+  "slot": {
+    "title": "Tailor CV",
+    "intro": "An honest version of your main CV for this listing: only what your CV says, selected, reordered and rephrased.",
+    "language": "CV language",
+    "listingLanguage": "The listing’s language",
+    "template": "Template",
+    "cvTemplate": "Your main CV’s template",
+    "targetPages": "Target length",
+    "noPageLimit": "No page limit",
+    "pageOption_one": "{{count}} page",
+    "pageOption_other": "{{count}} pages",
+    "coverLetter": "Also write a cover letter",
+    "submit": "Tailor CV",
+    "earlier": "Tailored for this listing before",
+    "earlierItem": "{{date}} · {{status}}",
+    "earlierScore": "{{date}} · {{score}}% match",
+    "preview": "Keyword match without AI: {{matched}} of {{total}} ({{score}}%)",
+    "previewNone": "No keywords found in the listing’s requirements.",
+    "matched": "In your CV",
+    "missing": "Not in your CV",
+    "noMainCv": "Save your main CV first: tailoring starts from it.",
+    "openCv": "Open the main CV"
+  },
+  "ai": {
+    "notConfiguredTitle": "AI is not set up",
+    "aboutHint": "Tailoring needs an AI provider. The About page says how to add a key.",
+    "openAbout": "Open About"
+  },
+  "detail": {
+    "back": "Tailored CVs",
+    "meta": "{{company}} · {{language}} · {{template}}",
+    "source": "Made from your main CV, version {{revision}}",
+    "pageCount_one": "{{count}} page",
+    "pageCount_other": "{{count}} pages",
+    "targetPages_one": "Target: {{count}} page",
+    "targetPages_other": "Target: {{count}} pages",
+    "overTarget": "Rendered to {{pages}} pages (target: {{target}}). Switch to the Compact template or hide older entries below to tighten it further.",
+    "statusLabel": "Status",
+    "openListing": "Open the listing",
+    "working": "Tailoring your CV for {{title}}…",
+    "workingHint": "This usually takes under a minute. You can leave this page; the result is kept.",
+    "failed": "The tailoring did not succeed.",
+    "retry": "Try again",
+    "honestyNone": "The honesty check found nothing to revert: every change keeps to your main CV.",
+    "honesty_one": "{{count}} AI change was reverted to keep your CV truthful.",
+    "honesty_other": "{{count}} AI changes were reverted to keep your CV truthful.",
+    "showHonesty": "Show what and why",
+    "tabs": {
+      "label": "Tailored CV views",
+      "cv": "Tailored CV",
+      "match": "Match",
+      "compare": "Compare with main CV",
+      "letter": "Cover letter",
+      "prep": "Interview prep"
+    }
+  },
+  "downloads": {
+    "pdf": "Download PDF",
+    "docx": "Download DOCX",
+    "failed": "The download did not succeed."
+  },
+  "match": {
+    "title": "Match",
+    "score": "Match score",
+    "scoreValue": "{{score}}%",
+    "matched": "Matched keywords",
+    "gaps": "Gaps",
+    "gapsHint": "The listing asks for these and your main CV does not show them. They are never added to the tailored CV.",
+    "none": "None",
+    "requirements": "Requirements",
+    "covered": "Covered",
+    "gap": "Gap",
+    "evidence": "Shown by: {{items}}",
+    "notes": "Notes"
+  },
+  "honesty": {
+    "title": "Reverted AI changes",
+    "intro": "The AI may only select, reorder, hide, rephrase and translate what your main CV says. These changes broke that rule and were undone before anything was stored.",
+    "none": "Nothing was reverted.",
+    "kept": "Kept: {{text}}",
+    "proposed": "Proposed: {{text}}",
+    "values": "({{values}})",
+    "userTitle": "Your edits that your main CV does not have",
+    "userIntro": "You may add facts to your own CV; they are only listed here so you can check them.",
+    "letterTitle": "Removed from the letter",
+    "rules": {
+      "unknown_item": "An entry your main CV does not have",
+      "wrong_section": "An entry moved to another section",
+      "duplicate_item": "An entry given twice",
+      "fixed_field": "A company, institution, date, name, address or contact changed",
+      "translation_not_allowed": "A title changed although the CV’s language stays the same",
+      "new_number": "A number your main CV does not have here",
+      "skill_not_in_cv": "A skill or keyword your main CV does not have",
+      "gap_skill_mentioned": "A skill the listing asks for and your CV does not show",
+      "highlights_added": "More bullet points than the entry has",
+      "too_long": "A text longer than the CV allows"
+    },
+    "sections": {
+      "basics": "Personal details",
+      "work": "Experience",
+      "education": "Education",
+      "skills": "Skills",
+      "projects": "Projects",
+      "certifications": "Certifications",
+      "languages": "Languages",
+      "awards": "Awards",
+      "publications": "Publications",
+      "volunteer": "Volunteering",
+      "interests": "Interests",
+      "custom_sections": "Your sections",
+      "cover_letter": "Cover letter",
+      "custom": "Your section"
+    }
+  },
+  "compare": {
+    "intro": "Your main CV next to the tailored one, entry by entry. Rephrased words are marked.",
+    "main": "Main CV",
+    "tailored": "Tailored",
+    "leftOut": "Left out of the tailored CV",
+    "unchanged": "Unchanged",
+    "removed": "removed",
+    "added": "added",
+    "summary": "Summary"
+  },
+  "editor": {
+    "title": "Edit the tailored CV",
+    "hint": "Your edits are yours: facts your main CV does not have are marked, never removed.",
+    "headline": "Headline",
+    "summary": "Profile summary",
+    "shown": "Show {{name}}",
+    "moveUp": "Move {{name}} up",
+    "moveDown": "Move {{name}} down",
+    "leftOut": "Left out",
+    "fields": {
+      "summary": "Summary",
+      "description": "Description",
+      "highlights": "Bullet points (one per line)",
+      "keywords": "Keywords (separated by commas)"
+    },
+    "save": "Save changes",
+    "saved": "Changes saved",
+    "unsaved": "Unsaved changes",
+    "discard": "Discard changes",
+    "conflict": "This tailored CV was changed elsewhere. Reload it to continue.",
+    "reload": "Reload"
+  },
+  "preview": {
+    "title": "Preview",
+    "frameTitle": "Preview of the tailored CV",
+    "note": "The saved tailored CV, as the PDF prints it."
+  },
+  "letter": {
+    "intro": "A cover letter from your tailored CV, in its language. The same honesty rules apply: a sentence with a fact your CV does not have is removed.",
+    "tone": "Tone",
+    "tones": {
+      "formal": "Formal",
+      "friendly": "Friendly",
+      "concise": "Concise"
+    },
+    "length": "Length",
+    "lengths": {
+      "short": "Short (about 150 words)",
+      "medium": "Medium (about 300 words)"
+    },
+    "write": "Write cover letter",
+    "writeNew": "Write a new one",
+    "working": "Writing your cover letter…",
+    "failed": "The cover letter could not be written.",
+    "greeting": "Greeting",
+    "paragraphs": "Text (a blank line between paragraphs)",
+    "closing": "Closing",
+    "signature": "Signature",
+    "editTitle": "Edit the letter",
+    "save": "Save letter",
+    "saved": "Letter saved",
+    "conflict": "The letter was changed elsewhere. Reload it to continue."
+  },
+  "prep": {
+    "title": "Interview preparation",
+    "intro": "Likely questions for this listing, what you can say from your main CV, and how to talk honestly about what your CV does not show. The same honesty rules apply: a talking point needs an entry of your CV behind it.",
+    "focus": "Focus on",
+    "focusHint": "Leave all unticked for a mix of everything.",
+    "count": "Number of questions",
+    "generate": "Prepare for the interview",
+    "generateNew": "Prepare a new version",
+    "working": "Preparing your interview questions…",
+    "workingHint": "This usually takes under a minute. You can leave this page; the result is kept.",
+    "failed": "The interview preparation could not be written.",
+    "aiMissing": "AI is not set up, so no new preparation can be written. Your saved ones stay here.",
+    "version": "Version",
+    "versionItem": "Version {{version}} · {{date}}",
+    "versionWorking": "Version {{version}} · {{status}}",
+    "questionsTitle": "Questions",
+    "questionCount_one": "{{count}} question",
+    "questionCount_other": "{{count}} questions",
+    "categories": {
+      "role": "The role",
+      "technical": "Technical questions",
+      "behavioural": "Behavioural questions",
+      "motivation": "Motivation",
+      "company": "The company",
+      "gap": "Gaps in your CV"
+    },
+    "whyTheyAsk": "Why they ask",
+    "talkingPoints": "Talking points",
+    "from": "From your CV: {{items}}",
+    "outline": "Answer outline",
+    "gapRequirement": "Missing requirement: {{requirement}}",
+    "gapStrategy": "How to address it",
+    "notes": "Your notes",
+    "answerDraft": "Your answer",
+    "notesStatus": {
+      "saved": "Saved",
+      "saving": "Saving…",
+      "unsaved": "Unsaved changes",
+      "failed": "Not saved. It will be tried again with your next change."
+    },
+    "askThem": "Questions to ask them",
+    "checklist": "Checklist",
+    "checklistHint": "Tick what you have done; it is saved with your notes.",
+    "honestyNone": "Every talking point keeps to your main CV.",
+    "honesty_one": "{{count}} AI suggestion was dropped to keep your answers truthful.",
+    "honesty_other": "{{count}} AI suggestions were dropped to keep your answers truthful.",
+    "showHonesty": "Show what and why",
+    "hideHonesty": "Hide",
+    "droppedTitle": "Dropped AI suggestions",
+    "dropped": "Dropped: {{text}}",
+    "rules": {
+      "unknown_evidence": "A talking point without an entry of your main CV behind it",
+      "new_number": "A number the cited entries do not have",
+      "skill_not_in_cv": "A skill or tool your main CV does not have",
+      "gap_skill_mentioned": "A skill the listing asks for and your CV does not show",
+      "gap_claimed": "A gap presented as experience",
+      "false_gap": "A “gap” your CV does show",
+      "too_long": "A text longer than allowed",
+      "duplicate": "A question asked twice"
+    },
+    "practice": {
+      "start": "Practice mode",
+      "title": "Practice",
+      "position": "Question {{current}} of {{total}}",
+      "show": "Show the outline",
+      "hide": "Hide the outline",
+      "previous": "Previous question",
+      "next": "Next question",
+      "end": "End practice",
+      "keys": "Answer out loud first, then compare. The arrow keys move between questions."
+    },
+    "basic": {
+      "title": "A basic preparation without AI",
+      "intro": "AI is not set up, so these questions come from the listing’s requirements and your match. Add an AI key for a preparation written for this listing.",
+      "hint": "Tip",
+      "questions": {
+        "experience_with": "Tell me about your experience with {{requirement}}.",
+        "gap": "The role asks for {{requirement}}. How would you handle that?",
+        "tell_me_about_yourself": "Tell me about yourself.",
+        "why_this_role": "Why do you want to work as {{title}}?",
+        "why_this_role_general": "Why do you want this role?",
+        "why_this_company": "Why do you want to work at {{company}}?",
+        "proud_achievement": "Which achievement are you most proud of?",
+        "handled_conflict": "Tell me about a disagreement in your team and how you handled it.",
+        "learned_from_mistake": "Tell me about a mistake and what you learned from it."
+      },
+      "hints": {
+        "pick_an_example": "Pick one of these entries and tell it as situation, task, action and result.",
+        "gap_framing": "Say plainly that you have not done it yet, name the closest thing you have done, and how you would learn it.",
+        "star": "Answer with a real example from your CV: situation, task, action, result.",
+        "motivation": "Connect the role to what you want to do next.",
+        "short_story": "Two minutes: where you are now, what you have done, and why this role is the next step."
+      },
+      "ask": {
+        "team_and_day": "What does a usual day look like for the team?",
+        "first_months": "What would a good first three months look like?",
+        "biggest_challenge": "What is the biggest challenge the team faces right now?",
+        "next_steps": "What are the next steps in the process?"
+      },
+      "checklist": {
+        "reread_listing": "Re-read the listing’s requirements and responsibilities.",
+        "research_company": "Read about the company: its products, news and values.",
+        "prepare_examples": "Prepare two or three stories from your CV.",
+        "prepare_questions": "Prepare your questions for them.",
+        "check_logistics": "Check the time, the place or the video call link."
+      }
+    }
+  }
+}

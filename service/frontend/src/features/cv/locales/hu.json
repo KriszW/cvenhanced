@@ -1,0 +1,264 @@
+{
+  "nav": {
+    "title": "Fő önéletrajz"
+  },
+  "title": "Fő önéletrajz",
+  "intro": "Az egyetlen forrás-önéletrajzod. Minden módosítás magától mentődik; a testreszabott önéletrajzok ebből indulnak.",
+  "status": {
+    "saved": "Minden módosítás mentve",
+    "savedAt": "Mentve: {{time}}",
+    "saving": "Mentés…",
+    "pending": "Nem mentett módosítások",
+    "invalid": "Nincs mentve: javítsd a jelölt mezőket",
+    "conflict": "Máshol módosították",
+    "error": "Nincs mentve",
+    "sample": "Minta, még nincs mentve"
+  },
+  "conflict": {
+    "title": "Az önéletrajzot máshol módosították",
+    "body": "Miután megnyitottad, valaki egy másik lapon vagy ablakban mentette az önéletrajzot. Töltsd be újra a folytatáshoz; az itteni utolsó mentés óta tett módosításaid elvesznek.",
+    "reload": "Önéletrajz újratöltése"
+  },
+  "saveError": "Az utolsó módosítást nem sikerült menteni. Módosíts újra a megismétléshez.",
+  "sample": {
+    "title": "Ez egy minta-önéletrajz",
+    "body": "Hogy a szerkesztő ne üresen induljon, egy kitalált személyt mutat. Cseréld a sajátodra: gépelés közben mentődik.",
+    "startEmpty": "Kezdés üresen"
+  },
+  "actions": {
+    "downloadPdf": "PDF letöltése",
+    "downloadDocx": "DOCX letöltése",
+    "pdfPreview": "PDF-előnézet",
+    "history": "Előzmények",
+    "import": "Önéletrajz importálása",
+    "improve": "Javítás",
+    "add": "Hozzáadás",
+    "remove": "Eltávolítás",
+    "moveUp": "Feljebb",
+    "moveDown": "Lejjebb",
+    "show": "Megjelenítés az önéletrajzban",
+    "hide": "Elrejtés az önéletrajzból",
+    "expand": "{{section}} megnyitása",
+    "collapse": "{{section}} bezárása",
+    "removeItem": "{{item}} eltávolítása",
+    "moveItemUp": "{{item}} feljebb",
+    "moveItemDown": "{{item}} lejjebb",
+    "moveSectionUp": "{{section}} feljebb az önéletrajzban",
+    "moveSectionDown": "{{section}} lejjebb az önéletrajzban",
+    "showSection": "{{section}} megjelenítése az önéletrajzban",
+    "hideSection": "{{section}} elrejtése az önéletrajzból"
+  },
+  "download": {
+    "failed": "A letöltés nem sikerült.",
+    "saving": "Előbb mentem az utolsó módosításaidat…"
+  },
+  "tabs": {
+    "label": "Szerkesztő és előnézet",
+    "edit": "Szerkesztés",
+    "preview": "Előnézet"
+  },
+  "preview": {
+    "title": "Előnézet",
+    "frameTitle": "A mentett önéletrajz előnézete",
+    "note": "A mentett önéletrajz, ahogy a PDF-be kerül. Minden mentés után frissül.",
+    "pdfTitle": "PDF-előnézet",
+    "pdfFrameTitle": "Az önéletrajz PDF-ként"
+  },
+  "sections": {
+    "layout": "Elrendezés",
+    "basics": "Személyes adatok",
+    "summary": "Összefoglaló",
+    "work": "Szakmai tapasztalat",
+    "education": "Tanulmányok",
+    "skills": "Készségek",
+    "projects": "Projektek",
+    "certifications": "Tanúsítványok",
+    "languages": "Nyelvtudás",
+    "awards": "Díjak",
+    "publications": "Publikációk",
+    "volunteer": "Önkéntes munka",
+    "interests": "Érdeklődés",
+    "custom": "Saját szakaszok",
+    "count": "{{section}} ({{count}})",
+    "hidden": "Rejtett"
+  },
+  "add": {
+    "work": "Munkahely hozzáadása",
+    "education": "Tanulmány hozzáadása",
+    "skills": "Készségcsoport hozzáadása",
+    "projects": "Projekt hozzáadása",
+    "certifications": "Tanúsítvány hozzáadása",
+    "languages": "Nyelv hozzáadása",
+    "awards": "Díj hozzáadása",
+    "publications": "Publikáció hozzáadása",
+    "volunteer": "Önkéntes munka hozzáadása",
+    "interests": "Érdeklődési terület hozzáadása",
+    "custom": "Szakasz hozzáadása",
+    "customItem": "Bejegyzés hozzáadása",
+    "profile": "Profil-link hozzáadása",
+    "highlight": "Felsoroláspont hozzáadása"
+  },
+  "untitled": "Névtelen bejegyzés",
+  "monthFormat": "YYYY. MMM",
+  "fields": {
+    "name": "Teljes név",
+    "headline": "Címsor",
+    "headlineDescription": "A szereped pár szóban, pl. Senior backend-fejlesztő",
+    "email": "E-mail",
+    "phone": "Telefon",
+    "address": "Utca, házszám",
+    "postalCode": "Irányítószám",
+    "city": "Település",
+    "region": "Megye, régió",
+    "countryCode": "Országkód",
+    "countryCodeDescription": "Két betű, pl. HU, DE, GB",
+    "website": "Weboldal",
+    "summary": "Összefoglaló",
+    "profiles": "Online profilok",
+    "network": "Oldal",
+    "username": "Felhasználónév",
+    "url": "Cím (https://…)",
+    "company": "Cég",
+    "position": "Munkakör",
+    "location": "Helyszín",
+    "employmentType": "Foglalkoztatás",
+    "startDate": "Kezdete",
+    "endDate": "Vége",
+    "endDateDescription": "Üres: jelenleg is",
+    "description": "Leírás",
+    "highlights": "Felsoroláspontok",
+    "highlight": "{{number}}. pont",
+    "keywords": "Kulcsszavak",
+    "keywordsDescription": "Mindegyik után nyomj Entert",
+    "institution": "Iskola vagy egyetem",
+    "area": "Szak",
+    "studyType": "Végzettség",
+    "score": "Eredmény",
+    "courses": "Kurzusok",
+    "skillName": "Készség vagy csoport",
+    "level": "Szint",
+    "category": "Kategória",
+    "projectName": "Projekt",
+    "certificationName": "Tanúsítvány",
+    "issuer": "Kiállító",
+    "date": "Dátum",
+    "language": "Nyelv",
+    "fluency": "Szint",
+    "awardTitle": "Díj",
+    "awarder": "Odaítélő",
+    "publicationName": "Cím",
+    "publisher": "Kiadó vagy esemény",
+    "releaseDate": "Dátum",
+    "organization": "Szervezet",
+    "role": "Szerep",
+    "interestName": "Érdeklődési terület",
+    "sectionTitle": "A szakasz címe",
+    "itemTitle": "Cím",
+    "subtitle": "Alcím",
+    "freeDate": "Dátum vagy időszak",
+    "monthPlaceholder": "Válassz hónapot"
+  },
+  "layout": {
+    "template": "Sablon",
+    "accent": "Kiemelőszín",
+    "pageSize": "Papírméret",
+    "fontScale": "Betűméret",
+    "language": "Az önéletrajz nyelve",
+    "languageDescription": "A címsorok és a dátumok ezt követik; a tartalom úgy marad, ahogy írod.",
+    "photoVisible": "Fénykép megjelenítése",
+    "sectionsHelp": "A szakaszok sorrendjét és láthatóságát a szakaszok fejlécében lévő gombokkal változtathatod."
+  },
+  "templates": {
+    "ats_classic": {
+      "name": "ATS-klasszikus",
+      "description": "Egy hasáb, egyszerű szerkezet: a legbiztonságosabb a jelentkezéskezelő rendszereknek."
+    },
+    "modern_two_column": {
+      "name": "Modern kéthasábos",
+      "description": "Oldalsáv az elérhetőséggel, a készségekkel és a nyelvekkel a tapasztalat mellett."
+    },
+    "compact": {
+      "name": "Tömör",
+      "description": "Sűrű és apró betűs, hogy elférjen egy oldalon."
+    }
+  },
+  "accents": {
+    "slate": "Palaszürke",
+    "blue": "Kék",
+    "teal": "Kékeszöld",
+    "green": "Zöld",
+    "burgundy": "Bordó",
+    "plum": "Szilva"
+  },
+  "pageSizes": {
+    "A4": "A4",
+    "Letter": "US Letter"
+  },
+  "fontScales": {
+    "small": "Kicsi",
+    "normal": "Normál",
+    "large": "Nagy"
+  },
+  "cvLanguages": {
+    "en": "Angol",
+    "hu": "Magyar",
+    "de": "Német",
+    "fr": "Francia",
+    "es": "Spanyol",
+    "it": "Olasz",
+    "nl": "Holland",
+    "pt": "Portugál",
+    "pl": "Lengyel"
+  },
+  "fluency": {
+    "A1": "A1 – Kezdő",
+    "A2": "A2 – Alapszint",
+    "B1": "B1 – Alapfok",
+    "B2": "B2 – Középfok",
+    "C1": "C1 – Felsőfok",
+    "C2": "C2 – Mesterfok",
+    "native": "Anyanyelv"
+  },
+  "employmentTypes": {
+    "none": "Nincs megadva",
+    "full_time": "Teljes munkaidő",
+    "part_time": "Részmunkaidő",
+    "contract": "Szerződéses",
+    "freelance": "Szabadúszó",
+    "internship": "Gyakornok",
+    "apprenticeship": "Tanulószerződés",
+    "temporary": "Határozott idejű"
+  },
+  "photo": {
+    "label": "Fénykép",
+    "description": "JPEG, PNG vagy WebP, legfeljebb 2 MB. Kicsinyítve, a metaadatai (hely, fényképezőgép) nélkül tároljuk.",
+    "upload": "Fénykép feltöltése",
+    "replace": "Fénykép cseréje",
+    "remove": "Fénykép eltávolítása",
+    "alt": "Az önéletrajzod fényképe",
+    "tooLarge": "A fénykép nagyobb 2 MB-nál.",
+    "uploaded": "Fénykép mentve",
+    "removed": "Fénykép eltávolítva"
+  },
+  "problems": {
+    "required": "Kötelező",
+    "date": "Nem érvényes hónap",
+    "url": "http:// vagy https:// kezdetű cím",
+    "email": "Nem e-mail-cím",
+    "endBeforeStart": "Előbb ér véget, mint ahogy kezdődik",
+    "country": "Két betű"
+  },
+  "revisions": {
+    "title": "Korábbi változatok",
+    "intro": "Minden mentés megőrzi az előző változatot. Egy változat visszaállítása a jelenlegit is megőrzi, így újra visszaléphetsz.",
+    "current": "Jelenleg: {{revision}}. változat",
+    "empty": "Még nincs korábbi változat.",
+    "item": "{{revision}}. változat",
+    "savedAt": "Mentve: {{time}}",
+    "replacedAt": "Felülírva: {{time}}",
+    "restore": "Visszaállítás",
+    "restoreLabel": "A(z) {{revision}}. változat visszaállítása",
+    "restored": "A(z) {{revision}}. változat visszaállítva",
+    "template": "Sablon: {{template}}"
+  }
+}

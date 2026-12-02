@@ -1,0 +1,48 @@
+{
+ "comments": "Search results come 20 to a page. Pass ?page=2, ?page=3 and so on for more; there is no cursor on search. Cursor pagination (nextCursor) is only on /jobs/api, the browse feed. 13/03/2026: The API has been updated to include the companySlug field in the response.",
+ "updatedAt": 1795858473,
+ "offset": 0,
+ "limit": 20,
+ "totalCount": 1,
+ "jobs": [
+  {
+   "title": "Freelance Full-Stack Developer | Django | AI Products | Python & LLM Integration",
+   "excerpt": "Remote (European Economic Area) Freelance | ~60 hours/month We are an independent German digital marketing agency with proprietary technology.",
+   "companyName": "hurra.com",
+   "companySlug": "hurra-com",
+   "companyLogo": "https://cdn-images.himalayas.app/ho0agyyu45bgjhx0alrffvb7168q",
+   "employmentType": "Contractor",
+   "minSalary": 30,
+   "maxSalary": 50,
+   "salaryPeriod": "hourly",
+   "seniority": [
+    "Senior"
+   ],
+   "currency": "EUR",
+   "locationRestrictions": [],
+   "timezoneRestrictions": [
+    -1,
+    0,
+    1,
+    2,
+    3,
+    5.5
+   ],
+   "categories": [
+    "Full-Stack-Developer",
+    "Freelance-Software-Developer",
+    "Python-Developer",
+    "Backend-Engineer",
+    "AI-Product-Developer"
+   ],
+   "parentCategories": [
+    "Developer"
+   ],
+   "description": "<p><strong>Remote (European Economic Area)</strong><br><strong>Freelance | ~60 hours/month</strong><br>We are an independent German digital marketing agency with proprietary technology. hurra.ai is our AI product, a growing platform that sits at the intersection of marketing intelligence and artificial intelligence. We are expanding the small, focused team building it.<br>We are looking for an experienced freelance full-stack Django developer to join us on a part-time basis and contribute to the continued development of hurra.ai.</p>",
+   "pubDate": 1795844543,
+   "expiryDate": 1801028542,
+   "applicationLink": "https://himalayas.app/companies/hurra-com/jobs/freelance-full-stack-developer-django-ai-products-python-llm-integration?utm_source=api",
+   "guid": "https://himalayas.app/companies/hurra-com/jobs/freelance-full-stack-developer-django-ai-products-python-llm-integration"
+  }
+ ]
+}

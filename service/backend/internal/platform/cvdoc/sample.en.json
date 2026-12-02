@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "basics": {
+    "name": "Jordan Sample",
+    "headline": "Senior Backend Engineer",
+    "email": "jordan.sample@example.com",
+    "phone": "+36 1 555 0123",
+    "location": {
+      "city": "Budapest",
+      "country_code": "HU"
+    },
+    "website": "https://jordan.example.com",
+    "profiles": [
+      {
+        "network": "Portfolio",
+        "username": "jordan-sample",
+        "url": "https://portfolio.example.com/jordan-sample"
+      }
+    ],
+    "summary": "Backend engineer with nine years of building payment and logistics services. I like simple designs, measurable results and teams that ship calmly."
+  },
+  "work": [
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c000001",
+      "company": "Example Payments Ltd.",
+      "position": "Senior Backend Engineer",
+      "location": "Budapest",
+      "employment_type": "full_time",
+      "start_date": "2021-03",
+      "summary": "Card payments platform team of eight engineers.",
+      "highlights": [
+        "Led the move of the card payment API to an event-driven design, cutting p95 latency by 40%.",
+        "Introduced contract-first APIs: twelve services now generate their clients from OpenAPI.",
+        "Mentored four engineers; two of them now lead teams."
+      ],
+      "keywords": ["Go", "PostgreSQL", "Kafka", "OpenAPI", "Kubernetes"]
+    },
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c000002",
+      "company": "Sample Logistics Kft.",
+      "position": "Backend Developer",
+      "location": "Debrecen",
+      "employment_type": "full_time",
+      "start_date": "2017-09",
+      "end_date": "2021-02",
+      "highlights": [
+        "Built the route planning service behind 3,000 deliveries a day.",
+        "Cut cloud costs by 25% by moving batch jobs to interruptible machines."
+      ],
+      "keywords": ["Java", "Spring", "AWS"]
+    },
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c000003",
+      "company": "Example Studio",
+      "position": "Developer intern",
+      "location": "Budapest",
+      "employment_type": "internship",
+      "start_date": "2016-06",
+      "end_date": "2017-08",
+      "highlights": [
+        "Wrote the booking module of a web shop for a chain of climbing gyms."
+      ],
+      "keywords": ["PHP", "MySQL"]
+    }
+  ],
+  "education": [
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c000004",
+      "institution": "Example University of Technology",
+      "area": "Computer Science",
+      "study_type": "MSc",
+      "start_date": "2015-09",
+      "end_date": "2017-06",
+      "score": "Distinction",
+      "courses": ["Distributed systems", "Database internals"],
+      "highlights": [
+        "Thesis: consistent caching for read-heavy services."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c000005",
+      "name": "Backend",
+      "level": "Expert",
+      "keywords": ["Go", "Java", "PostgreSQL", "Kafka", "REST", "gRPC"]
+    },
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c000006",
+      "name": "Cloud and operations",
+      "level": "Advanced",
+      "keywords": ["Kubernetes", "Terraform", "AWS", "Observability"]
+    },
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c000007",
+      "name": "Ways of working",
+      "keywords": ["Code review", "Test-driven development", "Incident reviews"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c000008",
+      "name": "Open-source task queue",
+      "description": "A small, dependable task queue on PostgreSQL.",
+      "highlights": [
+        "Used in production by three companies."
+      ],
+      "keywords": ["Go", "PostgreSQL"],
+      "url": "https://example.com/task-queue",
+      "start_date": "2022-01"
+    }
+  ],
+  "certifications": [
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c000009",
+      "name": "Example Cloud Architect Professional",
+      "issuer": "Example Cloud Institute",
+      "date": "2023-05"
+    }
+  ],
+  "languages": [
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c00000a",
+      "language": "Hungarian",
+      "fluency": "native"
+    },
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c00000b",
+      "language": "English",
+      "fluency": "C1"
+    },
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c00000c",
+      "language": "German",
+      "fluency": "B1"
+    }
+  ],
+  "awards": [
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c00000d",
+      "title": "Engineer of the Year",
+      "awarder": "Example Payments Ltd.",
+      "date": "2023-12",
+      "summary": "For the payment platform migration without downtime."
+    }
+  ],
+  "publications": [
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c00000e",
+      "name": "Queues on PostgreSQL without the pain",
+      "publisher": "Example Engineering Blog",
+      "release_date": "2024-10",
+      "url": "https://example.com/blog/queues"
+    }
+  ],
+  "volunteer": [
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c00000f",
+      "organization": "Example Code Club",
+      "position": "Mentor",
+      "start_date": "2019-01",
+      "summary": "Weekly programming lessons for teenagers.",
+      "highlights": []
+    }
+  ],
+  "interests": [
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c000010",
+      "name": "Climbing",
+      "keywords": []
+    },
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c000011",
+      "name": "Board games",
+      "keywords": []
+    }
+  ],
+  "custom_sections": [
+    {
+      "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c000012",
+      "title": "Speaking",
+      "items": [
+        {
+          "id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c000013",
+          "title": "Example DevDays",
+          "subtitle": "Boring technology, happy teams",
+          "date": "2025",
+          "highlights": []
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "template_id": "ats_classic",
+    "section_order": [
+      "summary",
+      "work",
+      "skills",
+      "education",
+      "projects",
+      "certifications",
+      "languages",
+      "awards",
+      "publications",
+      "volunteer",
+      "custom:0193b3a4-6f3e-7c2a-9d1e-5b8f0c000012",
+      "interests"
+    ],
+    "hidden_sections": [],
+    "accent": "teal",
+    "photo_visible": false,
+    "page_size": "A4",
+    "font_scale": "normal",
+    "language": "en"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "page_url": "https://apply.example.org/example-systems/0b6e7f2a/apply",
+  "page_title": "Example Systems - Senior Go Developer",
+  "language": "en",
+  "fields": [
+    {"key": "c01", "label": "Resume/CV", "name": "resume", "type": "file", "required": true},
+    {"key": "c02", "label": "Full name", "name": "name", "type": "text", "required": true},
+    {"key": "c03", "label": "Email", "name": "email", "type": "email", "required": true},
+    {"key": "c04", "label": "Phone", "name": "phone", "type": "text", "required": false},
+    {"key": "c05", "label": "Current company", "name": "org", "type": "text", "required": false},
+    {"key": "c06", "label": "LinkedIn URL", "name": "urls[LinkedIn]", "type": "text", "required": false},
+    {"key": "c07", "label": "GitHub URL", "name": "urls[GitHub]", "type": "text", "required": false},
+    {"key": "c08", "label": "Portfolio URL", "name": "urls[Portfolio]", "type": "text", "required": false},
+    {"key": "c09", "label": "Other website", "name": "urls[Other]", "type": "text", "required": false},
+    {"key": "c10", "label": "Do you have experience with PostgreSQL?", "name": "cards[0][field0]", "type": "radio", "required": true,
+      "options": [{"value": "Yes", "label": "Yes"}, {"value": "No", "label": "No"}]},
+    {"key": "c11", "label": "Years of experience with Kubernetes", "name": "cards[0][field1]", "type": "text", "required": false},
+    {"key": "c12", "label": "Expected monthly gross salary (EUR)", "name": "cards[0][field2]", "type": "text", "required": false},
+    {"key": "c13", "label": "Additional information", "name": "comments", "type": "textarea", "required": false,
+      "placeholder": "Add a cover letter or anything else you want to share."},
+    {"key": "c14", "label": "Gender", "name": "eeo[gender]", "section_heading": "Diversity survey", "type": "select", "required": false,
+      "options": [{"value": "", "label": "Select ..."}, {"value": "Female", "label": "Female"}, {"value": "Male", "label": "Male"}, {"value": "Decline", "label": "Decline to self-identify"}]},
+    {"key": "c15", "label": "Race", "name": "eeo[race]", "section_heading": "Diversity survey", "type": "select", "required": false,
+      "options": [{"value": "", "label": "Select ..."}, {"value": "a", "label": "Two or More Races"}, {"value": "b", "label": "Decline to self-identify"}]},
+    {"key": "c16", "label": "Veteran status", "name": "eeo[veteran]", "section_heading": "Diversity survey", "type": "select", "required": false,
+      "options": [{"value": "", "label": "Select ..."}, {"value": "a", "label": "I am a veteran"}, {"value": "b", "label": "I am not a veteran"}]},
+    {"key": "c17", "label": "I agree to the processing of my personal data for this application", "name": "consent[store]", "type": "checkbox", "required": true}
+  ]
+}

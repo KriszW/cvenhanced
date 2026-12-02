@@ -1,0 +1,143 @@
+{
+  "nav": {
+    "title": "Önéletrajz importálása"
+  },
+  "title": "Önéletrajz importálása",
+  "intro": "Kezdd a meglévő önéletrajzodból: PDF, Word-dokumentum (DOCX) vagy JSON Resume fájl, legfeljebb 10 MB. Az önéletrajzod semmiben nem változik, amíg át nem nézed és nem alkalmazod az eredményt.",
+  "privacy": "A PDF vagy DOCX szövegét elküldjük a beállított MI-szolgáltatónak, amely az önéletrajz részeibe rendezi. A fájlt 7 napig őrizzük, utána töröljük; az eredmény itt marad.",
+  "upload": {
+    "title": "Fájl feltöltése",
+    "label": "Önéletrajz-fájl",
+    "description": "PDF, DOCX vagy JSON Resume, legfeljebb 10 MB",
+    "submit": "Feltöltés és beolvasás",
+    "tooLarge": "A fájl nagyobb 10 MB-nál.",
+    "required": "Előbb válassz fájlt.",
+    "clear": "A kiválasztott fájl eltávolítása"
+  },
+  "list": {
+    "title": "Korábbi importálások",
+    "label": "Korábbi importálások",
+    "empty": "Még nem importáltál semmit.",
+    "uploaded": "Feltöltve: {{time}}",
+    "sent": "A böngészőbővítmény küldte: {{time}}",
+    "flags_one": "{{count}} megjegyzés",
+    "flags_other": "{{count}} megjegyzés"
+  },
+  "format": {
+    "pdf": "PDF",
+    "docx": "DOCX",
+    "json_resume": "JSON Resume",
+    "linkedin_profile": "LinkedIn-profilból"
+  },
+  "status": {
+    "pending": "Beolvasás",
+    "ready": "Átnézhető",
+    "failed": "Sikertelen",
+    "applied": "Alkalmazva",
+    "discarded": "Elvetve"
+  },
+  "ai": {
+    "notConfiguredTitle": "Az MI nincs beállítva",
+    "aboutHint": "PDF vagy DOCX beolvasásához MI kell. JSON Resume fájl nélküle is működik.",
+    "openAbout": "Az MI beállítása"
+  },
+  "back": "Összes importálás",
+  "pending": {
+    "title": "Az önéletrajzod beolvasása…",
+    "body": "A szöveget az önéletrajz részeibe rendezzük. Ez általában egy percnél rövidebb; közben nyugodtan elhagyhatod az oldalt."
+  },
+  "failed": {
+    "title": "Az önéletrajzot nem sikerült beolvasni",
+    "again": "Másik fájl feltöltése"
+  },
+  "closed": {
+    "applied": "Ezt az importálást {{time}} alkalmaztad az önéletrajzodon.",
+    "discarded": "Ezt az importálást {{time}} elvetetted.",
+    "openEditor": "Az önéletrajz-szerkesztő megnyitása"
+  },
+  "review": {
+    "title": "Az importálás átnézése",
+    "file": "{{name}} · {{format}} · {{size}}",
+    "profileFile": "{{name}} · a böngészőbővítmény olvasta be",
+    "stats": "{{words}} szó, {{lines}} sor beolvasva",
+    "statsPages": "{{pages}} oldal, {{words}} szó beolvasva",
+    "truncated": "A szöveg hosszabb volt, mint amennyit az MI elolvas; a végét kihagytuk.",
+    "fileDeleted": "A feltöltött fájlt töröltük; az eredmény megmaradt.",
+    "draft": "Importált",
+    "current": "A mostani önéletrajzod",
+    "currentSample": "A mostani önéletrajzod: a minta, még semmi sincs elmentve",
+    "tabsLabel": "Importált és mostani önéletrajz",
+    "modeLabel": "Hogyan alkalmazzuk",
+    "replace": "Az önéletrajzom lecserélése",
+    "replaceDescription": "Az importált önéletrajz lesz az önéletrajzod. A sablonod, a színeid és a fényképed megmarad. A mostani önéletrajzod bekerül az előzményei közé, így visszaállíthatod.",
+    "merge": "Csak az újak hozzáadása",
+    "mergeDescription": "Csak azok a tételek kerülnek be, amelyek még nincsenek az önéletrajzodban, és az üres személyes adatok töltődnek ki. Semmi nem változik abból, ami már megvan.",
+    "duplicates_one": "{{count}} tétel már szerepel az önéletrajzodban: az újak hozzáadásakor kimarad.",
+    "duplicates_other": "{{count}} tétel már szerepel az önéletrajzodban: az újak hozzáadásakor kimaradnak.",
+    "apply": "Alkalmazás az önéletrajzomon",
+    "discard": "Elvetés",
+    "discarded": "Importálás elvetve",
+    "applied_one": "Az önéletrajzod frissült: {{count}} tétel került bele.",
+    "applied_other": "Az önéletrajzod frissült: {{count}} tétel került bele.",
+    "conflict": "Az önéletrajzod megváltozott, mióta ez az oldal betöltötte. Most a mostani változatot látod; nézd át, és alkalmazd újra.",
+    "noName": "Az importálás nem talált nevet. A cserénél megmarad az önéletrajzodban lévő név."
+  },
+  "flags": {
+    "title": "Megjegyzések az importáláshoz",
+    "intro": "Az MI nem találhat ki semmit: ami nincs a fájlodban, azt kihagytuk. A többit nézd át.",
+    "introProfile": "Semmit nem találtunk ki: ami a profilodból nem volt beolvasható, kimaradt, amit ellenőrizni kell, azt megjelöltük. A többit nézd át.",
+    "none": "Semmi nem maradt ki, és semmit nem kell ellenőrizni.",
+    "dropped": "Kimaradt",
+    "kept": "Ellenőrizd",
+    "value": "„{{value}}”",
+    "where": "Itt: {{section}}",
+    "codes": {
+      "organisation_not_found": "Munkahely, iskola vagy szervezet, amely nem szerepel a fájlodban",
+      "date_not_found": "Dátum, amely nincs a fájlodban",
+      "date_month_unverified": "A dátum hónapja nem szerepel a fájlodban: ellenőrizd",
+      "number_not_found": "Szám, amely nincs a fájlodban",
+      "contact_not_found": "Elérhetőség, amely nincs a fájlodban",
+      "name_not_found": "A név nem szerepel a fájlodban: ellenőrizd",
+      "invalid_value": "Érték, amelyet az önéletrajz nem tud tárolni",
+      "level_mapped": "Átalakított nyelvi szint: ellenőrizd",
+      "text_shortened": "Rövidített szöveg: ellenőrizd",
+      "limit_exceeded": "Több tétel, mint amennyi az önéletrajzba fér",
+      "not_imported": "Nem importáltuk: az önéletrajzban nincs helye",
+      "not_in_text": "Nem szerepel a fájlodban"
+    }
+  },
+  "badges": {
+    "duplicate": "Már szerepel az önéletrajzodban",
+    "check": "Ellenőrizd"
+  },
+  "sections": {
+    "basics": "Személyes adatok",
+    "summary": "Összefoglaló",
+    "work": "Szakmai tapasztalat",
+    "education": "Tanulmányok",
+    "skills": "Készségek",
+    "projects": "Projektek",
+    "certifications": "Tanúsítványok",
+    "languages": "Nyelvtudás",
+    "awards": "Díjak",
+    "publications": "Publikációk",
+    "volunteer": "Önkéntes munka",
+    "interests": "Érdeklődés",
+    "references": "Referenciák",
+    "custom": "Saját szakaszok"
+  },
+  "outline": {
+    "empty": "Üres",
+    "period": "{{from}} – {{to}}",
+    "now": "jelenleg",
+    "fluency": {
+      "A1": "A1",
+      "A2": "A2",
+      "B1": "B1",
+      "B2": "B2",
+      "C1": "C1",
+      "C2": "C2",
+      "native": "anyanyelv"
+    }
+  }
+}

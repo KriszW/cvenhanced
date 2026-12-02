@@ -1,0 +1,33 @@
+{
+  "page_url": "https://boards.example.com/example-systems/jobs/1001",
+  "page_title": "Job Application for Senior Go Developer at Example Systems",
+  "language": "en",
+  "fields": [
+    {"key": "f01", "label": "First Name", "name": "job_application[first_name]", "id_attr": "first_name", "type": "text", "required": true, "autocomplete_attr": "given-name"},
+    {"key": "f02", "label": "Last Name", "name": "job_application[last_name]", "id_attr": "last_name", "type": "text", "required": true, "autocomplete_attr": "family-name"},
+    {"key": "f03", "label": "Email", "name": "job_application[email]", "id_attr": "email", "type": "email", "required": true},
+    {"key": "f04", "label": "Phone", "name": "job_application[phone]", "id_attr": "phone", "type": "tel", "required": false},
+    {"key": "f05", "label": "Location (City)", "name": "job_application[location]", "id_attr": "auto_complete_input", "type": "combobox", "required": false},
+    {"key": "f06", "label": "Resume/CV", "name": "job_application[resume]", "type": "file", "required": true, "accept": ".pdf,.doc,.docx,.txt,.rtf"},
+    {"key": "f07", "label": "Or paste your resume", "name": "job_application[resume_text]", "type": "textarea", "required": false},
+    {"key": "f08", "label": "Cover Letter", "name": "job_application[cover_letter]", "type": "file", "required": false, "accept": ".pdf,.doc,.docx"},
+    {"key": "f09", "label": "LinkedIn Profile", "name": "job_application[answers_attributes][0][text_value]", "type": "text", "required": false},
+    {"key": "f10", "label": "Website", "name": "job_application[answers_attributes][1][text_value]", "type": "text", "required": false},
+    {"key": "f11", "label": "Are you legally authorized to work in Hungary?", "name": "job_application[answers_attributes][2][boolean_value]", "type": "select", "required": true,
+      "options": [{"value": "", "label": "--"}, {"value": "1", "label": "Yes"}, {"value": "0", "label": "No"}]},
+    {"key": "f12", "label": "Will you now or in the future require sponsorship for employment visa status (e.g. H-1B visa status)?", "name": "job_application[answers_attributes][3][boolean_value]", "type": "select", "required": true,
+      "options": [{"value": "", "label": "--"}, {"value": "1", "label": "Yes"}, {"value": "0", "label": "No"}]},
+    {"key": "f13", "label": "How did you hear about this job?", "name": "job_application[answers_attributes][4][text_value]", "type": "text", "required": false},
+    {"key": "f14", "label": "Why do you want to work at Example Systems?", "name": "job_application[answers_attributes][5][text_value]", "type": "textarea", "required": true, "max_length": 1000},
+    {"key": "f15", "label": "What is your expected annual salary?", "name": "job_application[answers_attributes][6][text_value]", "type": "text", "required": false},
+    {"key": "f16", "label": "What is your notice period?", "name": "job_application[answers_attributes][7][text_value]", "type": "text", "required": false},
+    {"key": "f17", "label": "Gender", "name": "job_application[gender]", "section_heading": "U.S. Equal Employment Opportunity Information (Completion is voluntary and will not subject you to adverse treatment)", "type": "select", "required": false,
+      "options": [{"value": "", "label": "Please select"}, {"value": "1", "label": "Male"}, {"value": "2", "label": "Female"}, {"value": "3", "label": "Decline To Self Identify"}]},
+    {"key": "f18", "label": "Are you Hispanic/Latino?", "name": "job_application[hispanic_ethnicity]", "section_heading": "U.S. Equal Employment Opportunity Information (Completion is voluntary and will not subject you to adverse treatment)", "type": "select", "required": false,
+      "options": [{"value": "", "label": "Please select"}, {"value": "Yes", "label": "Yes"}, {"value": "No", "label": "No"}, {"value": "Decline", "label": "Decline To Self Identify"}]},
+    {"key": "f19", "label": "Veteran Status", "name": "job_application[veteran_status]", "section_heading": "U.S. Equal Employment Opportunity Information (Completion is voluntary and will not subject you to adverse treatment)", "type": "select", "required": false,
+      "options": [{"value": "", "label": "Please select"}, {"value": "1", "label": "I am not a protected veteran"}, {"value": "2", "label": "I identify as one or more of the classifications of protected veteran"}, {"value": "3", "label": "I don't wish to answer"}]},
+    {"key": "f20", "label": "Disability Status", "name": "job_application[disability_status]", "section_heading": "U.S. Equal Employment Opportunity Information (Completion is voluntary and will not subject you to adverse treatment)", "type": "select", "required": false,
+      "options": [{"value": "", "label": "Please select"}, {"value": "1", "label": "Yes, I have a disability (or previously had a disability)"}, {"value": "2", "label": "No, I do not have a disability"}, {"value": "3", "label": "I do not want to answer"}]}
+  ]
+}

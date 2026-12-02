@@ -1,0 +1,313 @@
+{
+  "nav": {
+    "title": "Testreszabott önéletrajzok"
+  },
+  "title": "Testreszabott önéletrajzok",
+  "intro": "Minden álláshirdetéshez igazított önéletrajz, a legújabb elöl. Mindegyik csak azt mondja, amit a fő önéletrajzod.",
+  "list": {
+    "label": "Testreszabott önéletrajzok",
+    "empty": "Még nincs testreszabott önéletrajz. Nyiss meg egy álláshirdetést, és válaszd az „Önéletrajz testreszabása” lehetőséget.",
+    "openJobs": "Álláshirdetések",
+    "untitled": "Cím nélküli álláshirdetés",
+    "made": "Készült: {{date}}",
+    "score": "{{score}}% egyezés",
+    "reverted_one": "{{count}} MI-változtatás visszavonva",
+    "reverted_other": "{{count}} MI-változtatás visszavonva"
+  },
+  "status": {
+    "pending": "Várakozik",
+    "running": "Készül",
+    "ready": "Kész",
+    "failed": "Sikertelen"
+  },
+  "templates": {
+    "ats_classic": "ATS-klasszikus",
+    "modern_two_column": "Modern, kéthasábos",
+    "compact": "Tömör"
+  },
+  "slot": {
+    "title": "Önéletrajz testreszabása",
+    "intro": "A fő önéletrajzod őszinte változata ehhez az álláshirdetéshez: csak az, ami az önéletrajzodban szerepel, kiválogatva, átrendezve és átfogalmazva.",
+    "language": "Az önéletrajz nyelve",
+    "listingLanguage": "Az álláshirdetés nyelve",
+    "template": "Sablon",
+    "cvTemplate": "A fő önéletrajzod sablonja",
+    "targetPages": "Célhossz",
+    "noPageLimit": "Nincs oldalszámkorlát",
+    "pageOption_one": "{{count}} oldal",
+    "pageOption_other": "{{count}} oldal",
+    "coverLetter": "Motivációs levelet is írj",
+    "submit": "Önéletrajz testreszabása",
+    "earlier": "Korábban ehhez az álláshirdetéshez",
+    "earlierItem": "{{date}} · {{status}}",
+    "earlierScore": "{{date}} · {{score}}% egyezés",
+    "preview": "Kulcsszó-egyezés MI nélkül: {{total}} kulcsszóból {{matched}} ({{score}}%)",
+    "previewNone": "Az álláshirdetés elvárásaiban nincs felismerhető kulcsszó.",
+    "matched": "Az önéletrajzodban",
+    "missing": "Nincs az önéletrajzodban",
+    "noMainCv": "Előbb mentsd el a fő önéletrajzodat: a testreszabás abból indul.",
+    "openCv": "A fő önéletrajz megnyitása"
+  },
+  "ai": {
+    "notConfiguredTitle": "Nincs beállítva MI",
+    "aboutHint": "A testreszabáshoz MI-szolgáltató kell. A Névjegy oldal leírja, hogyan adhatsz meg kulcsot.",
+    "openAbout": "Névjegy megnyitása"
+  },
+  "detail": {
+    "back": "Testreszabott önéletrajzok",
+    "meta": "{{company}} · {{language}} · {{template}}",
+    "source": "A fő önéletrajzod {{revision}}. változatából készült",
+    "pageCount_one": "{{count}} oldal",
+    "pageCount_other": "{{count}} oldal",
+    "targetPages_one": "Cél: {{count}} oldal",
+    "targetPages_other": "Cél: {{count}} oldal",
+    "overTarget": "{{pages}} oldal lett (cél: {{target}}). Válts Tömör sablonra, vagy rejts el régebbi tételeket lentebb a rövidítéshez.",
+    "statusLabel": "Állapot",
+    "openListing": "Az álláshirdetés megnyitása",
+    "working": "Az önéletrajzod testreszabása ehhez: {{title}}…",
+    "workingHint": "Ez általában egy percen belül elkészül. Elhagyhatod az oldalt, az eredmény megmarad.",
+    "failed": "A testreszabás nem sikerült.",
+    "retry": "Újrapróbálás",
+    "honestyNone": "Az őszinteségi ellenőrzés semmit sem vont vissza: minden változtatás a fő önéletrajzodhoz igazodik.",
+    "honesty_one": "{{count}} MI-változtatást visszavontunk, hogy az önéletrajzod igaz maradjon.",
+    "honesty_other": "{{count}} MI-változtatást visszavontunk, hogy az önéletrajzod igaz maradjon.",
+    "showHonesty": "Mit és miért",
+    "tabs": {
+      "label": "A testreszabott önéletrajz nézetei",
+      "cv": "Testreszabott önéletrajz",
+      "match": "Egyezés",
+      "compare": "Összevetés a fő önéletrajzzal",
+      "letter": "Motivációs levél",
+      "prep": "Interjúfelkészülés"
+    }
+  },
+  "downloads": {
+    "pdf": "PDF letöltése",
+    "docx": "DOCX letöltése",
+    "failed": "A letöltés nem sikerült."
+  },
+  "match": {
+    "title": "Egyezés",
+    "score": "Egyezési pontszám",
+    "scoreValue": "{{score}}%",
+    "matched": "Egyező kulcsszavak",
+    "gaps": "Hiányok",
+    "gapsHint": "Az álláshirdetés ezeket kéri, a fő önéletrajzod nem mutatja őket. A testreszabott önéletrajzba sosem kerülnek bele.",
+    "none": "Nincs",
+    "requirements": "Elvárások",
+    "covered": "Teljesül",
+    "gap": "Hiány",
+    "evidence": "Ezek mutatják: {{items}}",
+    "notes": "Megjegyzések"
+  },
+  "honesty": {
+    "title": "Visszavont MI-változtatások",
+    "intro": "Az MI csak kiválogathatja, átrendezheti, elrejtheti, átfogalmazhatja és lefordíthatja azt, ami a fő önéletrajzodban áll. Ezek a változtatások megszegték ezt a szabályt, ezért visszavontuk őket, mielőtt bármi mentésre került volna.",
+    "none": "Semmit sem kellett visszavonni.",
+    "kept": "Megtartva: {{text}}",
+    "proposed": "Javasolt: {{text}}",
+    "values": "({{values}})",
+    "userTitle": "A szerkesztéseid, amelyek nincsenek a fő önéletrajzodban",
+    "userIntro": "A saját önéletrajzodhoz adhatsz új tényeket; csak azért soroljuk fel őket, hogy ellenőrizhesd.",
+    "letterTitle": "A levélből eltávolítva",
+    "rules": {
+      "unknown_item": "Olyan tétel, amely nincs a fő önéletrajzodban",
+      "wrong_section": "Másik szakaszba áthelyezett tétel",
+      "duplicate_item": "Kétszer megadott tétel",
+      "fixed_field": "Megváltozott cég, intézmény, dátum, név, cím vagy elérhetőség",
+      "translation_not_allowed": "Megváltozott megnevezés, pedig az önéletrajz nyelve ugyanaz",
+      "new_number": "Olyan szám, amely itt nincs a fő önéletrajzodban",
+      "skill_not_in_cv": "Olyan készség vagy kulcsszó, amely nincs a fő önéletrajzodban",
+      "gap_skill_mentioned": "Olyan készség, amelyet az álláshirdetés kér, de az önéletrajzod nem mutat",
+      "highlights_added": "Több felsoroláspont, mint amennyi a tételben van",
+      "too_long": "Hosszabb szöveg, mint amit az önéletrajz megenged"
+    },
+    "sections": {
+      "basics": "Személyes adatok",
+      "work": "Szakmai tapasztalat",
+      "education": "Tanulmányok",
+      "skills": "Készségek",
+      "projects": "Projektek",
+      "certifications": "Tanúsítványok",
+      "languages": "Nyelvtudás",
+      "awards": "Díjak",
+      "publications": "Publikációk",
+      "volunteer": "Önkéntes munka",
+      "interests": "Érdeklődés",
+      "custom_sections": "Saját szakaszok",
+      "cover_letter": "Motivációs levél",
+      "custom": "Saját szakasz"
+    }
+  },
+  "compare": {
+    "intro": "A fő önéletrajzod a testreszabott mellett, tételenként. Az átfogalmazott szavak meg vannak jelölve.",
+    "main": "Fő önéletrajz",
+    "tailored": "Testreszabott",
+    "leftOut": "Kimaradt a testreszabott önéletrajzból",
+    "unchanged": "Változatlan",
+    "removed": "törölve",
+    "added": "hozzáadva",
+    "summary": "Összefoglaló"
+  },
+  "editor": {
+    "title": "A testreszabott önéletrajz szerkesztése",
+    "hint": "A szerkesztéseid a tieid: a fő önéletrajzodban nem szereplő tényeket megjelöljük, de sosem töröljük.",
+    "headline": "Címsor",
+    "summary": "Szakmai összefoglaló",
+    "shown": "{{name}} megjelenítése",
+    "moveUp": "{{name}} feljebb",
+    "moveDown": "{{name}} lejjebb",
+    "leftOut": "Kimarad",
+    "fields": {
+      "summary": "Összefoglaló",
+      "description": "Leírás",
+      "highlights": "Felsoroláspontok (soronként egy)",
+      "keywords": "Kulcsszavak (vesszővel elválasztva)"
+    },
+    "save": "Változások mentése",
+    "saved": "Változások mentve",
+    "unsaved": "Mentetlen változások",
+    "discard": "Változások elvetése",
+    "conflict": "Ezt a testreszabott önéletrajzot máshol módosították. Töltsd be újra a folytatáshoz.",
+    "reload": "Újratöltés"
+  },
+  "preview": {
+    "title": "Előnézet",
+    "frameTitle": "A testreszabott önéletrajz előnézete",
+    "note": "A mentett testreszabott önéletrajz, ahogy a PDF-ben megjelenik."
+  },
+  "letter": {
+    "intro": "Motivációs levél a testreszabott önéletrajzodból, annak nyelvén. Ugyanazok az őszinteségi szabályok érvényesek: az önéletrajzodban nem szereplő tényt tartalmazó mondatot eltávolítjuk.",
+    "tone": "Hangnem",
+    "tones": {
+      "formal": "Hivatalos",
+      "friendly": "Barátságos",
+      "concise": "Tömör"
+    },
+    "length": "Hossz",
+    "lengths": {
+      "short": "Rövid (kb. 150 szó)",
+      "medium": "Közepes (kb. 300 szó)"
+    },
+    "write": "Motivációs levél írása",
+    "writeNew": "Új levél írása",
+    "working": "A motivációs leveled készül…",
+    "failed": "A motivációs levelet nem sikerült megírni.",
+    "greeting": "Megszólítás",
+    "paragraphs": "Szöveg (bekezdések között üres sor)",
+    "closing": "Elköszönés",
+    "signature": "Aláírás",
+    "editTitle": "A levél szerkesztése",
+    "save": "Levél mentése",
+    "saved": "Levél mentve",
+    "conflict": "A levelet máshol módosították. Töltsd be újra a folytatáshoz."
+  },
+  "prep": {
+    "title": "Interjúfelkészülés",
+    "intro": "Valószínű kérdések ehhez az álláshirdetéshez, amit a fő önéletrajzod alapján mondhatsz, és hogyan beszélj őszintén arról, amit az önéletrajzod nem mutat. Ugyanazok az őszinteségi szabályok érvényesek: minden érv mögött az önéletrajzod egy tételének kell állnia.",
+    "focus": "Fókusz",
+    "focusHint": "Ha egyiket sem jelölöd be, vegyesen kapsz kérdéseket.",
+    "count": "Kérdések száma",
+    "generate": "Felkészülés az interjúra",
+    "generateNew": "Új változat készítése",
+    "working": "Az interjúkérdéseid készülnek…",
+    "workingHint": "Ez általában egy percen belül elkészül. Elhagyhatod az oldalt, az eredmény megmarad.",
+    "failed": "Az interjúfelkészülést nem sikerült megírni.",
+    "aiMissing": "Nincs beállítva MI, ezért új felkészülés nem készülhet. A mentettek itt maradnak.",
+    "version": "Változat",
+    "versionItem": "{{version}}. változat · {{date}}",
+    "versionWorking": "{{version}}. változat · {{status}}",
+    "questionsTitle": "Kérdések",
+    "questionCount_one": "{{count}} kérdés",
+    "questionCount_other": "{{count}} kérdés",
+    "categories": {
+      "role": "A munkakör",
+      "technical": "Szakmai kérdések",
+      "behavioural": "Viselkedési kérdések",
+      "motivation": "Motiváció",
+      "company": "A cég",
+      "gap": "Hiányok az önéletrajzodban"
+    },
+    "whyTheyAsk": "Miért kérdezik",
+    "talkingPoints": "Érvek",
+    "from": "Az önéletrajzodból: {{items}}",
+    "outline": "Válaszvázlat",
+    "gapRequirement": "Hiányzó elvárás: {{requirement}}",
+    "gapStrategy": "Hogyan kezeld",
+    "notes": "Jegyzeteid",
+    "answerDraft": "Válaszod",
+    "notesStatus": {
+      "saved": "Mentve",
+      "saving": "Mentés…",
+      "unsaved": "Mentetlen változások",
+      "failed": "Nincs mentve. A következő változtatásodnál újra megpróbáljuk."
+    },
+    "askThem": "Amit te kérdezhetsz",
+    "checklist": "Ellenőrzőlista",
+    "checklistHint": "Jelöld be, amit már megcsináltál; a jegyzeteiddel együtt mentjük.",
+    "honestyNone": "Minden érv a fő önéletrajzodhoz igazodik.",
+    "honesty_one": "{{count}} MI-javaslatot elvetettünk, hogy a válaszaid igazak maradjanak.",
+    "honesty_other": "{{count}} MI-javaslatot elvetettünk, hogy a válaszaid igazak maradjanak.",
+    "showHonesty": "Mit és miért",
+    "hideHonesty": "Elrejtés",
+    "droppedTitle": "Elvetett MI-javaslatok",
+    "dropped": "Elvetve: {{text}}",
+    "rules": {
+      "unknown_evidence": "Érv, amely mögött nincs a fő önéletrajzodban szereplő tétel",
+      "new_number": "Olyan szám, amely a hivatkozott tételekben nincs",
+      "skill_not_in_cv": "Olyan készség vagy eszköz, amely nincs a fő önéletrajzodban",
+      "gap_skill_mentioned": "Olyan készség, amelyet az álláshirdetés kér, de az önéletrajzod nem mutat",
+      "gap_claimed": "Tapasztalatként feltüntetett hiány",
+      "false_gap": "„Hiány”, amelyet az önéletrajzod mégis mutat",
+      "too_long": "A megengedettnél hosszabb szöveg",
+      "duplicate": "Kétszer feltett kérdés"
+    },
+    "practice": {
+      "start": "Gyakorlás",
+      "title": "Gyakorlás",
+      "position": "{{total}} kérdésből a(z) {{current}}.",
+      "show": "Vázlat megjelenítése",
+      "hide": "Vázlat elrejtése",
+      "previous": "Előző kérdés",
+      "next": "Következő kérdés",
+      "end": "Gyakorlás befejezése",
+      "keys": "Előbb válaszolj hangosan, aztán vesd össze. A nyílbillentyűkkel lépkedhetsz a kérdések között."
+    },
+    "basic": {
+      "title": "Alap felkészülés MI nélkül",
+      "intro": "Nincs beállítva MI, ezért ezek a kérdések az álláshirdetés elvárásaiból és az egyezésből készültek. Adj meg MI-kulcsot, hogy ehhez az álláshirdetéshez írt felkészülést kapj.",
+      "hint": "Tipp",
+      "questions": {
+        "experience_with": "Mesélj a tapasztalatodról ebben: {{requirement}}.",
+        "gap": "A munkakör ezt kéri: {{requirement}}. Hogyan kezelnéd?",
+        "tell_me_about_yourself": "Mesélj magadról.",
+        "why_this_role": "Miért szeretnél ebben a munkakörben dolgozni: {{title}}?",
+        "why_this_role_general": "Miért szeretnéd ezt a munkakört?",
+        "why_this_company": "Miért szeretnél itt dolgozni: {{company}}?",
+        "proud_achievement": "Melyik eredményedre vagy a legbüszkébb?",
+        "handled_conflict": "Mesélj egy nézeteltérésről a csapatodban, és arról, hogyan kezelted.",
+        "learned_from_mistake": "Mesélj egy hibádról, és arról, mit tanultál belőle."
+      },
+      "hints": {
+        "pick_an_example": "Válassz egyet ezek közül a tételek közül, és meséld el helyzet, feladat, cselekvés és eredmény szerint.",
+        "gap_framing": "Mondd ki egyenesen, hogy ezt még nem csináltad, nevezd meg a hozzá legközelebb álló tapasztalatodat, és azt, hogyan tanulnád meg.",
+        "star": "Válaszolj egy valódi példával az önéletrajzodból: helyzet, feladat, cselekvés, eredmény.",
+        "motivation": "Kösd össze a munkakört azzal, amit legközelebb csinálni szeretnél.",
+        "short_story": "Két perc: hol tartasz most, mit csináltál eddig, és miért ez a munkakör a következő lépés."
+      },
+      "ask": {
+        "team_and_day": "Hogyan néz ki egy átlagos nap a csapatban?",
+        "first_months": "Milyen lenne egy jó első három hónap?",
+        "biggest_challenge": "Mi most a csapat legnagyobb kihívása?",
+        "next_steps": "Mik a folyamat következő lépései?"
+      },
+      "checklist": {
+        "reread_listing": "Olvasd el újra az álláshirdetés elvárásait és feladatait.",
+        "research_company": "Olvass a cégről: a termékeiről, híreiről és értékeiről.",
+        "prepare_examples": "Készíts két-három történetet az önéletrajzodból.",
+        "prepare_questions": "Készítsd elő a kérdéseidet.",
+        "check_logistics": "Ellenőrizd az időpontot, a helyszínt vagy a videóhívás linkjét."
+      }
+    }
+  }
+}

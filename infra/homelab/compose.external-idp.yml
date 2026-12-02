@@ -1,0 +1,15 @@
+# Override for external OIDC Identity Providers (Keycloak, Authentik, Authelia, Okta, etc.).
+# Disables the built-in idp container and proxy /idp/* route so CVEnhanced authenticates against
+# external OIDC env vars (SERVICE_LOGIN_ISSUERURL, SERVICE_LOGIN_CLIENTID, OIDC_CLIENT_SECRET,
+# SERVICE_LOGIN_REDIRECTURL, SERVICE_LOGIN_POSTLOGOUTREDIRECTURL, SERVICE_LOGIN_REQUIREDGROUP).
+services:
+  idp:
+    profiles: ["disabled"]
+
+  proxy:
+    environment:
+      CVE_IDP_ENABLED: "false"
+
+  backend:
+    environment:
+      SERVICE_LOGIN_BACKCHANNELURL: ""

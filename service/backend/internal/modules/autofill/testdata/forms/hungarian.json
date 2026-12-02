@@ -1,0 +1,23 @@
+{
+  "page_url": "https://karrier.example.hu/allasok/senior-go-fejleszto/jelentkezes",
+  "page_title": "Jelentkezés: Senior Go fejlesztő",
+  "language": "hu",
+  "fields": [
+    {"key": "h01", "label": "Vezetéknév", "name": "vezeteknev", "type": "text", "required": true},
+    {"key": "h02", "label": "Keresztnév", "name": "keresztnev", "type": "text", "required": true},
+    {"key": "h03", "label": "E-mail cím", "name": "email", "type": "email", "required": true},
+    {"key": "h04", "label": "Telefonszám", "name": "telefon", "type": "tel", "required": true},
+    {"key": "h05", "label": "Irányítószám", "name": "irsz", "type": "text", "required": false},
+    {"key": "h06", "label": "Település", "name": "telepules", "type": "text", "required": false},
+    {"key": "h07", "label": "Nemed", "name": "nem", "type": "radio", "required": false,
+      "options": [{"value": "f", "label": "Férfi"}, {"value": "n", "label": "Nő"}]},
+    {"key": "h08", "label": "Születési dátum", "name": "szuletesi_datum", "type": "date", "required": false},
+    {"key": "h09", "label": "Önéletrajz", "name": "cv", "type": "file", "required": true, "accept": "application/pdf"},
+    {"key": "h10", "label": "Bérigény (bruttó, havi)", "name": "berigeny", "type": "text", "required": false},
+    {"key": "h11", "label": "Mikor tudsz kezdeni?", "name": "kezdes", "type": "date", "required": false},
+    {"key": "h12", "label": "Angol nyelvtudás", "name": "angol", "type": "select", "required": false,
+      "options": [{"value": "", "label": "Válassz"}, {"value": "1", "label": "Alapfok"}, {"value": "2", "label": "Középfok"}, {"value": "3", "label": "Felsőfok"}]},
+    {"key": "h13", "label": "Miért szeretnél nálunk dolgozni?", "name": "motivacio", "type": "textarea", "required": true},
+    {"key": "h14", "label": "Hozzájárulok az adataim kezeléséhez az adatkezelési tájékoztató szerint", "name": "gdpr", "type": "checkbox", "required": true}
+  ]
+}

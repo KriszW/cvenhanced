@@ -1,0 +1,149 @@
+{
+  "nav": {
+    "title": "Riasztások"
+  },
+  "title": "Állásriasztások",
+  "description": "Minden új, a szűrődnek megfelelő hirdetés egyszer jelenik meg itt és a Discord-csatornádon: azonnal, napi összefoglalóban vagy mindkettőben.",
+  "loading": "Betöltés…",
+  "delivery": {
+    "title": "Discord-kézbesítés",
+    "configured": "Webhook beállítva",
+    "notConfigured": "Nincs webhook beállítva",
+    "setupIntro": "Az egyezések sorban várakoznak, amíg az alábbi titkos kulcsban nincs Discord webhook webcím megadva:",
+    "setupPath": "DISCORD_WEBHOOK_URL",
+    "setupAfter": "Beállítás és élesítés után a várakozó üzenetek automatikusan kimennek.",
+    "pending": "Várakozik",
+    "sent": "Elküldve",
+    "failed": "Sikertelen",
+    "lastAttempt": "Utolsó próbálkozás ({{time}}): {{result}}",
+    "noAttempt": "Még nem küldtünk üzenetet.",
+    "sendTest": "Tesztüzenet küldése",
+    "testResult": "Tesztüzenet: {{result}}",
+    "sendTestDigest": "Teszt összefoglaló küldése",
+    "testDigestResult": "Teszt összefoglaló: {{result}}"
+  },
+  "result": {
+    "ok": "elküldve",
+    "not_configured": "nincs webhook beállítva",
+    "webhook_invalid": "a beállított webhook nem érvényes webcím",
+    "rate_limited": "a Discord várakozást kért; később újra próbáljuk",
+    "network": "a Discord nem érhető el; később újra próbáljuk",
+    "timeout": "a Discord nem válaszolt időben; később újra próbáljuk",
+    "discord_unavailable": "a Discordnál hiba történt; később újra próbáljuk",
+    "invalid_payload": "a Discord elutasította az üzenetet",
+    "webhook_unauthorized": "a Discord elutasította a webhookot",
+    "webhook_not_found": "a Discord nem ismeri ezt a webhookot",
+    "discord_rejected": "a Discord elutasította az üzenetet",
+    "unknown": "eredmény: {{code}}"
+  },
+  "filter": {
+    "title": "Riasztási szűrő",
+    "group": {
+      "match": "Mi egyezzen",
+      "who": "Nyelvek, tapasztalat és munkavégzés",
+      "where": "Hol",
+      "discord": "Discord-üzenetek"
+    },
+    "appliesLater": "A módosítások a mentés után felfedezett hirdetésekre érvényesek; a már ellenőrzötteket nem nézzük újra.",
+    "keywords": "Kulcsszavak",
+    "keywordsHelp": "Akkor használatos, ha lent nincs konkrét technológia kiválasztva. A keresési profilodban szerkeszthető.",
+    "editKeywords": "Keresési kifejezések szerkesztése",
+    "kind": {
+      "role": "munkakör",
+      "skill": "készség"
+    },
+    "termWithKind": "{{term}} ({{kind}})",
+    "noTerms": "A keresési profilod még üres, így semmi nem egyezik, hacsak nem választasz készségeket lent.",
+    "skills": "Technológiák / készségek",
+    "skillsHelp": "Csak azokra a hirdetésekre riaszt, amelyek tartalmazzák ezeket (legalább az alábbi minimumban). Üresen hagyva a keresési profil minden kifejezése számít.",
+    "skillsPlaceholder": "Technológiák választása (nem kötelező)",
+    "skillsNothingFound": "Nincs ilyen technológia",
+    "minSkillOverlap": "Minimális egyező készség",
+    "minSkillOverlapHelp": "Hány kiválasztott (vagy keresési profilbeli) készségnek kell szerepelnie a hirdetésben.",
+    "exclusions": "Kizárások",
+    "exclusionsHelp": "Ha a pozíció címe bármelyiket tartalmazza, sosem egyezik. Mindegyik után nyomj Entert.",
+    "exclusionsPlaceholder": "pl. intern",
+    "allowedLanguages": "Beszélt nyelvek",
+    "allowedLanguagesHelp": "Üresen minden nyelv megengedett. A listán kívüli nyelvet igénylő hirdetések kimaradnak.",
+    "allowedLanguagesPlaceholder": "Bármilyen nyelv",
+    "allowedLanguagesNothingFound": "Nincs ilyen nyelv",
+    "seniorities": "Szint",
+    "senioritiesHelp": "Ha nincs kijelölve, bármely szint megfelel. A meg nem adott szintű hirdetések mindig átmennek.",
+    "seniority": {
+      "intern": "Gyakornok",
+      "junior": "Junior",
+      "mid": "Medior",
+      "senior": "Senior",
+      "lead": "Lead"
+    },
+    "workModes": "Munkavégzés módja",
+    "workMode": {
+      "remote": "Távmunka",
+      "hybrid": "Hibrid",
+      "onsite": "Helyszíni"
+    },
+    "areas": "Területek hibrid és helyszíni állásokhoz",
+    "areasHelp": "A hibrid vagy helyszíni állás akkor egyezik, ha valamelyik városa a megadott körzeten belül van. A csak országot megadó állásoknál „bizonytalan helyszín” jelölés jelenik meg.",
+    "area": {
+      "label": "Név",
+      "city": "Város",
+      "country": "Országkód",
+      "radius": "Sugár (km)",
+      "remove": "{{label}} terület eltávolítása",
+      "add": "Terület hozzáadása",
+      "row": "{{number}}. terület"
+    },
+    "noAreas": "Nincs megadott terület: a hibrid és helyszíni hirdetések sosem egyeznek.",
+    "remoteCountries": "Távmunka innen",
+    "remoteCountriesHelp": "Kétbetűs országkódok. Mindegyik után nyomj Entert.",
+    "discord": {
+      "mode": "Hogyan érkezzenek a Discord-üzenetek",
+      "modeHelp": "Az itteni riasztási postafiók minden egyezést megkap, az emlékeztetőktől függetlenül.",
+      "modes": {
+        "instant": "Egy üzenet hirdetésenként",
+        "digest": "Napi összefoglaló",
+        "both": "Mindkettő"
+      },
+      "modesHelp": {
+        "instant": "Minden találat azonnal megérkezik.",
+        "digest": "Naponta egy üzenet az előző összefoglaló óta talált állásokkal.",
+        "both": "Azonnali üzenetek és napi összefoglaló is."
+      },
+      "time": "Összefoglaló ideje",
+      "timeHelp": "Helyi időpont, 24 órás formátumban.",
+      "timeZone": "Időzóna",
+      "timeZoneHelp": "Kezdj gépelni, például Budapest.",
+      "noTimeZone": "Nincs ilyen időzóna"
+    },
+    "save": "Szűrő mentése",
+    "saved": "A szűrő mentve."
+  },
+  "inbox": {
+    "title": "Egyező hirdetések",
+    "unread": "{{formatted}} olvasatlan",
+    "markAllRead": "Mindet olvasottnak jelölöm",
+    "empty": "Még nem volt egyező hirdetés.",
+    "new": "Új",
+    "matchedAt": "Egyezés: {{time}}",
+    "loadMore": "Több megjelenítése",
+    "loadingMore": "Továbbiak betöltése",
+    "allShown": "Ennyi az összes.",
+    "remoteFrom": "Távmunka: {{scope}}",
+    "cityInCountry": "{{city}}, {{country}}",
+    "locationUnclear": "{{places}} (bizonytalan helyszín)",
+    "nearArea": "{{places}} ({{area}} közelében)",
+    "anywhere": "bárhonnan",
+    "notStated": "nincs megadva",
+    "delivery": "{{channel}}: {{state}}",
+    "channel": {
+      "discord": "Discord"
+    },
+    "state": {
+      "pending": "várakozik",
+      "sent": "elküldve",
+      "failed": "sikertelen",
+      "cancelled": "megszakítva"
+    },
+    "stateWithReason": "{{state}} ({{reason}})"
+  }
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- Synthetic test page for the tailoring browser test: a career page with a schema.org JobPosting whose requirements match the backend's sample CV and the fake AI's tailoring fixtures (service/frontend/e2e/ai-fixtures). All content is fictional. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Senior Go Engineer – Example Systems Kft.</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "JobPosting",
+        "title": "Senior Go Engineer",
+        "hiringOrganization": { "@type": "Organization", "name": "Example Systems Kft." },
+        "jobLocation": { "@type": "Place", "address": { "@type": "PostalAddress", "addressLocality": "Budapest", "addressCountry": "HU" } },
+        "employmentType": "FULL_TIME",
+        "datePosted": "2026-11-20T09:00:00+01:00",
+        "description": "<p>Example Systems Kft. builds payment services.</p><h3>Requirements</h3><ul><li>Go and PostgreSQL in production</li><li>Kubernetes</li><li>Rust</li></ul><h3>Responsibilities</h3><ul><li>Design and run the payment APIs.</li></ul>"
+      }
+    </script>
+  </head>
+  <body>
+    <main>
+      <h1>Senior Go Engineer</h1>
+      <p>Example Systems Kft. · Budapest</p>
+      <p>Example Systems Kft. builds payment services.</p>
+      <h2>Requirements</h2>
+      <ul>
+        <li>Go and PostgreSQL in production</li>
+        <li>Kubernetes</li>
+        <li>Rust</li>
+      </ul>
+      <h2>Responsibilities</h2>
+      <ul>
+        <li>Design and run the payment APIs.</li>
+      </ul>
+      <p><a href="/careers/apply.html">Apply now</a></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- Synthetic test page for auto-applied browser tests (A-09): a job listing with a newsletter
+     signup form (which must never mark the listing applied) and an Apply link to a separate
+     application page (/sent/apply.html). Fictional data (D-24). -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Backend Systems Engineer – Danube Pay Kft.</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "JobPosting",
+        "title": "Backend Systems Engineer",
+        "hiringOrganization": { "@type": "Organization", "name": "Danube Pay Kft." },
+        "jobLocation": { "@type": "Place", "address": { "@type": "PostalAddress", "addressLocality": "Budapest", "addressCountry": "HU" } },
+        "employmentType": "FULL_TIME",
+        "datePosted": "2026-11-24T09:00:00+01:00",
+        "description": "<p>Danube Pay Kft. operates ledger and settlement services.</p><h3>Requirements</h3><ul><li>Go and PostgreSQL in production</li><li>Distributed systems experience</li></ul>"
+      }
+    </script>
+  </head>
+  <body>
+    <main>
+      <h1>Backend Systems Engineer</h1>
+      <p>Danube Pay Kft. · Budapest</p>
+      <h2>Requirements</h2>
+      <ul>
+        <li>Go and PostgreSQL in production</li>
+        <li>Distributed systems experience</li>
+      </ul>
+      <p><a id="apply-link" href="/sent/apply.html">Apply now</a></p>
+
+      <section aria-labelledby="newsletter-heading">
+        <h2 id="newsletter-heading">Job alerts newsletter</h2>
+        <form id="newsletter_form" action="#subscribed" method="get">
+          <label for="newsletter-email">Email</label>
+          <input id="newsletter-email" name="email" type="email" required />
+          <button type="submit" id="subscribe-btn">Subscribe</button>
+        </form>
+        <p id="newsletter-status"></p>
+      </section>
+    </main>
+    <script src="newsletter.js"></script>
+  </body>
+</html>

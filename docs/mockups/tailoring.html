@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CVEnhanced: tailored CVs, match analysis and cover letters (mockup)</title>
+<style>
+  /* Static mockup of the tailoring feature (D-21: saved for review, not awaited). Colours mirror
+     service/frontend/src/theme.ts (brand teal, accent orange, dark scheme by default); in the app
+     every colour comes from the theme and every text from the message files. */
+  :root {
+    --brand-1: #c9f2ea; --brand-4: #3cc5ad; --brand-8: #067363;
+    --accent-1: #ffe8cc; --accent-4: #fdb766;
+    --body: #242424; --surface: #2e2e2e; --border: #424242; --text: #c9c9c9; --dimmed: #b8b8b8;
+    --red: #ff8787; --green: #8ce99a; --gray: #a6a7ab; --paper: #ffffff; --ink: #1f2328;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px; background: #121212; color: #e9e9e9; }
+  h1.page { font-size: 22px; margin: 0 0 4px; }
+  p.note { margin: 0 0 24px; color: #a0a0a0; max-width: 980px; }
+  .frames { display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 40px; }
+  .frame { border: 1px solid #555; border-radius: 12px; overflow: hidden; background: var(--body); color: var(--text); }
+  .frame-label { font-size: 13px; color: #a0a0a0; margin: 0 0 8px; }
+  .desktop { width: 1180px; }
+  .phone { width: 390px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; padding: 0 16px; height: 56px; border-bottom: 1px solid var(--border); font-weight: 700; color: #f0f0f0; }
+  .content { padding: 16px; }
+  .title { font-size: 26px; font-weight: 650; margin: 0 0 4px; color: #f0f0f0; }
+  .sub { font-size: 14px; color: var(--dimmed); margin: 0 0 12px; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .spread { justify-content: space-between; }
+  .grid { display: grid; grid-template-columns: 360px 1fr; gap: 16px; align-items: start; }
+  .btn { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 8px; background: var(--brand-8); color: #fff; font-weight: 600; font-size: 14px; }
+  .btn.default { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+  .btn.small { height: 28px; font-size: 12px; padding: 0 10px; }
+  .card { border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+  .card h2 { font-size: 16px; margin: 0 0 8px; color: #f0f0f0; }
+  .badge { font-size: 11px; font-weight: 700; text-transform: uppercase; border-radius: 999px; padding: 2px 8px; display: inline-block; }
+  .b-ok { background: #12342f; color: var(--brand-1); }
+  .b-gap { background: #3a2a14; color: var(--accent-1); }
+  .b-run { background: #1b2a3d; color: #a5d8ff; }
+  .gauge { width: 120px; height: 120px; border-radius: 50%; display: grid; place-items: center;
+    background: conic-gradient(var(--brand-4) 0 72%, var(--surface) 72% 100%); }
+  .gauge span { width: 92px; height: 92px; border-radius: 50%; background: var(--body); display: grid; place-items: center; font-size: 26px; font-weight: 700; color: #f0f0f0; }
+  ul.plain { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  ul.plain li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .ev { font-size: 12px; color: var(--dimmed); }
+  .tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); margin: 8px 0 12px; font-size: 14px; flex-wrap: wrap; }
+  .tabs span { padding: 8px 12px; }
+  .tabs .on { border-bottom: 2px solid var(--brand-4); color: #f0f0f0; font-weight: 600; }
+  .alert { border-radius: 8px; padding: 10px 12px; background: #1f2b1f; border: 1px solid #2f4a2f; font-size: 14px; margin-bottom: 12px; }
+  .diff { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 13px; }
+  .diff .col { border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+  del { background: #4a1f1f; color: #ffc9c9; text-decoration: line-through; }
+  ins { background: #12342f; color: var(--brand-1); text-decoration: none; }
+  .paper { background: var(--paper); color: var(--ink); border-radius: 4px; padding: 18px; font-family: Georgia, serif; font-size: 12px; min-height: 360px; }
+  .paper h3 { margin: 0; color: #0b6e66; font-size: 20px; }
+  .paper h4 { margin: 12px 0 4px; color: #0b6e66; border-bottom: 1px solid #0b6e66; font-size: 12px; text-transform: uppercase; }
+  .field { border: 1px solid var(--border); border-radius: 8px; padding: 8px; background: var(--surface); font-size: 13px; margin: 4px 0 8px; }
+  .chip { display: inline-block; border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; font-size: 12px; margin: 2px; }
+  .progress { height: 8px; border-radius: 999px; background: var(--surface); overflow: hidden; }
+  .progress div { height: 100%; width: 45%; background: var(--brand-4); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  td, th { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<h1 class="page">Tailored CVs, match analysis and cover letters</h1>
+<p class="note">Mockup for review (D-21), built without waiting. Flow: a job listing's page shows "Tailor CV" (slot
+<code>jobs.listing.actions</code>) with language, template and "also write a cover letter" → the tailoring runs in the
+background (the page polls) → the result page: match score, requirement coverage with evidence, gaps, the honesty
+report, a side-by-side comparison with the main CV, a focused editor, the live preview and downloads; a cover letter tab.
+Fictional data only (D-24).</p>
+
+<div class="frames">
+  <div>
+    <p class="frame-label">1. On a listing's page (desktop, right column): the "Tailor CV" card</p>
+    <div class="frame" style="width: 420px">
+      <div class="content">
+        <div class="card" role="region" aria-label="Tailor CV">
+          <h2>Tailor CV</h2>
+          <p class="sub">An honest version of your main CV for this listing: only what your CV says, reordered and rephrased.</p>
+          <div class="row"><span class="sub" style="margin:0">CV language</span><span class="field" style="flex:1">English (the listing's language)</span></div>
+          <div class="row"><span class="sub" style="margin:0">Template</span><span class="field" style="flex:1">ATS-classic (your CV's)</span></div>
+          <div class="row"><span>☑</span><span style="font-size:14px">Also write a cover letter</span></div>
+          <div class="row" style="margin-top:8px"><span class="btn">Tailor CV</span></div>
+          <p class="sub" style="margin-top:12px">Earlier for this listing: <u>Tailored 28 Nov 2026, 10:15 · 72%</u></p>
+          <p class="sub">Without an AI key: "Keyword match without AI: 4 of 6 keywords (67%)", and the notice linking to About.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="frame-label">2. While it runs (the page polls every 2 s)</p>
+    <div class="frame" style="width: 420px">
+      <div class="content">
+        <div class="row"><span class="badge b-run">Working</span><span class="sub" style="margin:0">Tailoring your CV for Senior Go Developer…</span></div>
+        <div class="progress" role="progressbar" aria-label="Tailoring"><div></div></div>
+        <p class="sub" style="margin-top:12px">This usually takes under a minute. You can leave this page; the result is kept.</p>
+        <p class="sub">Failed: the reason (from the error code) and "Try again".</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p class="frame-label">3. The result page (desktop): /tailoring?id=&lt;id&gt;</p>
+<div class="frames">
+  <div class="frame desktop">
+    <div class="bar"><span>CVEnhanced</span><span>☾</span></div>
+    <div class="content">
+      <p class="sub">← Tailored CVs</p>
+      <div class="row spread">
+        <div>
+          <h1 class="title">Senior Go Developer</h1>
+          <p class="sub">Example Systems Kft. · English · ATS-classic · from main CV revision 7 · <span class="badge b-ok">Ready</span></p>
+        </div>
+        <div class="row"><span class="btn">Download PDF</span><span class="btn default">Download DOCX</span><span class="btn default">Open the listing</span></div>
+      </div>
+      <div class="alert">🛡 3 AI changes were reverted to keep your CV truthful. <u>Show what and why</u></div>
+      <div class="tabs"><span class="on">Tailored CV</span><span>Match</span><span>Compare with main CV</span><span>Cover letter</span></div>
+      <div class="grid">
+        <div>
+          <div class="card">
+            <h2>Match</h2>
+            <div class="row"><div class="gauge" role="meter" aria-label="Match score" aria-valuenow="72"><span>72%</span></div>
+              <div style="flex:1"><p class="sub" style="margin:0">Matched: <span class="chip">Go</span><span class="chip">PostgreSQL</span><span class="chip">Kafka</span></p>
+              <p class="sub">Gaps: <span class="chip">Rust</span><span class="chip">GraphQL</span></p></div></div>
+          </div>
+          <div class="card">
+            <h2>Requirements</h2>
+            <ul class="plain">
+              <li><span class="badge b-ok">Covered</span> 5+ years of Go in production<div class="ev">Evidence: Senior Backend Engineer, Example Payments Ltd.</div></li>
+              <li><span class="badge b-ok">Covered</span> PostgreSQL<div class="ev">Evidence: Open-source task queue</div></li>
+              <li><span class="badge b-gap">Gap</span> Rust</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h2>Edit the tailored CV</h2>
+            <p class="sub">Summary</p>
+            <div class="field">Backend engineer with nine years of payment and logistics services…</div>
+            <p class="sub">Experience · Senior Backend Engineer <span class="btn small default">↑</span> <span class="btn small default">↓</span> <span class="btn small default">Hide</span></p>
+            <div class="field">• Led the event-driven redesign of the card payment API, cutting p95 latency by 40%.</div>
+            <div class="row"><span class="badge b-ok">Saved</span><span class="sub" style="margin:0">Your edits are yours: facts your main CV does not have are marked, never removed.</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <h2>Preview</h2>
+            <div class="paper">
+              <h3>Jordan Sample</h3>
+              <div>Senior Backend Engineer · jordan.sample@example.com · +36 1 555 0123</div>
+              <h4>Summary</h4>
+              <div>Backend engineer with nine years of payment and logistics services…</div>
+              <h4>Experience</h4>
+              <div><b>Senior Backend Engineer</b>, Example Payments Ltd. — Mar 2021 – Present</div>
+              <ul><li>Led the event-driven redesign of the card payment API, cutting p95 latency by 40%.</li></ul>
+            </div>
+            <p class="sub" style="margin-top:8px">Sandboxed srcdoc frame (no scripts), HTML from GET /api/v1/tailorings/{id}/preview.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="frames">
+  <div>
+    <p class="frame-label">4. Compare with the main CV (per item; rephrased text highlighted)</p>
+    <div class="frame" style="width: 760px">
+      <div class="content">
+        <div class="diff">
+          <div class="col"><b>Main CV</b><p>Led the move of the card payment API to an event-driven design, <del>cutting</del> p95 latency by 40%.</p>
+            <p><del>Wrote the booking module of a web shop for a chain of climbing gyms.</del></p></div>
+          <div class="col"><b>Tailored</b><p>Led the <ins>event-driven redesign of the</ins> card payment API, cutting p95 latency by 40%.</p>
+            <p class="ev">Hidden: Developer intern, Example Studio</p></div>
+        </div>
+        <div class="card" style="margin-top:12px">
+          <h2>Reverted AI changes</h2>
+          <ul class="plain">
+            <li>"cut p95 latency by 60%": a number your CV does not have (60). Kept: "…by 40%".</li>
+            <li>Keyword "Rust": not in your CV. Removed.</li>
+            <li>Company "Example Payments Group": company names stay as in your CV.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="frame-label">5. Cover letter tab</p>
+    <div class="frame" style="width: 380px">
+      <div class="content">
+        <div class="row"><span class="field">Tone: Formal</span><span class="field">Length: Medium</span></div>
+        <div class="row"><span class="btn">Write cover letter</span></div>
+        <p class="sub" style="margin-top:8px">Greeting</p>
+        <div class="field">Dear Hiring Team,</div>
+        <p class="sub">Text (one paragraph per block)</p>
+        <div class="field" style="min-height:80px">I have built payment services in Go for the past five years…</div>
+        <div class="row"><span class="btn small">Save</span><span class="btn small default">PDF</span><span class="btn small default">DOCX</span></div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="frame-label">6. Phone: tabs instead of columns</p>
+    <div class="frame phone">
+      <div class="bar"><span>CVEnhanced</span><span>☰</span></div>
+      <div class="content">
+        <h1 class="title" style="font-size:20px">Senior Go Developer</h1>
+        <div class="row"><span class="btn small">PDF</span><span class="btn small default">DOCX</span></div>
+        <div class="tabs"><span class="on">Match</span><span>Edit</span><span>Preview</span><span>Compare</span><span>Letter</span></div>
+        <div class="row"><div class="gauge" style="width:90px;height:90px"><span style="width:70px;height:70px;font-size:20px">72%</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p class="frame-label">7. Tailored CVs (/tailoring): every tailoring, newest first</p>
+<div class="frame desktop">
+  <div class="content">
+    <h1 class="title">Tailored CVs</h1>
+    <table>
+      <thead><tr><th>Listing</th><th>Language</th><th>Match</th><th>Status</th><th>Made</th></tr></thead>
+      <tbody>
+        <tr><td><u>Senior Go Developer</u> · Example Systems Kft.</td><td>English</td><td>72%</td><td><span class="badge b-ok">Ready</span></td><td>28 Nov 2026, 10:15</td></tr>
+        <tr><td><u>Platform Engineer</u> · Sample Cloud Ltd.</td><td>Hungarian</td><td>—</td><td><span class="badge b-run">Working</span></td><td>28 Nov 2026, 10:02</td></tr>
+      </tbody>
+    </table>
+    <p class="sub" style="margin-top:8px">Rows are cards on a phone; "Load more" pages by cursor.</p>
+  </div>
+</div>
+</body>
+</html>

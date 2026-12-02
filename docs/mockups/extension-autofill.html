@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CVEnhanced extension: application autofill mockup</title>
+<!--
+  Static mockup of the extension's "Fill application" (A-03, D-15 to D-17; D-21: saved for review,
+  not awaited). Four panel states (before, filled, a frame that needs access, after "Save answers")
+  and an application form after a fill, with the marks and the bar on the page.
+  All content is fictional. Colours are the extension's theme (extension/src/theme.ts: brand,
+  accent, fillMarks, overlay); no external assets.
+-->
+<style>
+  :root {
+    --body: #242424; --surface: #2e2e2e; --border: #424242; --text: #c9c9c9; --strong: #ffffff; --dimmed: #b8b8b8;
+    --brand: #067363; --brand-light: #3cc5ad; --brand-soft: rgba(36, 184, 160, 0.15);
+    --filled: #15a28c; --review: #e8820c; --sensitive: #868e96; --missing: #e03131;
+    --yellow-bg: #733c00; --yellow-text: #ffe8cc;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif;
+  }
+  body { margin: 0; padding: 24px; background: #1a1b1e; color: var(--text); }
+  h1.page { color: var(--strong); font-size: 20px; margin: 0 0 4px; }
+  p.lead { margin: 0 0 20px; color: var(--dimmed); font-size: 14px; max-width: 1100px; }
+  .states { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+  .state { width: 360px; }
+  .state > h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--dimmed); margin: 0 0 8px; }
+  .panel { background: var(--body); border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 14px; }
+  .card { border: 1px solid var(--border); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .card h4 { margin: 0; color: var(--strong); font-size: 18px; }
+  .muted { font-size: 13px; margin: 0; }
+  .xs { font-size: 12px; margin: 0; }
+  .strong { color: var(--strong); font-weight: 600; }
+  .btn { font: inherit; font-size: 13px; font-weight: 600; border-radius: 8px; padding: 5px 10px; border: 1px solid var(--border); background: var(--surface); color: var(--strong); }
+  .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .btn.big { width: 100%; padding: 10px; font-size: 15px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .check { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; }
+  .check i { width: 16px; height: 16px; border: 1px solid var(--border); border-radius: 4px; flex: none; margin-top: 1px; }
+  ul.summary { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.7; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; box-sizing: border-box; }
+  .sw.filled { background: var(--filled); } .sw.review { background: var(--review); }
+  .sw.sensitive { border: 2px dashed var(--sensitive); } .sw.missing { background: var(--missing); }
+  .warn { border-radius: 8px; padding: 10px 12px; font-size: 13px; background: var(--yellow-bg); color: var(--yellow-text); }
+  .warn b { display: block; margin-bottom: 4px; }
+  .note { border-radius: 8px; padding: 10px 12px; font-size: 13px; background: var(--brand-soft); color: var(--strong); }
+  a { color: var(--brand-light); font-size: 13px; }
+  .spinner { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--brand-light); border-right-color: transparent; vertical-align: -2px; margin-right: 8px; }
+  /* The web page after a fill. */
+  .site { width: 640px; background: #fff; color: #222; border-radius: 10px; padding: 20px 24px 120px; position: relative; font-family: Georgia, serif; }
+  .site h3 { margin: 0 0 12px; }
+  .site label { display: block; font-size: 14px; margin: 10px 0 4px; }
+  .site .f { display: inline-block; min-width: 260px; border: 1px solid #999; border-radius: 3px; padding: 4px 6px; font-size: 14px; outline-offset: 2px; }
+  .m-filled { outline: 2px solid var(--filled); } .m-review { outline: 3px solid var(--review); }
+  .m-sensitive { outline: 2px dashed var(--sensitive); } .m-missing { outline: 3px solid var(--missing); }
+  .pagebar { position: absolute; right: 16px; bottom: 16px; width: 400px; background: var(--body); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-family: system-ui, sans-serif; font-size: 14px; box-shadow: 0 8px 28px rgba(0,0,0,.45); }
+  .pagebar .head { display: flex; justify-content: space-between; align-items: center; }
+  .pagebar h5 { margin: 0; font-size: 14px; color: var(--strong); }
+  .pagebar ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 8px 0 0; padding: 0; }
+  .pagebar p { margin: 8px 0 0; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1 class="page">Fill application (side panel and page)</h1>
+<p class="lead">On a click on <b>Fill application</b> the extension reads the form in every frame it may reach, asks the backend for a plan, fills it in and marks every field: green from your profile or CV, amber to check (AI drafts), grey dashed left for you (sensitive questions, never filled), red required and still empty. It never sends the form. The same counts show in the panel and in a bar on the page.</p>
+
+<div class="states">
+  <section class="state">
+    <h2>1 · Before the fill</h2>
+    <div class="panel"><div class="card">
+      <h4>Application</h4>
+      <p class="muted">Fills the application form on this page from your profile, your CV and your answer library, and drafts open answers with AI for you to check. It never sends the form.</p>
+      <p class="muted strong">For: Senior Go Engineer at Example Systems Kft.</p>
+      <div class="check"><i></i><div>Overwrite filled fields<br><span class="xs">Off: fields that already hold something are left as they are.</span></div></div>
+      <button class="btn primary big">▤ Fill application</button>
+      <p class="xs">Check every field, then send the form yourself. CVEnhanced never sends it.</p>
+    </div></div>
+  </section>
+
+  <section class="state">
+    <h2>2 · Filled</h2>
+    <div class="panel"><div class="card">
+      <h4>Application</h4>
+      <p class="muted strong">For: Senior Go Engineer at Example Systems Kft.</p>
+      <button class="btn primary big">▤ Fill again (next step)</button>
+      <ul class="summary" aria-label="What the fill did">
+        <li><span class="sw filled"></span>Filled 14</li>
+        <li><span class="sw review"></span>Review 3</li>
+        <li><span class="sw sensitive"></span>Left for you 2 (sensitive)</li>
+        <li><span class="sw missing"></span>Missing 1</li>
+      </ul>
+      <p class="xs">2 fields already held a value and were kept.</p>
+      <p class="xs">Attached: Jordan Sample - Example Systems Kft - Senior Go Engineer.pdf</p>
+      <div class="row"><button class="btn primary">Next field to review</button><button class="btn">Undo fill</button><button class="btn">Save answers</button></div>
+      <p class="xs">Keeps your answers to open questions, as you checked or edited them, in your answer library. Sensitive questions are never saved.</p>
+    </div></div>
+  </section>
+
+  <section class="state">
+    <h2>3 · A frame it may not read yet</h2>
+    <div class="panel"><div class="card">
+      <h4>Application</h4>
+      <ul class="summary"><li><span class="sw filled"></span>Filled 2</li><li><span class="sw review"></span>Review 0</li><li><span class="sw sensitive"></span>Left for you 0 (sensitive)</li><li><span class="sw missing"></span>Missing 0</li></ul>
+      <div class="warn"><b>Part of this form is in a frame from boards.example.com</b>The extension may not read that frame yet. Allow access to fill it too.<br><br><button class="btn">Allow access and fill</button></div>
+    </div></div>
+  </section>
+
+  <section class="state">
+    <h2>4 · After "Save answers"</h2>
+    <div class="panel"><div class="card">
+      <h4>Application</h4>
+      <div class="note">Saved: 2 new, 1 updated, 0 unchanged.<br><span class="xs">1 left out (sensitive, from your profile, or empty).</span><br><a href="#">Open the answer library</a></div>
+    </div></div>
+  </section>
+
+  <section class="state" style="width: 640px">
+    <h2>5 · The page after the fill</h2>
+    <div class="site">
+      <h3>Apply for this job</h3>
+      <label>First Name *</label><span class="f m-filled">Jordan</span>
+      <label>Email *</label><span class="f m-filled">jordan.sample@example.com</span>
+      <label>Resume/CV *</label><span class="f m-filled">Jordan Sample - Example Systems Kft - Senior Go Engineer.pdf</span>
+      <label>Why do you want to work at Example Systems? *</label><span class="f m-review">I want to build calm, reliable payment services in Go.</span>
+      <label>Gender</label><span class="f m-sensitive">Please select</span>
+      <label>Salary expectation *</label><span class="f m-missing">&nbsp;</span>
+      <div class="pagebar">
+        <div class="head"><h5>CVEnhanced autofill</h5><button class="btn" aria-label="Close and remove the marks">×</button></div>
+        <ul><li><span class="sw filled"></span>Filled 14</li><li><span class="sw review"></span>Review 3</li><li><span class="sw sensitive"></span>Left for you 2 (sensitive)</li><li><span class="sw missing"></span>Missing 1</li></ul>
+        <p>Check every field, then send the form yourself. CVEnhanced never sends it.</p>
+        <div class="row" style="margin-top:10px"><button class="btn primary">Next field to review</button><button class="btn">Undo fill</button><button class="btn">Save answers</button></div>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

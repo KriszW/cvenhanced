@@ -1,0 +1,11 @@
+# Used by `docker build -f extension/Dockerfile .` (context: the repository root): send only the
+# extension and the contract, never host build output or dependencies.
+**
+!extension/
+!service/api/openapi.yaml
+extension/node_modules/
+extension/dist/
+extension/dist-e2e/
+extension/.e2e-profile/
+extension/test-results/
+extension/playwright-report/

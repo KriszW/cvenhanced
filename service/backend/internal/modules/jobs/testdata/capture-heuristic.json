@@ -1,0 +1,15 @@
+{
+  "url": "https://careers.example.org/positions/backend-fejleszto",
+  "source": "generic",
+  "detection": "heuristic",
+  "title": "Backend fejlesztő",
+  "description_text": "Backend fejlesztő\nMinta Zrt., Debrecen\nElvárások:\nGo vagy Java tapasztalat",
+  "requirements": [],
+  "nice_to_have": [],
+  "responsibilities": [],
+  "benefits": [],
+  "extra_info": [],
+  "language": "hu",
+  "confidence": 0.62,
+  "captured_at": "2026-11-28T10:05:00.000Z"
+}

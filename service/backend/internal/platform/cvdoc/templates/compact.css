@@ -1,0 +1,23 @@
+/* Compact: dense, for one page; the same single column, smaller type and tighter spacing. */
+body { line-height: 1.28; }
+.cv-header { border-bottom: 1.5pt solid var(--accent); padding-bottom: .5em; }
+h1 { font-size: 1.75em; color: var(--accent); }
+.headline { font-size: 1.05em; font-weight: 600; }
+.contact { margin-top: .3em; font-size: .92em; column-gap: .9em; }
+.contact li + li::before { content: "·"; color: var(--muted); margin-right: .9em; margin-left: -.45em; }
+.photo { width: 22mm; height: 26mm; }
+.section { margin-top: .75em; }
+.section h2 {
+  font-size: .95em;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.entry { margin-top: .45em; }
+.section > h2 + .entry { margin-top: .25em; }
+.bullets { margin-top: .15em; }
+.bullets li { margin-top: .05em; }
+.skills, .languages, .tags { display: flex; flex-wrap: wrap; column-gap: 1.1em; }
+.skills li, .languages li, .tags li { margin-top: .12em; }
+.skills { display: block; }

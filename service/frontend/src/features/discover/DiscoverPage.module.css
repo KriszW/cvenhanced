@@ -1,0 +1,239 @@
+.filters {
+  padding: var(--mantine-spacing-md);
+  border: 1px solid var(--cve-border);
+  border-radius: var(--mantine-radius-lg);
+  background-color: var(--cve-surface);
+}
+
+.searchRow {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--mantine-spacing-sm);
+}
+
+.search {
+  flex: 1;
+  min-width: 0;
+}
+
+.marks {
+  margin-top: var(--mantine-spacing-md);
+}
+
+.more {
+  margin-top: var(--mantine-spacing-md);
+  padding-top: var(--mantine-spacing-md);
+  border-top: 1px solid var(--cve-border);
+}
+
+@media (max-width: 48em) {
+  .collapsedOnPhone {
+    display: none;
+  }
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mantine-spacing-sm);
+  min-height: 1.75rem;
+}
+
+.summaryEmpty {
+  flex: 1 1 100%;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-sm);
+}
+
+.row {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-sm);
+  padding: var(--mantine-spacing-md) var(--mantine-spacing-lg);
+  border-color: var(--cve-border);
+  background-color: var(--cve-surface);
+  transition: border-color 160ms var(--cve-ease-out), background-color 160ms var(--cve-ease-out);
+}
+
+.row:hover {
+  border-color: var(--cve-border-strong);
+}
+
+.row[data-new]::before {
+  content: '';
+  position: absolute;
+  inset-block: -1px;
+  inset-inline-start: -1px;
+  width: 3px;
+  border-start-start-radius: var(--mantine-radius-md);
+  border-end-start-radius: var(--mantine-radius-md);
+  background-color: var(--cve-brand-ink);
+}
+
+.row[data-state='dismissed'] {
+  background-color: var(--cve-surface-subtle);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--mantine-spacing-lg);
+}
+
+.titleBlock {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.flags {
+  margin-bottom: 4px;
+}
+
+.title {
+  color: var(--mantine-color-text);
+  font-size: var(--mantine-font-size-lg);
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.title:hover,
+.title:focus-visible {
+  color: var(--cve-brand-ink);
+}
+
+.side {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  text-align: end;
+}
+
+.when {
+  white-space: nowrap;
+}
+
+.salary {
+  font-variant-numeric: tabular-nums;
+}
+
+.estimated {
+  vertical-align: middle;
+}
+
+.where {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.whereIcon {
+  flex: none;
+  color: var(--mantine-color-dimmed);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mantine-spacing-sm);
+  padding-top: var(--mantine-spacing-sm);
+  border-top: 1px solid var(--cve-border);
+}
+
+.sources {
+  min-width: 0;
+}
+
+.action {
+  font-weight: 500;
+}
+
+@container (max-width: 30rem) {
+  .row {
+    padding: var(--mantine-spacing-md);
+  }
+
+  .head {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .side {
+    align-items: flex-start;
+    text-align: start;
+  }
+}
+
+.drawerHeader {
+  border-bottom: 1px solid var(--cve-border);
+}
+
+.drawerTitle {
+  font-family: var(--cve-font-display);
+  font-size: var(--mantine-h3-font-size);
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  max-width: 72ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+
+.value {
+  overflow-wrap: anywhere;
+}
+
+.facts {
+  background-color: var(--cve-surface);
+}
+
+.factLabel {
+  color: var(--mantine-color-dimmed);
+  font-weight: 500;
+}
+
+.sourceList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-sm);
+}
+
+.sourceItem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.mark {
+  padding: var(--mantine-spacing-md);
+  border: 1px solid var(--cve-border);
+  border-radius: var(--mantine-radius-md);
+  background-color: var(--cve-surface-subtle);
+}

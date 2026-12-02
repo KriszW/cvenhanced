@@ -1,0 +1,72 @@
+{
+  "nav": {
+    "title": "Válaszkönyvtár"
+  },
+  "title": "Válaszkönyvtár",
+  "intro": "A jelentkezési űrlapok kérdéseire adott válaszaid. A böngészőbővítmény újra felhasználja őket, ha egy űrlap hasonlót kérdez, a Válaszok mentése gombja pedig megőrzi az űrlapon megadott válaszaidat.",
+  "how": {
+    "title": "Hogyan működik az automatikus kitöltés",
+    "summary": "Ha megkéred a böngészőbővítményt, hogy töltsön ki egy jelentkezési űrlapot, mezőről mezőre halad végig rajta. Látod, mit töltött ki, és melyik érték honnan származik.",
+    "filled": {
+      "title": "Mit tölt ki",
+      "profile": "Elérhetőségek, cím, linkek, munkavállalási jogosultság, bérigény, felmondási idő, kezdési időpont, költözés, munkavégzés módja és jogosítvány a jelentkezési profilodból.",
+      "cv": "Jelenlegi munkahelyed, szakmai tapasztalatod évei (az önéletrajzod dátumaiból számolva), végzettséged és nyelvtudásod az önéletrajzodból vagy az álláshirdetéshez testreszabott önéletrajzból.",
+      "library": "Azokat a kérdéseket, amelyekre már válaszoltál, ebből a könyvtárból. Ha a kérdés csak hasonló, a választ megjelöli, hogy ellenőrizd.",
+      "ai": "A többi nyitott kérdésre az MI ír vázlatot az önéletrajzodból és az álláshirdetésből, ha az MI be van állítva. A vázlatokat mindig megjelöli ellenőrzésre, és törli azokat a mondatokat, amelyekben olyan tény áll, ami nincs az önéletrajzodban.",
+      "file": "Az önéletrajz-feltöltő mezőkbe az álláshirdetéshez testreszabott önéletrajz kerül PDF-ben, vagy a fő önéletrajzod. A motivációs levél feltöltésére szolgáló mezőbe a testreszabott önéletrajzhoz megírt motivációs leveled kerül, ellenőrzésre megjelölve."
+    },
+    "never": {
+      "title": "Mit nem tölt ki soha",
+      "sensitive": "Érzékeny kérdéseket: nem, megszólítás és névmások, etnikai hovatartozás, fogyatékosság, katonai szolgálat, szexuális irányultság, vallás, életkor vagy születési dátum, családi állapot, egészség, büntetett előélet, szakszervezeti tagság és politikai nézetek. Ezeket kiemeli neked, de sosem küldi el az MI-nek, és sosem menti ide.",
+      "consent": "Hozzájárulásokat és nyilatkozatokat, például adatkezelési tájékoztató elfogadását vagy aláírást: ezeket csak te adhatod meg.",
+      "submit": "Soha nem küldi el az űrlapot. A mezőket te ellenőrzöd, és a jelentkezést te küldöd el."
+    }
+  },
+  "search": {
+    "label": "Keresés a válaszok között",
+    "placeholder": "A kérdés vagy a válasz szavai"
+  },
+  "add": "Új válasz",
+  "list": {
+    "label": "Mentett válaszok",
+    "empty": "Még nincs mentett válaszod. Adj hozzá egyet itt, vagy egy űrlap kitöltése után használd a bővítmény Válaszok mentése gombját.",
+    "noMatch": "Egy mentett válasz sem felel meg a keresésnek.",
+    "learned": "A bővítményből",
+    "manual": "Te adtad hozzá",
+    "aiDraft": "MI-vázlatból indult",
+    "learnedOn": "Mentve itt: {{host}}",
+    "used_one": "Egyszer használva",
+    "used_other": "{{count}} alkalommal használva",
+    "neverUsed": "Még nem használva",
+    "lastUsed": "Utoljára használva: {{date}}",
+    "updated": "Módosítva: {{date}}",
+    "anyLanguage": "Bármilyen nyelv",
+    "edit": "Szerkesztés",
+    "editLabel": "A(z) „{{question}}” kérdésre adott válasz szerkesztése",
+    "retire": "Eltávolítás",
+    "retireLabel": "A(z) „{{question}}” kérdésre adott válasz eltávolítása"
+  },
+  "form": {
+    "addTitle": "Új válasz",
+    "editTitle": "Válasz szerkesztése",
+    "question": "Kérdés",
+    "questionHelp": "Ahogy az űrlapok kérdezik, például „Honnan hallottál rólunk?”",
+    "answer": "Válasz",
+    "language": "Nyelv",
+    "languageHelp": "Az automatikus kitöltés csak az azonos nyelvű űrlapokon használja a választ.",
+    "anyLanguage": "Bármilyen nyelv",
+    "tags": "Címkék",
+    "tagsHelp": "Nem kötelező szavak, amelyekkel megtalálhatod a választ.",
+    "tagsTooMany": "Legfeljebb {{max}} címke.",
+    "save": "Mentés",
+    "saved": "Válasz mentve.",
+    "required": "Kötelező.",
+    "tooLong": "Legfeljebb {{max}} karakter."
+  },
+  "retire": {
+    "title": "Eltávolítod ezt a választ?",
+    "body": "Az automatikus kitöltés többé nem használja a(z) „{{question}}” kérdésre adott válaszodat.",
+    "confirm": "Eltávolítás",
+    "done": "Válasz eltávolítva."
+  }
+}

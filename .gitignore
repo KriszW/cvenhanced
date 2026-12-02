@@ -1,0 +1,40 @@
+# Dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+*.tsbuildinfo
+service/backend/vendor/
+service/backend/bin/
+# The blob store's default folder (storage.path) when the backend runs natively.
+service/backend/.data/
+extension/dist/
+extension/*.zip
+
+# Test output
+playwright-report/
+test-results/
+blob-report/
+*.test.out
+
+# Secrets and local configuration (never committed)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+**/config.development.yml
+**/config.production.yml
+.cvenhanced-secrets/
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Scratch
+tmp/
+*.log

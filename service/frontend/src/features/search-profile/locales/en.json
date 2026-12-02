@@ -1,0 +1,61 @@
+{
+  "nav": {
+    "title": "Search profile"
+  },
+  "title": "Search profile",
+  "description": "The terms CVEnhanced searches with: roles (job titles) and skills (technologies). Sources search with the roles; sources organised by technology use the skills.",
+  "loading": "Loading the search profile…",
+  "terms": {
+    "roles": "Roles",
+    "skills": "Skills",
+    "rolesEmpty": "No roles yet.",
+    "skillsEmpty": "No skills yet.",
+    "count": "{{count}} of {{max}} terms",
+    "remove": "Remove {{term}}",
+    "toSkill": "Make {{term}} a skill",
+    "toRole": "Make {{term}} a role"
+  },
+  "add": {
+    "label": "Add a term",
+    "placeholder": "e.g. backend developer or Go",
+    "kind": "Kind of the new term",
+    "role": "Role",
+    "skill": "Skill",
+    "submit": "Add",
+    "duplicate": "This term is already in the list.",
+    "tooLong": "At most {{max}} characters.",
+    "full": "The list is full ({{max}} terms)."
+  },
+  "save": {
+    "submit": "Save",
+    "reset": "Undo changes",
+    "unsaved": "You have unsaved changes.",
+    "saved": "Search profile saved."
+  },
+  "cv": {
+    "title": "Suggestions from your CV",
+    "privacy": "Suggestions are extracted locally without sending your CV to external servers; uploaded files are never stored.",
+    "fromMainCv": "Suggest from my Main CV",
+    "orUpload": "or scan a CV file",
+    "mainCvMissingTitle": "No Main CV saved yet",
+    "mainCvMissingBody": "Save your Main CV first, or upload a CV file below to extract role and skill suggestions.",
+    "openMainCv": "Open Main CV",
+    "drop": "Drop a CV here: PDF, DOCX or text, at most 5 MB.",
+    "dropLabel": "CV drop zone",
+    "choose": "Choose a file",
+    "reading": "Reading the CV…",
+    "tooLarge": "This file is larger than 5 MB.",
+    "nothing": "No roles or skills were found in this CV.",
+    "roles": "Suggested roles",
+    "skills": "Suggested skills",
+    "mentioned_one": "mentioned once",
+    "mentioned_other": "mentioned {{count}} times",
+    "mentionedInList_one": "mentioned once, already in the list",
+    "mentionedInList_other": "mentioned {{count}} times, already in the list",
+    "addSelected_one": "Add {{count}} selected term",
+    "addSelected_other": "Add {{count}} selected terms",
+    "added_one": "{{count}} term added. Save to keep it.",
+    "added_other": "{{count}} terms added. Save to keep them.",
+    "dismiss": "Close the suggestions"
+  }
+}

@@ -1,0 +1,58 @@
+# Declarative Blue/Green suffixed-slot release descriptor for CVEnhanced Production.
+# Single Compose project `cvenhanced-prod` preserves `pgdata` and `blobs` while `backend` and
+# `frontend` alternate cleanly between -blue and -green slots.
+service: cvenhanced
+compose: infra/homelab/compose.prod.yml
+
+images:
+  - backend
+  - frontend
+  - proxy
+  - db-bootstrap
+  - browser
+
+pinned:
+  postgres: postgres:18.7-alpine3.23@sha256:339a86bf416979bb4d3d2e30a1f9e096e7302564faff4151b804cf53463059d5
+  gotenberg: gotenberg/gotenberg:8.40.0-chromium@sha256:a03fb9f9a7db6e1ff9b798137f3d9f60601ded73fe626b10fa72c920360b0efd
+
+secrets:
+  reader_uid: 65532
+  config_filename: config.yml
+
+release:
+  slot_mode: suffixed
+  shared_services:
+    - postgres
+    - gotenberg
+    - proxy
+    - browser
+  slot_services:
+    - backend
+    - frontend
+  pre_switch_jobs:
+    - db-bootstrap
+  proxy_service: proxy
+  proxy_upstream_file: proxy/active-upstream.conf
+  proxy_upstream_template: |
+    set $backend_upstream http://backend-${SLOT}:8080;
+    set $frontend_upstream http://frontend-${SLOT}:8080;
+  proxy_reload_cmd: ["cvenhanced-reload"]
+  version_file: proxy/version.json
+  smoke_check:
+    timeout_sec: 90
+    interval_ms: 1000
+    checks:
+      - name: backend-info
+        service: proxy
+        cmd: ["wget", "-q", "-T", "5", "-O", "-", "http://backend-${SLOT}:8080/api/v1/info"]
+        contains:
+          - "\"name\":\"cvenhanced\""
+          - "\"commit\":\"${APP_COMMIT}\""
+          - "\"env\":\"prod\""
+          - "\"login_enabled\":true"
+          - "\"owner_mode\":false"
+      - name: frontend-index
+        service: proxy
+        cmd: ["wget", "-q", "-T", "5", "-O", "-", "http://frontend-${SLOT}:8080/"]
+        contains:
+          - "<title>CVEnhanced</title>"

@@ -1,0 +1,190 @@
+<!doctype html>
+<!-- A synthetic profile page (fictional person and companies, D-24) imitating only the structure
+     the profile reader relies on: the top card, sections around anchors, entries as list items
+     with visible lines and screen-reader copies, grouped positions and "Show all" links. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Alex Example | Profile</title>
+    <style>
+      .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .is-hidden { display: none; }
+    </style>
+  </head>
+  <body>
+    <header class="global-nav"><nav><a href="/feed/">Home</a> <a href="/jobs/">Jobs</a></nav></header>
+    <main class="scaffold-layout__main" aria-label="Main content">
+      <section class="artdeco-card pv-top-card">
+        <div class="ph5 pb5">
+          <h1 class="text-heading-xlarge inline t-24 v-align-middle break-words">Alex Example</h1>
+          <div class="text-body-medium break-words">Backend engineer · Go, PostgreSQL</div>
+          <div class="pv-text-details__left-panel mt2">
+            <span class="text-body-small inline t-black--light break-words">Budapest, Budapest, Hungary</span>
+            <span class="pv-text-details__separator t-black--light"><a href="#contact-info">Contact info</a></span>
+          </div>
+          <div class="pv-top-card-v2-ctas"><button type="button">Open to</button> <button type="button">Add profile section</button></div>
+        </div>
+      </section>
+
+      <section class="artdeco-card pv-profile-card">
+        <div id="about" class="pv-profile-card__anchor"></div>
+        <div class="pvs-header__container"><h2 class="pvs-header__title"><span aria-hidden="true">About</span><span class="visually-hidden">About</span></h2></div>
+        <div class="display-flex ph5 pv3">
+          <div class="inline-show-more-text">
+            <span aria-hidden="true">I build calm, well-tested services for payments and data.<br />Mostly in Go, with PostgreSQL underneath.</span><span class="visually-hidden">I build calm, well-tested services for payments and data. Mostly in Go, with PostgreSQL underneath.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="artdeco-card pv-profile-card">
+        <div id="experience" class="pv-profile-card__anchor"></div>
+        <div class="pvs-header__container"><h2 class="pvs-header__title"><span aria-hidden="true">Experience</span><span class="visually-hidden">Experience</span></h2></div>
+        <div class="pvs-list__outer-container">
+          <ul class="pvs-list">
+            <li class="artdeco-list__item pvs-list__item--line-separated">
+              <div class="pvs-entity" data-view-name="profile-component-entity">
+                <div class="display-flex flex-column full-width">
+                  <div class="display-flex align-items-center mr1 t-bold"><span aria-hidden="true">Northwind Analytics</span><span class="visually-hidden">Northwind Analytics</span></div>
+                  <span class="t-14 t-normal"><span aria-hidden="true">Full-time · 4 yrs 4 mos</span><span class="visually-hidden">Full-time · 4 yrs 4 mos</span></span>
+                  <span class="t-14 t-normal t-black--light"><span aria-hidden="true">Budapest, Hungary</span><span class="visually-hidden">Budapest, Hungary</span></span>
+                </div>
+                <div class="pvs-entity__sub-components">
+                  <ul class="pvs-list">
+                    <li>
+                      <div class="pvs-entity">
+                        <div class="display-flex flex-column full-width">
+                          <div class="t-bold"><span aria-hidden="true">Senior Backend Engineer</span><span class="visually-hidden">Senior Backend Engineer</span></div>
+                          <span class="t-14 t-normal t-black--light"><span class="pvs-entity__caption-wrapper" aria-hidden="true">Feb 2023 - Present · 1 yr 10 mos</span><span class="visually-hidden">February 2023 to Present · 1 year 10 months</span></span>
+                          <span class="t-14 t-normal t-black--light"><span aria-hidden="true">Budapest, Hungary · Hybrid</span></span>
+                        </div>
+                        <div class="pvs-entity__sub-components">
+                          <ul>
+                            <li><div class="inline-show-more-text"><span aria-hidden="true">• Led the move of the billing service to Go.<br />• Cut the nightly batch from 40 to 9 minutes.</span><span class="visually-hidden">Led the move of the billing service to Go. Cut the nightly batch from 40 to 9 minutes.</span></div></li>
+                            <li><span aria-hidden="true">Skills: Go · PostgreSQL</span></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </li>
+                    <li>
+                      <div class="pvs-entity">
+                        <div class="display-flex flex-column full-width">
+                          <div class="t-bold"><span aria-hidden="true">Backend Engineer</span><span class="visually-hidden">Backend Engineer</span></div>
+                          <span class="t-14 t-normal t-black--light"><span class="pvs-entity__caption-wrapper" aria-hidden="true">Sep 2020 - Jan 2023 · 2 yrs 5 mos</span></span>
+                        </div>
+                        <div class="pvs-entity__sub-components">
+                          <ul><li><div class="inline-show-more-text"><span aria-hidden="true">Built the reporting API.</span></div></li></ul>
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+            <li class="artdeco-list__item pvs-list__item--line-separated">
+              <div class="pvs-entity" data-view-name="profile-component-entity">
+                <div class="display-flex flex-column full-width">
+                  <div class="t-bold"><span aria-hidden="true">Software Developer</span><span class="visually-hidden">Software Developer</span></div>
+                  <span class="t-14 t-normal"><span aria-hidden="true">Example Payments Kft. · Full-time</span><span class="visually-hidden">Example Payments Kft. · Full-time</span></span>
+                  <span class="t-14 t-normal t-black--light"><span class="pvs-entity__caption-wrapper" aria-hidden="true">Mar 2018 - Aug 2020 · 2 yrs 6 mos</span></span>
+                  <span class="t-14 t-normal t-black--light"><span aria-hidden="true">Budapest, Hungary · On-site</span></span>
+                </div>
+                <div class="pvs-entity__sub-components">
+                  <ul><li><div class="inline-show-more-text"><span aria-hidden="true">- Wrote the card payment gateway.<br />- Kept the test suite under five minutes.</span></div></li></ul>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="pvs-list__footer-wrapper"><a class="optional-action-target-wrapper" href="https://www.linkedin.com/in/alex-example/details/experience/">Show all 6 experiences</a></div>
+      </section>
+
+      <section class="artdeco-card pv-profile-card">
+        <div id="education" class="pv-profile-card__anchor"></div>
+        <div class="pvs-header__container"><h2 class="pvs-header__title"><span aria-hidden="true">Education</span></h2></div>
+        <ul class="pvs-list">
+          <li class="artdeco-list__item">
+            <div class="pvs-entity">
+              <div class="display-flex flex-column full-width">
+                <div class="t-bold"><span aria-hidden="true">Example University of Technology</span><span class="visually-hidden">Example University of Technology</span></div>
+                <span class="t-14 t-normal"><span aria-hidden="true">Master of Science - MS, Computer Science</span></span>
+                <span class="t-14 t-normal t-black--light"><span class="pvs-entity__caption-wrapper" aria-hidden="true">2014 - 2016</span></span>
+                <span class="t-14 t-normal t-black--light"><span aria-hidden="true">Grade: Excellent</span></span>
+              </div>
+              <div class="pvs-entity__sub-components">
+                <ul><li><div class="inline-show-more-text"><span aria-hidden="true">Thesis on streaming joins.</span></div></li></ul>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="artdeco-card pv-profile-card">
+        <div id="licenses_and_certifications" class="pv-profile-card__anchor"></div>
+        <div class="pvs-header__container"><h2 class="pvs-header__title"><span aria-hidden="true">Licenses &amp; certifications</span></h2></div>
+        <ul class="pvs-list">
+          <li class="artdeco-list__item">
+            <div class="pvs-entity">
+              <div class="display-flex flex-column full-width">
+                <div class="t-bold"><span aria-hidden="true">Example Cloud Architect</span></div>
+                <span class="t-14 t-normal"><span aria-hidden="true">Example Cloud</span></span>
+                <span class="t-14 t-normal t-black--light"><span aria-hidden="true">Issued May 2022 · Expires May 2025</span></span>
+                <span class="t-14 t-normal t-black--light"><span aria-hidden="true">Credential ID EX-1234</span></span>
+              </div>
+              <div class="pvs-entity__sub-components">
+                <a href="https://certs.example.com/verify/EX-1234"><span aria-hidden="true">Show credential</span></a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="artdeco-card pv-profile-card">
+        <div id="skills" class="pv-profile-card__anchor"></div>
+        <div class="pvs-header__container"><h2 class="pvs-header__title"><span aria-hidden="true">Skills</span></h2></div>
+        <ul class="pvs-list">
+          <li class="artdeco-list__item"><div class="pvs-entity"><div class="t-bold"><span aria-hidden="true">Go</span><span class="visually-hidden">Go</span></div><div class="pvs-entity__sub-components"><span aria-hidden="true">Senior Backend Engineer at Northwind Analytics</span></div></div></li>
+          <li class="artdeco-list__item"><div class="pvs-entity"><div class="t-bold"><span aria-hidden="true">PostgreSQL</span></div><div class="pvs-entity__sub-components"><span aria-hidden="true">3 endorsements</span></div></div></li>
+        </ul>
+        <div class="pvs-list__footer-wrapper"><a href="https://www.linkedin.com/in/alex-example/details/skills/">Show all 8 skills</a></div>
+      </section>
+
+      <section class="artdeco-card pv-profile-card">
+        <div id="languages" class="pv-profile-card__anchor"></div>
+        <div class="pvs-header__container"><h2 class="pvs-header__title"><span aria-hidden="true">Languages</span></h2></div>
+        <ul class="pvs-list">
+          <li class="artdeco-list__item"><div class="pvs-entity"><div class="t-bold"><span aria-hidden="true">Hungarian</span></div><span class="t-14 t-normal t-black--light"><span aria-hidden="true">Native or bilingual proficiency</span></span></div></li>
+          <li class="artdeco-list__item"><div class="pvs-entity"><div class="t-bold"><span aria-hidden="true">English</span></div><span class="t-14 t-normal t-black--light"><span aria-hidden="true">Full professional proficiency</span></span></div></li>
+        </ul>
+      </section>
+
+      <section class="artdeco-card pv-profile-card">
+        <div id="projects" class="pv-profile-card__anchor"></div>
+        <div class="pvs-header__container"><h2 class="pvs-header__title"><span aria-hidden="true">Projects</span></h2></div>
+        <ul class="pvs-list">
+          <li class="artdeco-list__item">
+            <div class="pvs-entity">
+              <div class="display-flex flex-column full-width">
+                <div class="t-bold"><span aria-hidden="true">Open data portal</span></div>
+                <span class="t-14 t-normal"><span aria-hidden="true">Jan 2021 - Jun 2021</span></span>
+                <span class="t-14 t-normal t-black--light"><span aria-hidden="true">Associated with Northwind Analytics</span></span>
+              </div>
+              <div class="pvs-entity__sub-components">
+                <a href="https://portal.example.org/"><span aria-hidden="true">Show project</span></a>
+                <ul><li><div class="inline-show-more-text"><span aria-hidden="true">Published the city's open data as an API.</span></div></li></ul>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="artdeco-card pv-profile-card is-hidden">
+        <div id="volunteering_experience" class="pv-profile-card__anchor"></div>
+        <h2>Volunteering</h2>
+        <ul><li>Hidden section, never read</li></ul>
+      </section>
+    </main>
+    <aside class="scaffold-layout__aside">
+      <section><h2>People also viewed</h2><ul><li><div class="pvs-entity"><span aria-hidden="true">Sam Other</span></div></li></ul></section>
+    </aside>
+  </body>
+</html>

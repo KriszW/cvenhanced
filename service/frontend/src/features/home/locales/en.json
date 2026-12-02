@@ -1,0 +1,51 @@
+{
+  "nav": {
+    "title": "Home"
+  },
+  "greeting": "Welcome",
+  "greetingNamed": "Welcome, {{name}}",
+  "intro": "Keep one main CV and get an honest, tailored version of it for every job listing.",
+  "cardsLabel": "What CVEnhanced does",
+  "cards": {
+    "mainCv": {
+      "title": "Main CV",
+      "description": "Your one source CV: experience, education, skills and the application profile."
+    },
+    "importCv": {
+      "title": "Import a CV",
+      "description": "Start from the CV you have: a PDF, a Word document or a JSON Resume, read into the editor after you review it."
+    },
+    "improveCv": {
+      "title": "Improve my CV",
+      "description": "Checks and AI suggestions for each part of your CV; you accept or dismiss each one."
+    },
+    "discover": {
+      "title": "Discover",
+      "description": "Fresh job board postings filtered by work mode, tech stack, language and location, ready to track."
+    },
+    "searchProfile": {
+      "title": "Search profile",
+      "description": "Target roles and skills collected from sources, pre-filled directly from your Main CV."
+    },
+    "alerts": {
+      "title": "Job alerts",
+      "description": "Rules and Discord delivery for matching listings, kept cleanly apart from application reminders."
+    },
+    "jobs": {
+      "title": "Job listings",
+      "description": "Listings you captured with the extension or pasted, and where each application stands."
+    },
+    "tailored": {
+      "title": "Tailored CVs",
+      "description": "A CV for each listing with its match score and gaps, ready as PDF or DOCX."
+    },
+    "extension": {
+      "title": "Extension",
+      "description": "Recognises job listings, tailors your CV with one click and fills in application forms."
+    }
+  },
+  "open": "Open {{name}}",
+  "pairExtension": "Pair it in Settings",
+  "mainCvUpdated": "Last saved {{time}}",
+  "mainCvSample": "Still the sample CV: open it to make it yours."
+}

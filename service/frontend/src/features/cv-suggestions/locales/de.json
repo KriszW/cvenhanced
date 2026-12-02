@@ -1,0 +1,102 @@
+{
+  "nav": {
+    "title": "Lebenslauf verbessern"
+  },
+  "title": "Meinen Lebenslauf verbessern",
+  "intro": "Prüfungen auf häufige Fehler und KI-Vorschläge für jeden Teil deines Lebenslaufs. Du entscheidest: Vorschlag annehmen (vorher gerne anpassen) oder verwerfen. Angenommener Text geht direkt in deinen Lebenslauf; die vorherige Version bleibt im Verlauf.",
+  "privacy": "Die Analyse sendet deinen Lebenslauf an den konfigurierten KI-Anbieter. Die regelbasierten Prüfungen laufen auch ohne KI.",
+  "run": "Lebenslauf analysieren",
+  "runAgain": "Erneut analysieren",
+  "empty": "Noch keine Analyse vorhanden. Starte eine, um Verbesserungen zu sehen.",
+  "pending": "Die KI liest deinen Lebenslauf. Die Prüfergebnisse sind bereits unten.",
+  "analysed": "Analysiert auf Version {{revision}} deines Lebenslaufs, {{time}}",
+  "analysedSample": "Auf dem Beispiel-Lebenslauf analysiert, {{time}}",
+  "outdated": "Dein Lebenslauf hat sich seit dieser Analyse geändert. Analysiere erneut, um Vorschläge für die aktuelle Version zu erhalten.",
+  "ai": {
+    "notConfiguredTitle": "KI-Vorschläge sind nicht konfiguriert",
+    "notConfigured": "Ohne KI-Anbieter erhältst du nur die automatischen Prüfungen.",
+    "openAbout": "KI einrichten",
+    "failedTitle": "KI-Vorschläge sind fehlgeschlagen",
+    "dropped_one": "{{count}} Vorschlag wurde verworfen, weil er eine erfundene Zahl enthielt.",
+    "dropped_other": "{{count}} Vorschläge wurden verworfen, weil sie erfundene Zahlen enthielten."
+  },
+  "checks": {
+    "title": "Prüfungen",
+    "none": "Die Prüfungen haben nichts beanstandet."
+  },
+  "suggestions": {
+    "title": "Vorschläge",
+    "none": "Die KI hat keine Vorschläge."
+  },
+  "kinds": {
+    "weak_verb": "Schwaches Verb",
+    "missing_metric": "Fehlende Kennzahl",
+    "too_long": "Zu lang",
+    "vague": "Unklar",
+    "typo": "Rechtschreibung",
+    "tense": "Zeitform",
+    "duplicate": "Wiederholung",
+    "ats_risk": "ATS-Risiko",
+    "other": "Sonstiges"
+  },
+  "codes": {
+    "use_strong_verb": "Beginne mit einem aussagekräftigen Verb, das deine Tätigkeit klar benennt.",
+    "add_metric": "Belege das Ergebnis mit einer Zahl.",
+    "shorten": "Kürzer formulieren.",
+    "be_specific": "Konkreter formulieren.",
+    "fix_spelling": "Rechtschreibung oder Grammatik korrigieren.",
+    "fix_tense": "Eine einheitliche Zeitform verwenden.",
+    "remove_duplicate": "Wiederholt einen anderen Punkt.",
+    "ats_wording": "Bewerbermanagementsysteme könnten dies falsch auslesen.",
+    "improve_wording": "Dies lässt sich treffender formulieren.",
+    "empty_highlights": "Dieser Eintrag hat weder Aufzählungspunkte noch eine Beschreibung.",
+    "long_bullet": "Dieser Aufzählungspunkt ist sehr lang.",
+    "missing_dates": "Bei diesem Eintrag fehlen Datumsangaben.",
+    "missing_email": "In deinem Lebenslauf fehlt eine E-Mail-Adresse.",
+    "missing_phone": "In deinem Lebenslauf fehlt eine Telefonnummer.",
+    "missing_location": "In deinem Lebenslauf fehlt dein Wohnort.",
+    "mixed_date_precision": "Manche Daten enthalten den Tag, andere nur den Monat: vereinheitliche das Format."
+  },
+  "sections": {
+    "basics": "Persönliche Daten",
+    "work": "Berufserfahrung",
+    "education": "Ausbildung",
+    "projects": "Projekte",
+    "volunteer": "Ehrenamt",
+    "awards": "Auszeichnungen",
+    "publications": "Publikationen",
+    "custom": "Eigene Abschnitte",
+    "whole": "Gesamter Lebenslauf"
+  },
+  "fields": {
+    "headline": "Überschrift",
+    "summary": "Zusammenfassung",
+    "position": "Position",
+    "description": "Beschreibung",
+    "area": "Fachrichtung",
+    "email": "E-Mail",
+    "phone": "Telefon",
+    "location": "Ort",
+    "dates": "Daten",
+    "highlights": "Aufzählungspunkte",
+    "highlight": "Punkt {{number}}"
+  },
+  "item": {
+    "gone": "Ein Eintrag, der nicht mehr in deinem Lebenslauf steht",
+    "now": "Aktuell",
+    "empty": "(leer)",
+    "rationale": "Warum: {{text}}",
+    "text": "Dein Text",
+    "proposalHint": "Vorgeschlagener Text: Vor dem Annehmen beliebig anpassbar.",
+    "noProposal": "Schreibe die neue Formulierung selbst.",
+    "removes": "Wenn du mit leerem Text annimmst, wird dieser Punkt entfernt.",
+    "placeholders": "Ersetze zuerst diese Platzhalter durch deine eigenen Zahlen: {{placeholders}}.",
+    "accept": "Annehmen",
+    "dismiss": "Verwerfen",
+    "openEditor": "Im Editor ändern",
+    "accepted": "Angenommen",
+    "dismissed": "Verworfen",
+    "acceptedNotice": "Dein Lebenslauf wurde aktualisiert.",
+    "conflict": "Dein Lebenslauf wurde anderswo geändert. Er wurde neu geladen; versuche es noch einmal."
+  }
+}

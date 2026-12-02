@@ -1,0 +1,65 @@
+<!doctype html>
+<!-- Synthetic test page for the autofill browser tests: a German application form (Bewerbungsformular) of a fictional employer, with a salutation (sensitive: gender), a date of birth (sensitive: age), an address, a country list, uploads for the CV and the cover letter, salary, notice period and start date, an open question, and a privacy consent the owner must give. All content is fictional. -->
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>Bewerbung: Backend-Entwickler (m/w/d) – Beispiel Software GmbH</title>
+  </head>
+  <body>
+    <main>
+      <h1>Backend-Entwickler (m/w/d)</h1>
+      <form action="/apply/submitted.html" method="get">
+        <fieldset>
+          <legend>Persönliche Angaben</legend>
+          <p>
+            <label for="anrede">Anrede</label>
+            <select id="anrede" name="anrede">
+              <option value="">Bitte wählen</option>
+              <option value="herr">Herr</option>
+              <option value="frau">Frau</option>
+              <option value="divers">Divers</option>
+            </select>
+          </p>
+          <p><label for="vorname">Vorname *</label> <input id="vorname" name="vorname" type="text" required /></p>
+          <p><label for="nachname">Nachname *</label> <input id="nachname" name="nachname" type="text" required /></p>
+          <p><label for="geburtsdatum">Geburtsdatum</label> <input id="geburtsdatum" name="geburtsdatum" type="date" /></p>
+          <p><label for="mail">E-Mail-Adresse *</label> <input id="mail" name="email" type="email" required /></p>
+          <p><label for="tel">Telefonnummer</label> <input id="tel" name="telefon" type="tel" /></p>
+          <p><label for="strasse">Straße und Hausnummer</label> <input id="strasse" name="strasse" type="text" /></p>
+          <p><label for="plz">PLZ</label> <input id="plz" name="plz" type="text" /></p>
+          <p><label for="ort">Ort</label> <input id="ort" name="ort" type="text" /></p>
+          <p>
+            <label for="land">Land</label>
+            <select id="land" name="land">
+              <option value="">Bitte wählen</option>
+              <option value="DE">Deutschland</option>
+              <option value="AT">Österreich</option>
+              <option value="CH">Schweiz</option>
+              <option value="HU">Ungarn</option>
+            </select>
+          </p>
+        </fieldset>
+        <fieldset>
+          <legend>Unterlagen</legend>
+          <p><label for="cv">Lebenslauf *</label> <input id="cv" name="lebenslauf" type="file" accept=".pdf" required /></p>
+          <p><label for="anschreiben">Anschreiben</label> <input id="anschreiben" name="anschreiben" type="file" accept=".pdf" /></p>
+        </fieldset>
+        <fieldset>
+          <legend>Weitere Angaben</legend>
+          <p><label for="gehalt">Gehaltsvorstellung (brutto pro Jahr)</label> <input id="gehalt" name="gehalt" type="text" /></p>
+          <p><label for="frist">Kündigungsfrist</label> <input id="frist" name="kuendigungsfrist" type="text" /></p>
+          <p><label for="eintritt">Frühestmöglicher Eintrittstermin</label> <input id="eintritt" name="eintritt" type="date" /></p>
+          <p>
+            <label for="motivation">Warum möchten Sie bei uns arbeiten? *</label>
+            <textarea id="motivation" name="motivation" required></textarea>
+          </p>
+        </fieldset>
+        <p>
+          <label><input type="checkbox" name="datenschutz" required /> Ich habe die Datenschutzerklärung gelesen und stimme der Verarbeitung meiner Daten zu. *</label>
+        </p>
+        <button type="submit">Bewerbung absenden</button>
+      </form>
+    </main>
+    <script src="watch.js"></script>
+  </body>
+</html>

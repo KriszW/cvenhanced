@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CVEnhanced: the inbox, its bell and the reminder settings (mockup)</title>
+<style>
+  /* Static mockup of the inbox feature and the "Reminders" card of Settings (D-21: saved for review,
+     not awaited). Colours mirror service/frontend/src/theme.ts (brand teal, dark scheme by
+     default); in the app every colour comes from the theme and every text from the message files. */
+  :root {
+    --brand-1: #c9f2ea; --brand-4: #3cc5ad; --brand-8: #067363;
+    --body: #242424; --surface: #2e2e2e; --border: #424242; --text: #c9c9c9; --dimmed: #b8b8b8;
+    --red: #fa5252; --red-text: #ffffff;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px; background: #121212; color: #e9e9e9; }
+  h1.page { font-size: 22px; margin: 0 0 4px; }
+  p.note { margin: 0 0 24px; color: #a0a0a0; max-width: 980px; }
+  .frames { display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 40px; }
+  .frame { border: 1px solid #555; border-radius: 12px; overflow: hidden; background: var(--body); color: var(--text); }
+  .frame-label { font-size: 13px; color: #a0a0a0; margin: 0 0 8px; }
+  .desktop { width: 1180px; }
+  .phone { width: 390px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; padding: 0 16px; height: 56px; border-bottom: 1px solid var(--border); font-weight: 700; color: #f0f0f0; }
+  .bar .tools { display: flex; gap: 8px; align-items: center; }
+  .icon { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); display: grid; place-items: center; position: relative; font-size: 16px; }
+  .count { position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; border-radius: 9px; background: var(--red); color: var(--red-text); font-size: 11px; font-weight: 700; display: grid; place-items: center; padding: 0 4px; }
+  .shell { display: grid; grid-template-columns: 220px 1fr; }
+  .nav { border-right: 1px solid var(--border); padding: 12px; font-size: 14px; }
+  .nav div { padding: 8px 10px; border-radius: 6px; }
+  .nav .cat { font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 12px 10px 4px; }
+  .nav .on { background: #12342f; color: var(--brand-1); font-weight: 600; }
+  .content { padding: 16px; max-width: 900px; }
+  .title { font-size: 26px; font-weight: 650; margin: 0 0 4px; color: #f0f0f0; }
+  .sub { font-size: 14px; color: var(--dimmed); margin: 0 0 12px; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .spread { justify-content: space-between; align-items: flex-start; }
+  .btn { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 8px; background: var(--brand-8); color: #fff; font-weight: 600; font-size: 14px; white-space: nowrap; }
+  .btn.default { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+  .btn.small { height: 26px; font-size: 12px; padding: 0 10px; }
+  .btn.off { opacity: 0.5; }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; font-size: 13px; }
+  .seg span { padding: 6px 14px; }
+  .seg .on { background: var(--surface); color: #f0f0f0; font-weight: 600; }
+  ul.list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+  ul.list li { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+  .what { display: flex; gap: 10px; align-items: flex-start; flex: 1 1 18rem; min-width: 0; }
+  .dot { width: 34px; height: 34px; border-radius: 50%; background: #12342f; color: var(--brand-1); display: grid; place-items: center; flex-shrink: 0; }
+  .text a { color: var(--brand-4); text-decoration: none; }
+  .unread .text a { font-weight: 700; }
+  .meta { font-size: 12px; color: var(--dimmed); margin-top: 4px; display: flex; gap: 8px; align-items: center; }
+  .badge { font-size: 10px; font-weight: 700; text-transform: uppercase; border-radius: 99px; padding: 2px 8px; background: #12342f; color: var(--brand-1); }
+  .card { border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+  .card h2 { font-size: 18px; margin: 0 0 4px; color: #f0f0f0; }
+  .field { margin: 12px 0; font-size: 14px; }
+  .field .label { font-weight: 600; color: #f0f0f0; }
+  .field .desc { font-size: 12px; color: var(--dimmed); margin: 2px 0 6px; }
+  .checks { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; }
+  .checks span.dis { opacity: 0.5; }
+  .input { display: inline-block; min-width: 220px; height: 34px; line-height: 34px; padding: 0 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+  .switch { display: inline-block; width: 36px; height: 20px; border-radius: 10px; background: var(--brand-8); vertical-align: middle; margin-right: 8px; position: relative; }
+  .switch::after { content: ''; position: absolute; right: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+  .arrow { color: #a0a0a0; font-size: 13px; margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<h1 class="page">Inbox, bell and reminder settings</h1>
+<p class="note">
+  The bell sits in the header of every page, next to the light/dark switch, with the number of unread
+  notifications (asked again every minute and when the tab gets the focus). It opens the inbox. Each
+  notification is written by the web app from its type and parameters (here: deadline and follow-up
+  reminders of job listings), links to its listing and can be marked read; "Mark all as read" clears the
+  bell. Settings has a "Reminders" card. Texts below are the English message files; Hungarian has the same keys.
+</p>
+
+<div class="frames">
+  <div>
+    <p class="frame-label">Desktop 1280 px: the inbox (two unread)</p>
+    <div class="frame desktop">
+      <div class="bar">
+        <span>▣ CVEnhanced</span>
+        <span class="tools"><span class="icon" title="Inbox: 2 unread notifications">🔔<span class="count">2</span></span><span class="icon">☀</span></span>
+      </div>
+      <div class="shell">
+        <div class="nav">
+          <div class="cat">Workspace</div>
+          <div>Home</div><div>Main CV</div><div>Job listings</div><div>Tailored CVs</div><div>Answer library</div>
+          <div class="cat">Account</div>
+          <div class="on">Inbox</div><div>Application profile</div><div>Settings</div>
+        </div>
+        <div class="content">
+          <div class="row spread">
+            <div>
+              <div class="title">Inbox</div>
+              <div class="sub">Reminders about your job listings: deadlines coming up and applications to follow up.</div>
+            </div>
+            <span class="btn default">✓✓ Mark all as read</span>
+          </div>
+          <div class="row spread">
+            <span class="seg"><span class="on">All</span><span>Unread</span></span>
+            <span style="font-size:13px">When reminders come is set in Settings. <a style="color:var(--brand-4)">Reminder settings</a></span>
+          </div>
+          <ul class="list">
+            <li class="unread">
+              <div class="what"><span class="dot">📅</span><div class="text"><a>The application deadline for Senior Go Developer at Example Systems Kft. is tomorrow, Dec 15, 2026.</a>
+                <div class="meta">Dec 14, 2026, 9:00 AM <span class="badge">Unread</span></div></div></div>
+              <span class="btn default small">Mark as read</span>
+            </li>
+            <li class="unread">
+              <div class="what"><span class="dot">❓</span><div class="text"><a>You applied for Platform Engineer at Példa Felhő Kft. 7 days ago. Time to follow up?</a>
+                <div class="meta">Dec 14, 2026, 9:00 AM <span class="badge">Unread</span></div></div></div>
+              <span class="btn default small">Mark as read</span>
+            </li>
+            <li>
+              <div class="what"><span class="dot">📅</span><div class="text"><a>The application deadline for Backend Engineer at Minta Zrt. is in 3 days, Dec 15, 2026.</a>
+                <div class="meta">Dec 12, 2026, 9:00 AM</div></div></div>
+            </li>
+          </ul>
+          <p class="arrow">Clicking a notification marks it read and opens /jobs?listing=…</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <p class="frame-label">Phone 390 px: the same page</p>
+    <div class="frame phone">
+      <div class="bar">
+        <span>☰ ▣ CVEnhanced</span>
+        <span class="tools"><span class="icon">🔔<span class="count">1</span></span><span class="icon">☀</span></span>
+      </div>
+      <div class="content">
+        <div class="title">Inbox</div>
+        <div class="sub">Reminders about your job listings: deadlines coming up and applications to follow up.</div>
+        <span class="btn default">✓✓ Mark all as read</span>
+        <div style="margin-top:10px"><span class="seg"><span>All</span><span class="on">Unread</span></span></div>
+        <ul class="list">
+          <li class="unread">
+            <div class="what"><span class="dot">📅</span><div class="text"><a>The application deadline for Senior Go Developer at Example Systems Kft. is today.</a>
+              <div class="meta">Dec 15, 2026, 9:00 AM <span class="badge">Unread</span></div></div></div>
+            <span class="btn default small">Mark as read</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="frames">
+  <div>
+    <p class="frame-label">Settings: the "Reminders" card (between Profile and Browser extension)</p>
+    <div class="frame desktop">
+      <div class="content">
+        <div class="card">
+          <h2>Reminders</h2>
+          <div class="sub">Reminders about your job listings come to your inbox (the bell at the top). Nothing is sent anywhere else.</div>
+          <div class="field"><span class="switch"></span><span class="label">Send me reminders</span>
+            <div class="desc">Switched off, no new reminders come; the inbox keeps the earlier ones.</div></div>
+          <div class="field"><div class="label">Before a listing's deadline</div>
+            <div class="desc">For listings you saved but have not applied to yet. Choose up to 3.</div>
+            <div class="checks"><span>☑ On the day</span><span>☑ 1 day before</span><span class="dis">☐ 2 days before</span><span>☑ 3 days before</span><span class="dis">☐ 5 days before</span><span class="dis">☐ 7 days before</span><span class="dis">☐ 14 days before</span></div></div>
+          <div class="field"><div>☑ <span class="label">Remind me to follow up on an application</span></div>
+            <div class="desc">While the listing is still marked as applied.</div>
+            <div class="label" style="font-weight:500">Days after applying</div><span class="input" style="min-width:120px">7</span></div>
+          <div class="field"><div class="label">Time zone</div>
+            <div class="desc">Reminders come on the right day in this time zone.</div>
+            <span class="input">Europe/Budapest ▾</span> <span style="font-size:12px;color:var(--brand-4)">Use this browser's time zone (Europe/Vienna)</span></div>
+          <span class="btn">Save reminders</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

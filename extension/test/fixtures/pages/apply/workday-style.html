@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- Synthetic test page for the autofill browser tests: a multi-step application wizard in the style of Workday, built from web components with open shadow roots and data-automation-id labels (workday.js). One step shows at a time; "Next" is the owner's to press. All content is fictional. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Apply - Data Engineer - Example Systems Kft.</title>
+  </head>
+  <body>
+    <main>
+      <h1>Data Engineer</h1>
+      <h2 id="step-title">My Information</h2>
+      <form action="/apply/submitted.html" method="get">
+        <section data-step="1" data-title="My Information">
+          <div data-automation-id="formField-legalNameSection_firstName">
+            <label data-automation-id="formLabel">Given Name(s)<abbr title="required">*</abbr></label>
+            <wd-text-input automation="legalNameSection_firstName" required></wd-text-input>
+          </div>
+          <div data-automation-id="formField-legalNameSection_lastName">
+            <label data-automation-id="formLabel">Family Name<abbr title="required">*</abbr></label>
+            <wd-text-input automation="legalNameSection_lastName" required></wd-text-input>
+          </div>
+          <div data-automation-id="formField-email">
+            <label data-automation-id="formLabel">Email Address<abbr title="required">*</abbr></label>
+            <wd-text-input automation="email" type="email" required></wd-text-input>
+          </div>
+          <div data-automation-id="formField-countryDropdown">
+            <label data-automation-id="formLabel">Country<abbr title="required">*</abbr></label>
+            <wd-dropdown automation="countryDropdown" options="Austria|Germany|Hungary|Portugal" required></wd-dropdown>
+          </div>
+          <div data-automation-id="formField-source">
+            <label data-automation-id="formLabel">How Did You Hear About Us?</label>
+            <wd-text-input automation="sourceText"></wd-text-input>
+          </div>
+        </section>
+        <section data-step="2" data-title="My Experience" hidden>
+          <div data-automation-id="formField-resume">
+            <label data-automation-id="formLabel">Resume/CV<abbr title="required">*</abbr></label>
+            <wd-file-upload></wd-file-upload>
+          </div>
+          <div data-automation-id="formField-motivation">
+            <label data-automation-id="formLabel">Why are you interested in this role?</label>
+            <wd-text-input automation="motivation" multiline></wd-text-input>
+          </div>
+        </section>
+        <section data-step="3" data-title="Voluntary Disclosures" hidden>
+          <h3>Voluntary Self-Identification</h3>
+          <div data-automation-id="formField-gender">
+            <label data-automation-id="formLabel">Gender</label>
+            <wd-dropdown automation="gender" options="Male|Female|I do not wish to answer"></wd-dropdown>
+          </div>
+          <div data-automation-id="formField-ethnicity">
+            <label data-automation-id="formLabel">Please select the ethnicity which most accurately describes how you identify yourself</label>
+            <wd-dropdown automation="ethnicityDropdown" options="Hispanic or Latino|White|Two or More Races|I do not wish to answer"></wd-dropdown>
+          </div>
+          <button type="submit">Submit</button>
+        </section>
+        <button type="button" data-automation-id="bottom-navigation-next-button">Next</button>
+      </form>
+    </main>
+    <script src="watch.js"></script>
+    <script src="workday.js"></script>
+  </body>
+</html>

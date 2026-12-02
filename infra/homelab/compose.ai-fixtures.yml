@@ -1,0 +1,16 @@
+# Override of compose.yml for browser tests and demos without an AI key: the backend's AI gateway
+# answers from canned files (the fake provider; service/backend/README.md, "The fake in the running
+# service") and never calls a provider. scripts/stack.ps1 -AiFixtures <folder> (scripts/stack.sh
+# --ai-fixtures <folder>) adds this file to every command and sets CVE_AI_FIXTURES_DIR (absolute,
+# forward slashes). The folder holds only fictional data (D-24) and is mounted read-only; the fake
+# reads it on every call, so a changed fixture needs no restart.
+services:
+  backend:
+    environment:
+      SERVICE_AI_PROVIDER: fake
+      SERVICE_AI_FIXTURESDIR: /app/ai-fixtures
+    volumes:
+      - type: bind
+        source: ${CVE_AI_FIXTURES_DIR:?CVE_AI_FIXTURES_DIR is not set - pass -AiFixtures to scripts/stack.ps1 or --ai-fixtures to scripts/stack.sh}
+        target: /app/ai-fixtures
+        read_only: true

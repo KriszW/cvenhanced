@@ -1,0 +1,51 @@
+{
+  "nav": {
+    "title": "Kezdőlap"
+  },
+  "greeting": "Üdvözlünk",
+  "greetingNamed": "Üdvözlünk, {{name}}",
+  "intro": "Tarts karban egyetlen fő önéletrajzot, és kapj belőle hiteles, testreszabott változatot minden álláshirdetéshez.",
+  "cardsLabel": "Amit a CVEnhanced nyújt",
+  "cards": {
+    "mainCv": {
+      "title": "Fő önéletrajz",
+      "description": "Az egyetlen forrás-önéletrajzod: tapasztalat, tanulmányok, készségek és a jelentkezési profil."
+    },
+    "importCv": {
+      "title": "Önéletrajz importálása",
+      "description": "Kezdd a meglévő önéletrajzodból: PDF, Word-dokumentum vagy JSON Resume, átnézés után kerül a szerkesztőbe."
+    },
+    "improveCv": {
+      "title": "Az önéletrajzom javítása",
+      "description": "Ellenőrzések és MI-javaslatok az önéletrajzod minden részéhez; mindegyiket elfogadhatod vagy elvetheted."
+    },
+    "discover": {
+      "title": "Felfedezés",
+      "description": "Állásportálokról gyűjtött hirdetések munkavégzés, technológia, nyelv és hely szerint szűrve."
+    },
+    "searchProfile": {
+      "title": "Keresési profil",
+      "description": "A források által keresett munkakörök és készségek, közvetlenül a fő önéletrajzodból is javasolva."
+    },
+    "alerts": {
+      "title": "Állásriasztások",
+      "description": "Szabályok és Discord-értesítések az illeszkedő hirdetésekről, a jelentkezési emlékeztetőktől elkülönítve."
+    },
+    "jobs": {
+      "title": "Álláshirdetések",
+      "description": "A bővítménnyel rögzített vagy beillesztett álláshirdetések, és hogy hol tart az egyes jelentkezés."
+    },
+    "tailored": {
+      "title": "Testreszabott önéletrajzok",
+      "description": "Álláshirdetésenként egy önéletrajz egyezési pontszámmal és hiányokkal, PDF-ben vagy DOCX-ben."
+    },
+    "extension": {
+      "title": "Bővítmény",
+      "description": "Felismeri az álláshirdetéseket, egy kattintással testre szabja az önéletrajzot, és kitölti a jelentkezési űrlapokat."
+    }
+  },
+  "mainCvUpdated": "Utoljára mentve: {{time}}",
+  "mainCvSample": "Még a minta-önéletrajz: nyisd meg, és tedd a sajátoddá.",
+  "open": "{{name}} megnyitása",
+  "pairExtension": "Párosítás a Beállításokban"
+}

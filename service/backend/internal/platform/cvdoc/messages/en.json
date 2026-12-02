@@ -1,0 +1,42 @@
+{
+  "sections": {
+    "summary": "Summary",
+    "work": "Experience",
+    "education": "Education",
+    "skills": "Skills",
+    "projects": "Projects",
+    "certifications": "Certifications",
+    "languages": "Languages",
+    "awards": "Awards",
+    "publications": "Publications",
+    "volunteer": "Volunteering",
+    "interests": "Interests"
+  },
+  "contact": "Contact",
+  "present": "Present",
+  "profiles": "Profiles",
+  "courses": "Courses",
+  "photo": "Photo of {name}",
+  "fluency": {
+    "A1": "Beginner (A1)",
+    "A2": "Elementary (A2)",
+    "B1": "Intermediate (B1)",
+    "B2": "Upper intermediate (B2)",
+    "C1": "Advanced (C1)",
+    "C2": "Proficient (C2)",
+    "native": "Native"
+  },
+  "employment_type": {
+    "full_time": "Full-time",
+    "part_time": "Part-time",
+    "contract": "Contract",
+    "freelance": "Freelance",
+    "internship": "Internship",
+    "apprenticeship": "Apprenticeship",
+    "temporary": "Temporary"
+  },
+  "document_title": "{name} - CV",
+  "cover_letter": "Cover letter",
+  "letter_title": "{name} - Cover letter",
+  "letter_subject": "Application: {title}"
+}

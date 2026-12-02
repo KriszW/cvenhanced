@@ -1,0 +1,128 @@
+{
+  "nav": {
+    "title": "Quellen"
+  },
+  "title": "Quellen",
+  "description": "Wo CVEnhanced nach Stellen sucht: Zustand jeder Quelle, letzte Läufe und Zeitplan.",
+  "loading": "Quellen werden geladen…",
+  "empty": "Es sind keine Quellen registriert.",
+  "listLabel": "Quellen",
+  "newTab": "(öffnet in neuem Tab)",
+  "summary": {
+    "label": "Zustand der Quellen",
+    "on": "Aktiviert",
+    "ofTotal": "{{on}} von {{total}}",
+    "ok": "Gesund",
+    "attention": "Aufmerksamkeit nötig",
+    "recent": "Anzeigen, letzte 72 Stunden"
+  },
+  "health": {
+    "off": "Ausgeschaltet",
+    "running": "Läuft",
+    "none": "Noch nicht gelaufen",
+    "ok": "Gesund",
+    "partial": "Teilweise aktiv",
+    "failed": "Fehlgeschlagen",
+    "blocked": "Blockiert"
+  },
+  "card": {
+    "enabled": "Anzeigen sammeln",
+    "enabledLabel": "Anzeigen von {{name}} sammeln",
+    "on": "Aktiviert",
+    "off": "Ausgeschaltet",
+    "recent_one": "{{count}} Anzeige in den letzten 72 Stunden",
+    "recent_other": "{{count}} Anzeigen in den letzten 72 Stunden",
+    "nextRun": "Nächster Lauf {{when}}",
+    "nextRunDue": "Nächster Lauf: jetzt fällig",
+    "terms": "Nutzungsbedingungen der Quelle",
+    "search": {
+      "role_one": "Sucht die ersten {{searched}} von {{count}} Rolle",
+      "role_other": "Sucht die ersten {{searched}} von {{count}} Rollen",
+      "skill_one": "Sucht die ersten {{searched}} von {{count}} Fähigkeit",
+      "skill_other": "Sucht die ersten {{searched}} von {{count}} Fähigkeiten",
+      "term_one": "Sucht die ersten {{searched}} von {{count}} Suchbegriff",
+      "term_other": "Sucht die ersten {{searched}} von {{count}} Suchbegriffen"
+    }
+  },
+  "every": {
+    "minutes_one": "jede Minute",
+    "minutes_other": "alle {{count}} Minuten",
+    "hours_one": "jede Stunde",
+    "hours_other": "alle {{count}} Stunden"
+  },
+  "interval": {
+    "label": "Intervall (Minuten)",
+    "hint": "Mindestens {{min}} Minuten gemäß Bedingungen der Quelle.",
+    "current": "Läuft {{every}}.",
+    "tooShort": "Mindestens {{min}} Minuten.",
+    "tooLong": "Höchstens {{max}} Minuten.",
+    "save": "Speichern",
+    "saved": "Intervall gespeichert."
+  },
+  "lastRun": {
+    "title": "Letzter Lauf",
+    "none": "Noch kein Lauf.",
+    "running": "Läuft gerade…",
+    "started": "Gestartet {{when}}",
+    "duration": "Dauer {{duration}}",
+    "counts": "{{fetched}} gelesen, {{kept}} behalten, {{new}} neu, {{updated}} aktualisiert, {{merged}} zusammengeführt",
+    "dropped": "{{tooOld}} zu alt, {{parseFailed}} unlesbar",
+    "reason": "Grund: {{reason}}"
+  },
+  "outcome": {
+    "ok": "OK",
+    "partial": "Teilweise",
+    "failed": "Fehlgeschlagen",
+    "blocked": "Blockiert",
+    "running": "Läuft"
+  },
+  "trigger": {
+    "scheduled": "Geplant",
+    "manual": "Jetzt ausführen"
+  },
+  "errorCode": {
+    "http_403": "Die Website hat den Zugriff verweigert (HTTP 403).",
+    "http_404": "Die Seite wurde nicht gefunden (HTTP 404).",
+    "http_429": "Die Website bittet um langsameren Abruf (HTTP 429).",
+    "http_999": "Die Website hat automatisierten Zugriff abgelehnt (HTTP 999).",
+    "timeout": "Die Website hat zu lange nicht geantwortet.",
+    "network": "Die Website war nicht erreichbar.",
+    "cancelled": "Der Lauf wurde abgebrochen.",
+    "internal": "CVEnhanced ist während des Laufs auf ein Problem gestoßen.",
+    "parse": "Die Antwort der Website konnte nicht gelesen werden.",
+    "bad_url": "Die Quelle lieferte eine ungültige Adresse.",
+    "too_large": "Die Antwort der Website war zu groß.",
+    "robots_disallowed": "Die robots.txt der Website erlaubt das Lesen dieser Seite nicht.",
+    "robots_unavailable": "Die robots.txt der Website konnte nicht gelesen werden.",
+    "no_browser": "Diese Quelle benötigt den Browser-Dienst, der nicht eingerichtet ist.",
+    "browser_unavailable": "Der Browser-Dienst war nicht erreichbar.",
+    "browser_invalid": "Der Browser-Dienst hat die Anfrage abgelehnt.",
+    "browser_failed": "Der Browser konnte die Seite nicht laden.",
+    "browser_blocked": "Die Website hat den Browser blockiert.",
+    "login_wall": "Die Website zeigte eine Anmeldeseite statt der Stellen.",
+    "challenge": "Die Website zeigte eine Browser-Prüfung statt der Seite.",
+    "captcha": "Die Website verlangte einen Menschlichkeitsnachweis (Captcha).",
+    "block_page": "Die Website zeigte eine Sperrseite.",
+    "abandoned": "Der Lauf endete vor Abschluss (CVEnhanced wurde neu gestartet)."
+  },
+  "errorCodeHttp": "Die Website antwortete mit HTTP {{status}}.",
+  "errorCodeUnknown": "Fehlercode {{code}}.",
+  "run": {
+    "now": "Jetzt ausführen",
+    "nowLabel": "Jetzt ausführen: {{name}}",
+    "requested": "Lauf angefordert: startet innerhalb einer Minute.",
+    "disabled": "Aktiviere die Quelle, um sie auszuführen."
+  },
+  "history": {
+    "open": "Laufverlauf",
+    "openLabel": "Laufverlauf: {{name}}",
+    "title": "Läufe von {{name}}",
+    "listLabel": "Läufe",
+    "loading": "Läufe werden geladen…",
+    "loadingMore": "Weitere Läufe laden…",
+    "loadMore": "Mehr laden",
+    "allShown": "Das sind alle Läufe.",
+    "empty": "Diese Quelle hat noch keinen Lauf.",
+    "close": "Schließen"
+  }
+}

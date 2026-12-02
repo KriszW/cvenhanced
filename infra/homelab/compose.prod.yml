@@ -1,0 +1,206 @@
+# CVEnhanced Production Blue/Green stack.
+# Single Compose project (`cvenhanced-prod`) preserves stateful volumes (`pgdata`, `blobs`) across
+# releases:
+#   shared_services: [postgres, gotenberg, proxy, browser]
+#   pre_switch_jobs: [db-bootstrap]
+#   slot_services:   [backend, frontend] -> backend-{blue,green}, frontend-{blue,green}
+#
+# All images are referenced by @sha256 digest via stack.env produced by controlplane.
+# Persistent secrets for shared stateful services come from ${ENV_ROOT}/secrets; per-release config
+# and secrets come from ${RELEASE_DIR} (owned by reader_uid 65532, mode 0440).
+name: cvenhanced-prod
+
+x-hardened: &hardened
+  read_only: true
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  tmpfs: [/tmp]
+  restart: unless-stopped
+
+x-secret: &secret
+  type: bind
+  read_only: true
+  bind: { create_host_path: false }
+
+x-backend: &backend
+  <<: *hardened
+  user: "65532:65532"
+  environment:
+    SERVICE_ENV: ${CVE_SERVICE_ENV:-prod}
+    SECRETS_PROVIDER: files
+    SECRETS_DIR: /run/secrets
+    SERVICE_STORAGE_PATH: /data/blobs
+    SERVICE_BROWSERURL: http://browser:3000
+    SERVICE_USERSECRETSDIR: /run/secrets
+  volumes:
+    # Config overlays mount the rendered config file into /app/config/config.prod.yml, which
+    # overrides the image's committed /app/config/config.yml defaults when SERVICE_ENV=prod.
+    - { <<: *secret, source: "${RELEASE_DIR:?}/config/config.yml", target: /app/config/config.prod.yml }
+    # Mounting the release secrets directory read-only supplies required DB/OIDC secrets and
+    # automatically exposes optional AI keys (ANTHROPIC_API_KEY, OPENAI_API_KEY, GEMINI_API_KEY)
+    # and optional DISCORD_WEBHOOK_URL whenever they are provided in the secrets directory.
+    - { <<: *secret, source: "${RELEASE_DIR:?}/secrets", target: /run/secrets }
+    - blobs:/data/blobs
+  networks: [edge, data, render, scrape]
+  healthcheck:
+    test: ["CMD", "/app/server", "healthcheck"]
+    interval: 5s
+    timeout: 5s
+    start_period: 60s
+    retries: 6
+  stop_grace_period: 300s
+  cpus: 1.0
+  mem_limit: 512m
+
+x-frontend: &frontend
+  <<: *hardened
+  networks: [edge]
+  healthcheck:
+    test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/healthz || exit 1"]
+    interval: 5s
+    timeout: 3s
+    start_period: 10s
+    retries: 6
+  cpus: 0.5
+  mem_limit: 64m
+
+services:
+  # The only published port, reached by Nginx Proxy Manager (TLS termination + HSTS upstream).
+  proxy:
+    <<: *hardened
+    image: ${IMAGE_PROXY:?}
+    user: "65532:65532"
+    ports: ["${CVE_BIND:-0.0.0.0}:${CVE_PORT:-18140}:8080"]
+    volumes:
+      - type: bind
+        source: "${ENV_ROOT:?}/proxy"
+        target: /etc/nginx/cve/site
+        read_only: true
+        bind: { create_host_path: false }
+    environment:
+      NGINX_ENTRYPOINT_QUIET_LOGS: "1"
+      CVE_IDP_ENABLED: ${CVE_IDP_ENABLED:-false}
+      CVE_PUBLIC_HOST: ${CVE_PUBLIC_HOST:-cvenhanced.example.com}
+      CVE_TRUSTED_FORWARDER: ${CVE_TRUSTED_FORWARDER:-}
+    networks: [edge]
+    cpus: 0.5
+    mem_limit: 128m
+
+  # PostgreSQL 18, shared across both slots; pgdata volume keeps production state.
+  postgres:
+    image: ${IMAGE_POSTGRES:?}
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/POSTGRES_PASSWORD
+      POSTGRES_DB: postgres
+    volumes:
+      - { <<: *secret, source: "${ENV_ROOT:?}/secrets/POSTGRES_PASSWORD", target: /run/secrets/POSTGRES_PASSWORD }
+      - pgdata:/var/lib/postgresql
+    networks: [data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -q -U postgres -h 127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      start_period: 30s
+      retries: 10
+    stop_grace_period: 30s
+    cpus: 1.0
+    mem_limit: 512m
+
+  # One-shot pre-switch job: idempotently ensures cvenhanced, app_runtime, app_monitor and DB.
+  db-bootstrap:
+    <<: *hardened
+    image: ${IMAGE_DB_BOOTSTRAP:?}
+    user: "65532:65532"
+    restart: "no"
+    environment:
+      HOME: /tmp
+      PGHOST: postgres
+      PGPORT: "5432"
+    volumes:
+      - { <<: *secret, source: "${RELEASE_DIR:?}/secrets/POSTGRES_PASSWORD", target: /run/secrets/POSTGRES_PASSWORD }
+      - { <<: *secret, source: "${RELEASE_DIR:?}/secrets/DB_OWNER_PASSWORD", target: /run/secrets/DB_OWNER_PASSWORD }
+    networks: [data]
+    cpus: 0.5
+    mem_limit: 128m
+
+  # Shared headless Chromium PDF renderer (internal render network only; never published).
+  gotenberg:
+    image: ${IMAGE_GOTENBERG:?}
+    command:
+      - gotenberg
+      - --gotenberg-hide-banner
+      - --log-std-format=json
+      - --api-timeout=60s
+      - --api-body-limit=20MB
+      - --api-disable-download-from
+      - --webhook-disable
+      - --pdfengines-disable-routes
+      - --chromium-disable-javascript
+      - --chromium-allow-list=^file:///tmp/.*
+      - --chromium-deny-private-ips
+      - --chromium-max-concurrency=2
+      - --chromium-max-queue-size=20
+      - --chromium-start-timeout=30s
+    networks: [render]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:3000/health"]
+      interval: 5s
+      timeout: 5s
+      start_period: 20s
+      retries: 6
+    restart: unless-stopped
+    cpus: 1.0
+    mem_limit: 1024m
+
+  # Shared headless Chromium fetcher sidecar for job-board scraping (scrape network only).
+  browser:
+    <<: *hardened
+    image: ${IMAGE_BROWSER:?}
+    init: true
+    shm_size: 512m
+    environment:
+      BROWSER_PORT: "3000"
+      BROWSER_CONCURRENCY: "2"
+      BROWSER_HOST_DELAY_MS: "3000"
+    networks: [scrape]
+    healthcheck:
+      test: ["CMD", "node", "src/healthcheck.ts"]
+      interval: 5s
+      timeout: 5s
+      start_period: 10s
+      retries: 6
+    cpus: 1.0
+    mem_limit: 1536m
+
+  backend-blue:
+    <<: *backend
+    image: ${IMAGE_BACKEND:?}
+
+  backend-green:
+    <<: *backend
+    image: ${IMAGE_BACKEND:?}
+
+  frontend-blue:
+    <<: *frontend
+    image: ${IMAGE_FRONTEND:?}
+
+  frontend-green:
+    <<: *frontend
+    image: ${IMAGE_FRONTEND:?}
+
+volumes:
+  pgdata: {}
+  blobs: {}
+
+networks:
+  edge: {}
+  data:
+    internal: true
+  render:
+    internal: true
+  scrape: {}

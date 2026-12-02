@@ -1,0 +1,21 @@
+# Production defaults (deployment overlays mount /app/config/config.prod.yml or set SERVICE_* env vars).
+database:
+  host: postgres
+identity:
+  localOwner: false
+  allowedOrigins:
+    - https://cvenhanced.example.com
+login:
+  enabled: true
+  issuerUrl: https://idp.example.com/realms/cvenhanced
+  clientId: cvenhanced-prod
+  redirectUrl: https://cvenhanced.example.com/api/auth/callback
+  postLogoutRedirectUrl: https://cvenhanced.example.com/
+  requiredGroup: cvenhanced-member
+  roleMappings:
+    - group: cvenhanced-member
+      roles: [owner]
+ai:
+  provider: ""
+browserUrl: http://browser:3000
+userSecretsDir: /run/secrets

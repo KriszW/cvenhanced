@@ -1,0 +1,20 @@
+{
+  "nav": {
+    "title": "Névjegy"
+  },
+  "title": "A CVEnhanced névjegye",
+  "backend": "Szerver",
+  "webApp": "Webalkalmazás",
+  "version": "Verzió",
+  "commit": "Commit",
+  "environment": "Környezet",
+  "signIn": "Bejelentkezés",
+  "signInOn": "Bekapcsolva",
+  "signInOff": "Kikapcsolva (egyetlen tulajdonos)",
+  "ownerMode": "Helyi tulajdonos mód",
+  "ai": "MI",
+  "aiConfigured": "Beállítva",
+  "aiConfiguredWith": "Beállítva ({{provider}})",
+  "aiNotConfigured": "Nincs beállítva",
+  "aiHint": "Az MI-funkciókhoz (önéletrajz-importálás, testreszabás, motivációs levél) egy MI-szolgáltató kulcsa kell. Tegyél egy ANTHROPIC_API_KEY, OPENAI_API_KEY vagy GEMINI_API_KEY nevű, csak a kulcsot tartalmazó fájlt a helyi telepítés titkos kulcsainak mappájába, majd indítsd újra a szervert."
+}

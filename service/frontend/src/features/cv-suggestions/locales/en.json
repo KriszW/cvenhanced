@@ -1,0 +1,102 @@
+{
+  "nav": {
+    "title": "Improve CV"
+  },
+  "title": "Improve my CV",
+  "intro": "Checks for common problems, and suggestions from AI for each part of your CV. You decide: accept a suggestion (after editing it, if you like) or dismiss it. Accepted text goes straight into your CV; the version before stays in its history.",
+  "privacy": "The analysis sends your CV to the configured AI provider. The checks work without AI.",
+  "run": "Analyse my CV",
+  "runAgain": "Analyse again",
+  "empty": "No analysis yet. Run one to see what could be better.",
+  "pending": "The AI is reading your CV. The checks are below already.",
+  "analysed": "Analysed version {{revision}} of your CV, {{time}}",
+  "analysedSample": "Analysed the sample CV, {{time}}",
+  "outdated": "Your CV has changed since this analysis. Analyse again for suggestions on the current version.",
+  "ai": {
+    "notConfiguredTitle": "AI suggestions are not set up",
+    "notConfigured": "Without an AI provider you get the checks only.",
+    "openAbout": "How to set up AI",
+    "failedTitle": "The AI suggestions failed",
+    "dropped_one": "{{count}} proposal was removed because it made up a number.",
+    "dropped_other": "{{count}} proposals were removed because they made up numbers."
+  },
+  "checks": {
+    "title": "Checks",
+    "none": "The checks found nothing."
+  },
+  "suggestions": {
+    "title": "Suggestions",
+    "none": "The AI has no suggestions."
+  },
+  "kinds": {
+    "weak_verb": "Weak verb",
+    "missing_metric": "No measure",
+    "too_long": "Too long",
+    "vague": "Vague",
+    "typo": "Spelling",
+    "tense": "Tense",
+    "duplicate": "Repeated",
+    "ats_risk": "ATS risk",
+    "other": "Other"
+  },
+  "codes": {
+    "use_strong_verb": "Start with a strong verb that says what you did.",
+    "add_metric": "Show the result with a number.",
+    "shorten": "Make it shorter.",
+    "be_specific": "Be more specific.",
+    "fix_spelling": "Fix the spelling or grammar.",
+    "fix_tense": "Use one tense.",
+    "remove_duplicate": "This repeats another point.",
+    "ats_wording": "Applicant tracking systems may read this badly.",
+    "improve_wording": "This could be worded better.",
+    "empty_highlights": "This entry has no bullet points or description.",
+    "long_bullet": "This bullet point is very long.",
+    "missing_dates": "This entry has no dates.",
+    "missing_email": "Your CV has no e-mail address.",
+    "missing_phone": "Your CV has no phone number.",
+    "missing_location": "Your CV does not say where you live.",
+    "mixed_date_precision": "Some dates have a day, others only a month: write them alike."
+  },
+  "sections": {
+    "basics": "Personal details",
+    "work": "Experience",
+    "education": "Education",
+    "projects": "Projects",
+    "volunteer": "Volunteering",
+    "awards": "Awards",
+    "publications": "Publications",
+    "custom": "Your own sections",
+    "whole": "The whole CV"
+  },
+  "fields": {
+    "headline": "Headline",
+    "summary": "Summary",
+    "position": "Position",
+    "description": "Description",
+    "area": "Field of study",
+    "email": "E-mail",
+    "phone": "Phone",
+    "location": "Location",
+    "dates": "Dates",
+    "highlights": "Bullet points",
+    "highlight": "Bullet point {{number}}"
+  },
+  "item": {
+    "gone": "An entry no longer in your CV",
+    "now": "Now",
+    "empty": "(empty)",
+    "rationale": "Why: {{text}}",
+    "text": "Your text",
+    "proposalHint": "The suggested text: edit it as you like before accepting.",
+    "noProposal": "Write the new text yourself.",
+    "removes": "Accepting with an empty text removes this bullet point.",
+    "placeholders": "Replace {{placeholders}} with your own facts first.",
+    "accept": "Accept",
+    "dismiss": "Dismiss",
+    "openEditor": "Change it in the editor",
+    "accepted": "Accepted",
+    "dismissed": "Dismissed",
+    "acceptedNotice": "Your CV was updated.",
+    "conflict": "Your CV was changed elsewhere. It has been loaded again; try once more."
+  }
+}

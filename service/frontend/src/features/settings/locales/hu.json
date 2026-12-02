@@ -1,0 +1,87 @@
+{
+  "nav": {
+    "title": "Beállítások"
+  },
+  "title": "Beállítások",
+  "profile": {
+    "title": "Profil",
+    "description": "A neved és a felület nyelve.",
+    "displayName": "Megjelenített név",
+    "displayNameDescription": "Az alkalmazásban látszik; legfeljebb 100 karakter.",
+    "displayNameRequired": "Adj meg egy nevet.",
+    "language": "A felület nyelve",
+    "languages": {
+      "en": "English",
+      "hu": "Magyar",
+      "de": "Deutsch"
+    },
+    "save": "Profil mentése",
+    "saved": "Profil elmentve."
+  },
+  "discovery": {
+    "title": "Állásfelfedező és értesítések",
+    "description": "Keresési profilod, az aktív állásportál-források és a Discord-riasztások beállítása.",
+    "discover": "Felfedezett állások",
+    "searchProfile": "Keresési profil",
+    "sources": "Források",
+    "alerts": "Riasztások és Discord"
+  },
+  "reminders": {
+    "title": "Emlékeztetők",
+    "description": "Az álláshirdetéseidről szóló emlékeztetők az értesítéseid közé érkeznek (a fenti csengő). Máshová semmit nem küldünk.",
+    "enabled": "Kérek emlékeztetőket",
+    "enabledDescription": "Kikapcsolva nem érkezik új emlékeztető; a korábbiak megmaradnak.",
+    "deadline": "Egy álláshirdetés határideje előtt",
+    "deadlineDescription": "Azokhoz az álláshirdetésekhez, amelyeket elmentettél, de még nem jelentkeztél rájuk. Legfeljebb {{max}} lehet.",
+    "onTheDay": "Aznap",
+    "daysBefore_one": "{{count}} nappal előtte",
+    "daysBefore_other": "{{count}} nappal előtte",
+    "followUp": "Emlékeztess, hogy érdeklődjek a jelentkezésem után",
+    "followUpDescription": "Amíg az álláshirdetés jelentkezett állapotban van.",
+    "followUpDays": "Ennyi nappal a jelentkezés után",
+    "followUpRange": "Adj meg egy egész számot {{min}} és {{max}} között.",
+    "timeZone": "Időzóna",
+    "timeZoneDescription": "Az emlékeztetők ebben az időzónában a megfelelő napon érkeznek.",
+    "noTimeZone": "Nincs ilyen időzóna.",
+    "useBrowserZone": "A böngésző időzónájának használata ({{zone}})",
+    "save": "Emlékeztetők mentése",
+    "saved": "Emlékeztetők elmentve."
+  },
+  "extension": {
+    "title": "Böngészőbővítmény",
+    "description": "Párosítsd a CVEnhanced bővítményt ezzel az alkalmazással: add meg neki az alábbi címet és egy személyes hozzáférési tokent.",
+    "address": "A szerver címe",
+    "addressDescription": "Ezt a címet add meg a bővítmény beállításaiban.",
+    "copyAddress": "Cím másolása",
+    "addressCopied": "Cím másolva"
+  },
+  "tokens": {
+    "title": "Személyes hozzáférési tokenek",
+    "description": "Minden token egy böngészőbővítménynek engedi meg, hogy a nevedben eljárjon. Vond vissza azt a tokent, amelyet már nem használsz.",
+    "list": "A tokenjeid",
+    "empty": "Még nincs token.",
+    "name": "Token neve",
+    "namePlaceholder": "Chrome a laptopomon",
+    "nameDescription": "Hol használod, hogy később felismerd.",
+    "nameRequired": "Adj meg egy nevet.",
+    "create": "Token létrehozása",
+    "prefix": "Kezdete: {{prefix}}",
+    "created": "Létrehozva: {{date}}",
+    "lastUsed": "Utoljára használva: {{date}}",
+    "neverUsed": "Még nem használták",
+    "active": "Aktív",
+    "revoked": "Visszavonva: {{date}}",
+    "revoke": "Visszavonás",
+    "revokeLabel": "Visszavonás: „{{name}}”",
+    "revokeTitle": "Visszavonod ezt a tokent?",
+    "revokeBody": "A(z) „{{name}}” token azonnal megszűnik működni. Az ezt használó bővítményt új tokennel kell újra párosítani.",
+    "revokeConfirm": "Token visszavonása",
+    "revokeDone": "Token visszavonva.",
+    "createdTitle": "Az új tokened",
+    "createdWarning": "Másold ki most a tokent. Csak ez egyszer látható, később soha nem jeleníthető meg újra.",
+    "createdTokenLabel": "Token ehhez: „{{name}}”",
+    "copyToken": "Token másolása",
+    "tokenCopied": "Token másolva",
+    "done": "Kimásoltam"
+  }
+}

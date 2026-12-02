@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CVEnhanced: main CV editor and application profile (mockup)</title>
+<style>
+  /* Static mockup of the main CV editor and the application profile (D-21: saved for review, not
+     awaited). Colours mirror service/frontend/src/theme.ts (brand teal, dark scheme by default); the
+     CV page on the right is the backend's rendered HTML (internal/platform/cvdoc), shown here by hand. */
+  :root {
+    --brand-1: #c9f2ea; --brand-4: #3cc5ad; --brand-8: #067363;
+    --body: #242424; --surface: #2e2e2e; --border: #424242; --text: #c9c9c9; --dimmed: #b8b8b8;
+    --yellow-bg: #3a3215; --yellow: #ffd43b;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px; background: #121212; color: #e9e9e9; }
+  h1.page { font-size: 22px; margin: 0 0 4px; }
+  p.note { margin: 0 0 24px; color: #a0a0a0; max-width: 980px; }
+  .frames { display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; }
+  .frame-label { font-size: 13px; color: #a0a0a0; margin: 0 0 8px; }
+  .frame { border: 1px solid #555; border-radius: 12px; overflow: hidden; background: var(--body); color: var(--text); font-size: 14px; }
+  .desktop { width: 1280px; height: 860px; display: grid; grid-template-rows: 56px auto 1fr; }
+  .phone { width: 390px; height: 844px; display: grid; grid-template-rows: 56px auto auto 1fr; }
+  .bar { display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid var(--border); font-weight: 700; color: #f0f0f0; }
+  .toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+  .title { font-size: 24px; font-weight: 650; color: #f0f0f0; margin-right: auto; }
+  .status { font-size: 13px; display: inline-flex; gap: 6px; align-items: center; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand-4); display: inline-block; }
+  .btn { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600; }
+  .btn.primary { background: var(--brand-8); border-color: var(--brand-8); color: #fff; }
+  .banner { margin: 12px 16px 0; padding: 10px 12px; border-radius: 8px; background: var(--yellow-bg); color: var(--yellow); font-size: 13px; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+  .split { display: grid; grid-template-columns: 1fr 520px; min-height: 0; }
+  .editor { padding: 16px; overflow: hidden; border-right: 1px solid var(--border); }
+  .preview { padding: 16px; overflow: hidden; background: #1b1b1b; }
+  .section { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; }
+  .section-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; font-weight: 650; color: #f0f0f0; }
+  .section-head .grow { flex: 1; }
+  .chev { font-size: 12px; color: var(--dimmed); }
+  .mini { width: 26px; height: 26px; border: 1px solid var(--border); border-radius: 6px; display: inline-grid; place-items: center; font-size: 12px; }
+  .section-body { padding: 0 12px 12px; }
+  .item { border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-top: 8px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .field { flex: 1 1 180px; margin-top: 6px; }
+  .label { font-size: 13px; font-weight: 500; margin-bottom: 2px; display: block; }
+  .input { height: 32px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); padding: 0 10px; display: flex; align-items: center; font-size: 13px; color: #ddd; }
+  .bullet { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
+  .bullet .input { flex: 1; }
+  .swatches { display: flex; gap: 6px; }
+  .sw { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; }
+  .sw.on { border-color: #fff; }
+  .tabs { display: flex; border-bottom: 1px solid var(--border); }
+  .tab { flex: 1; text-align: center; padding: 10px; font-weight: 600; }
+  .tab.on { color: var(--brand-1); box-shadow: inset 0 -2px var(--brand-4); }
+  .paper { background: #fff; color: #1f2328; width: 100%; aspect-ratio: 210 / 297; border-radius: 2px; padding: 26px 28px; font-family: Georgia, serif; font-size: 9px; box-shadow: 0 1px 6px #0006; }
+  .paper h2 { margin: 0; font-size: 20px; color: #0b6e66; }
+  .paper .h { color: #0b6e66; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-bottom: 1px solid #0b6e66; margin: 10px 0 4px; font-size: 9px; }
+  .paper .line { height: 5px; background: #d0d7de; border-radius: 2px; margin: 4px 0; }
+  .drawer { position: absolute; }
+  .note2 { font-size: 12px; color: var(--dimmed); margin-top: 6px; }
+  .profile { width: 760px; padding: 16px; }
+  .group { border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 10px; }
+  .group h3 { margin: 0 0 2px; font-size: 16px; color: #f0f0f0; }
+  .money { display: flex; gap: 6px; }
+</style>
+</head>
+<body>
+<h1 class="page">Main CV editor and application profile</h1>
+<p class="note">Desktop: the form on the left, the live preview (the saved CV's HTML in a sandboxed frame) on the right;
+phone: the same as two tabs. Every change saves itself after a short pause (status next to the title: saved, saving,
+not saved: fix the marked fields, or "changed elsewhere" with a reload button). Template, accent, page size and CV
+language sit in the "Layout" section; downloads and the history drawer in the toolbar. While the CV is still the
+sample, a banner says so and offers "Start empty".</p>
+
+<div class="frames">
+<div>
+<p class="frame-label">Desktop 1280 × 860: /cv</p>
+<div class="frame desktop">
+  <div class="bar">CVEnhanced <span class="btn">☾</span></div>
+  <div>
+    <div class="toolbar">
+      <span class="title">Main CV</span>
+      <span class="status"><span class="dot"></span>All changes saved</span>
+      <span class="btn">History</span>
+      <span class="btn">PDF preview</span>
+      <span class="btn primary">Download PDF</span>
+      <span class="btn">Download DOCX</span>
+    </div>
+    <div class="banner"><span>This is a made-up sample CV, so the editor never starts empty. Replace it with your own: it saves as you type.</span><span class="btn">Start empty</span></div>
+  </div>
+  <div class="split">
+    <div class="editor">
+      <div class="section"><div class="section-head"><span class="chev">▾</span><span class="grow">Layout</span></div>
+        <div class="section-body">
+          <div class="row">
+            <div class="field"><span class="label">Template</span><div class="input">ATS-classic (one column)</div></div>
+            <div class="field"><span class="label">Accent</span><div class="swatches"><i class="sw" style="background:#3b4a5c"></i><i class="sw" style="background:#1f5fae"></i><i class="sw on" style="background:#0b6e66"></i><i class="sw" style="background:#2f6b2f"></i><i class="sw" style="background:#8a1f3d"></i><i class="sw" style="background:#6b3478"></i></div></div>
+            <div class="field"><span class="label">Page size</span><div class="input">A4</div></div>
+            <div class="field"><span class="label">CV language</span><div class="input">English</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="section"><div class="section-head"><span class="chev">▸</span><span class="grow">Personal details and photo</span></div></div>
+      <div class="section"><div class="section-head"><span class="chev">▸</span><span class="grow">Summary</span><span class="mini">↑</span><span class="mini">↓</span><span class="mini">👁</span></div></div>
+      <div class="section"><div class="section-head"><span class="chev">▾</span><span class="grow">Experience (3)</span><span class="mini">↑</span><span class="mini">↓</span><span class="mini">👁</span></div>
+        <div class="section-body">
+          <div class="item">
+            <div class="row"><div class="field"><span class="label">Position</span><div class="input">Senior Backend Engineer</div></div><div class="field"><span class="label">Company</span><div class="input">Example Payments Ltd.</div></div></div>
+            <div class="row"><div class="field"><span class="label">From</span><div class="input">Mar 2021 ▾</div></div><div class="field"><span class="label">To (empty: now)</span><div class="input">—</div></div></div>
+            <span class="label" style="margin-top:8px">Highlights</span>
+            <div class="bullet"><div class="input">Led the move of the card payment API …</div><span class="mini">↑</span><span class="mini">↓</span><span class="mini">✕</span></div>
+            <div class="bullet"><div class="input">Introduced contract-first APIs …</div><span class="mini">↑</span><span class="mini">↓</span><span class="mini">✕</span></div>
+            <div class="row" style="margin-top:8px"><span class="btn">+ Highlight</span><span class="btn">Move up</span><span class="btn">Move down</span><span class="btn">Remove</span></div>
+          </div>
+          <div class="row" style="margin-top:8px"><span class="btn">+ Add experience</span></div>
+        </div>
+      </div>
+      <div class="section"><div class="section-head"><span class="chev">▸</span><span class="grow">Education (1)</span><span class="mini">↑</span><span class="mini">↓</span><span class="mini">👁</span></div></div>
+      <div class="section"><div class="section-head"><span class="chev">▸</span><span class="grow">Skills (3)</span><span class="mini">↑</span><span class="mini">↓</span><span class="mini">👁</span></div></div>
+    </div>
+    <div class="preview">
+      <div class="paper">
+        <h2>Jordan Sample</h2>
+        <div>Senior Backend Engineer</div>
+        <div style="color:#57606a">jordan.sample@example.com | +36 1 555 0123 | Budapest, Hungary</div>
+        <div class="h">Summary</div><div class="line"></div><div class="line" style="width:70%"></div>
+        <div class="h">Experience</div><div class="line"></div><div class="line"></div><div class="line" style="width:60%"></div><div class="line"></div><div class="line" style="width:80%"></div>
+        <div class="h">Skills</div><div class="line"></div><div class="line" style="width:50%"></div>
+        <div class="h">Education</div><div class="line"></div>
+      </div>
+      <p class="note2">The preview is the saved CV: it refreshes after each save. "PDF preview" opens the printed PDF in a dialog.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<div>
+<p class="frame-label">Phone 390 × 844: /cv</p>
+<div class="frame phone">
+  <div class="bar">CVEnhanced <span class="btn">≡</span></div>
+  <div class="toolbar"><span class="title" style="font-size:20px">Main CV</span><span class="status"><span class="dot"></span>Saved</span><span class="btn primary">PDF</span><span class="btn">DOCX</span><span class="btn">History</span></div>
+  <div class="tabs"><span class="tab on">Edit</span><span class="tab">Preview</span></div>
+  <div class="editor" style="border:0">
+    <div class="section"><div class="section-head"><span class="chev">▸</span><span class="grow">Layout</span></div></div>
+    <div class="section"><div class="section-head"><span class="chev">▾</span><span class="grow">Personal details and photo</span></div>
+      <div class="section-body">
+        <div class="field"><span class="label">Full name *</span><div class="input">Jordan Sample</div></div>
+        <div class="field"><span class="label">Headline</span><div class="input">Senior Backend Engineer</div></div>
+        <div class="field"><span class="label">Photo (JPEG, PNG or WebP, up to 2 MB)</span><div class="row"><span class="btn">Upload photo</span><span class="btn">Remove</span></div></div>
+      </div>
+    </div>
+    <div class="section"><div class="section-head"><span class="chev">▸</span><span class="grow">Experience (3)</span></div></div>
+  </div>
+</div>
+</div>
+
+<div>
+<p class="frame-label">Desktop: /profile (application profile, D-18)</p>
+<div class="frame profile">
+  <div class="title" style="margin-bottom:4px">Application profile</div>
+  <p class="note2" style="margin:0 0 12px">The browser extension fills application forms from this page and your main CV. It never submits a form.</p>
+  <div class="group"><h3>Contact and address</h3><div class="row"><div class="field"><span class="label">Given name</span><div class="input">Jordan</div></div><div class="field"><span class="label">Family name</span><div class="input">Sample</div></div></div></div>
+  <div class="group"><h3>Links</h3><div class="row"><div class="field"><span class="label">LinkedIn</span><div class="input">https://…</div></div><div class="field"><span class="label">GitHub</span><div class="input">https://…</div></div></div></div>
+  <div class="group"><h3>Salary expectation</h3><div class="money"><div class="input" style="width:110px">HUF ▾</div><div class="input" style="flex:1">24 000 000</div><div class="input" style="width:110px">per year ▾</div></div><p class="note2">Stored as whole fillér/cents; shown in your language's number format.</p></div>
+  <div class="group"><h3>Availability, relocation and remote work</h3><div class="row"><div class="field"><span class="label">Notice period (days)</span><div class="input">30</div></div><div class="field"><span class="label">Remote preference</span><div class="input">Hybrid ▾</div></div></div></div>
+  <div class="row"><span class="btn primary">Save profile</span></div>
+</div>
+</div>
+</div>
+</body>
+</html>

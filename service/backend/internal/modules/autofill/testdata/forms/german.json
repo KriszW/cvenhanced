@@ -1,0 +1,28 @@
+{
+  "page_url": "https://jobs.example.de/stellen/senior-go-entwickler/bewerben",
+  "page_title": "Bewerbung: Senior Go Entwickler (m/w/d)",
+  "language": "de",
+  "fields": [
+    {"key": "d01", "label": "Anrede", "name": "anrede", "type": "select", "required": true,
+      "options": [{"value": "", "label": "Bitte wählen"}, {"value": "herr", "label": "Herr"}, {"value": "frau", "label": "Frau"}, {"value": "divers", "label": "Divers"}]},
+    {"key": "d02", "label": "Vorname", "name": "vorname", "type": "text", "required": true},
+    {"key": "d03", "label": "Nachname", "name": "nachname", "type": "text", "required": true},
+    {"key": "d04", "label": "E-Mail", "name": "email", "type": "email", "required": true},
+    {"key": "d05", "label": "Telefon", "name": "telefon", "type": "tel", "required": false},
+    {"key": "d06", "label": "Straße und Hausnummer", "name": "strasse", "type": "text", "required": false},
+    {"key": "d07", "label": "PLZ", "name": "plz", "type": "text", "required": false},
+    {"key": "d08", "label": "Ort", "name": "ort", "type": "text", "required": false},
+    {"key": "d09", "label": "Land", "name": "land", "type": "select", "required": false,
+      "options": [{"value": "DE", "label": "Deutschland"}, {"value": "AT", "label": "Österreich"}, {"value": "HU", "label": "Ungarn"}]},
+    {"key": "d10", "label": "Geburtsdatum", "name": "geburtsdatum", "type": "date", "required": false},
+    {"key": "d11", "label": "Familienstand", "name": "familienstand", "type": "text", "required": false},
+    {"key": "d12", "label": "Gehaltsvorstellung (Jahresbrutto)", "name": "gehalt", "type": "text", "required": false},
+    {"key": "d13", "label": "Frühestmöglicher Eintrittstermin", "name": "eintritt", "type": "text", "required": false, "placeholder": "TT.MM.JJJJ"},
+    {"key": "d14", "label": "Kündigungsfrist", "name": "kuendigungsfrist", "type": "select", "required": false,
+      "options": [{"value": "0", "label": "keine"}, {"value": "1", "label": "1 Monat"}, {"value": "3", "label": "3 Monate"}]},
+    {"key": "d15", "label": "Lebenslauf", "name": "lebenslauf", "type": "file", "required": true},
+    {"key": "d16", "label": "Anschreiben", "name": "anschreiben", "type": "file", "required": false},
+    {"key": "d17", "label": "Führerschein Klasse B vorhanden", "name": "fuehrerschein", "type": "checkbox", "required": false},
+    {"key": "d18", "label": "Ich habe die Datenschutzerklärung gelesen und akzeptiere sie", "name": "datenschutz", "type": "checkbox", "required": true}
+  ]
+}

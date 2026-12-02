@@ -1,0 +1,95 @@
+{
+ "data": {
+  "jobsSearchform": {
+   "page": 3
+  },
+  "jobsSearchList": {
+   "jobsListHeader": {
+    "count": "33"
+   },
+   "activeJobsCount": 3,
+   "loadMoreJobsButton": {
+    "active": false,
+    "number": 3,
+    "next": false,
+    "showLoadingDots": false
+   },
+   "activeItems": {
+    "items": [
+     {
+      "jobsItem": {
+       "id": "7894279",
+       "link": "https://www.karriere.at/jobs/7894279",
+       "title": "Senior Developer .NET & Angular (m/f/x)",
+       "company": {
+        "name": "ADMIRAL Technologies"
+       },
+       "locations": [
+        {
+         "name": "Wien"
+        },
+        {
+         "name": "Gumpoldskirchen"
+        }
+       ],
+       "isHomeOffice": true,
+       "employmentTypes": "Vollzeit",
+       "salary": "ab 65.000 € jährlich",
+       "date": "vor 7 Tagen veröffentlicht",
+       "pushedJob": false,
+       "isActive": true
+      }
+     },
+     {
+      "jobsItem": {
+       "id": "7900255",
+       "link": "https://www.karriere.at/jobs/7900255",
+       "title": "Senior Embedded Software Developer (m/w/d) Smart Energy Systems",
+       "company": {
+        "name": "Michael Page International Austria GmbH"
+       },
+       "locations": [
+        {
+         "name": "Wien"
+        }
+       ],
+       "isHomeOffice": true,
+       "employmentTypes": "Vollzeit",
+       "salary": "63.000 € – 84.000 € jährlich",
+       "date": "13.11.2026",
+       "pushedJob": false,
+       "isActive": true
+      }
+     },
+     {
+      "jobsItem": {
+       "id": "7913183",
+       "link": "https://www.karriere.at/jobs/7913183",
+       "title": "Senior PHP / Symfony Developer mit Frontend Schwerpunkt",
+       "company": {
+        "name": "HEROLD Business Data GmbH"
+       },
+       "locations": [
+        {
+         "name": "Wien"
+        }
+       ],
+       "isHomeOffice": true,
+       "employmentTypes": "Vollzeit",
+       "salary": "ab 3.500 € monatlich",
+       "date": "20.11.2026",
+       "pushedJob": false,
+       "isActive": true
+      }
+     }
+    ]
+   },
+   "inactiveItems": {
+    "items": []
+   },
+   "jobsEmptyResult": {
+    "visible": false
+   }
+  }
+ }
+}

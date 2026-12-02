@@ -1,0 +1,319 @@
+# The cvenhanced stack on one machine (D-20, D-22; general rules §7). Run it with scripts/stack.ps1
+# (Windows) or scripts/stack.sh (Git Bash, Linux), which pass the project name, the port and the
+# secrets folder; infra/homelab/README.md has every command.
+#
+#   proxy         the only published port (127.0.0.1:${CVE_PORT}): /api/* to backend, /idp/* to the
+#                 built-in OIDC IdP, the rest to frontend; security headers
+#   frontend      the web app (static files behind nginx), port 8080 inside
+#   idp           lightweight OpenID Connect 1.0 Identity Provider, port 8081 inside (optional: use
+#                 compose.external-idp.yml to connect Keycloak/Authentik instead)
+#   backend       the Go service, port 8080 inside; migrates as the database owner on startup
+#   postgres      PostgreSQL 18, never published, data in the named volume `pgdata`
+#   db-bootstrap  one-shot and idempotent: roles and database before the backend/idp start
+#   gotenberg     HTML to PDF (headless Chromium) for the backend only, never published
+#   browser       Playwright headless Chromium fetcher for the backend only, never published
+#
+# Networks: edge (proxy, frontend, idp, backend), data (postgres, db-bootstrap, backend, idp),
+# render (backend, gotenberg), scrape (backend, browser). The proxy reaches neither the database,
+# Gotenberg nor the browser fetcher; data and render are internal.
+#
+# Variables (set by the stack scripts; no defaults for the secrets folder):
+#   CVE_PORT          host port of the proxy, bound to 127.0.0.1 (default 8480)
+#   CVE_SECRETS_DIR   folder with one file per secret key, absolute, forward slashes
+#   CVE_VERSION, CVE_COMMIT  version and commit of the backend and frontend images (from git)
+#   CVE_BACKEND_USER  the backend's user (default the image's nonroot 65532; stack.sh on Linux sets it)
+# Images are pinned to exact versions; the built ones are named <project>-<service>.
+
+services:
+  proxy:
+    build:
+      context: proxy
+    ports:
+      # Local-owner mode trusts requests without an Origin header: never bind to all interfaces.
+      - "127.0.0.1:${CVE_PORT:-8480}:8080"
+    networks:
+      - edge
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      NGINX_ENTRYPOINT_QUIET_LOGS: "1"
+      CVE_IDP_ENABLED: ${CVE_IDP_ENABLED:-true}
+      CVE_PUBLIC_HOST: ${CVE_PUBLIC_HOST:-}
+      CVE_TRUSTED_FORWARDER: ${CVE_TRUSTED_FORWARDER:-}
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ../../service/frontend
+      args:
+        # Shown on the About page.
+        VERSION: ${CVE_VERSION:-dev}
+        COMMIT: ${CVE_COMMIT:-unknown}
+    networks:
+      - edge
+    # nginx-unprivileged writes only its pid and temp files, all below /tmp.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      NGINX_ENTRYPOINT_QUIET_LOGS: "1"
+    healthcheck:
+      # The frontend image's contract: the app on 8080 with /healthz answering 200 (busybox wget, as
+      # in the nginx alpine images).
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/healthz || exit 1"]
+      interval: 5s
+      timeout: 3s
+      start_period: 10s
+      retries: 6
+    restart: unless-stopped
+
+  idp:
+    build:
+      context: ../../service/idp
+      args:
+        VERSION: ${CVE_VERSION:-dev}
+        COMMIT: ${CVE_COMMIT:-unknown}
+    environment:
+      SECRETS_PROVIDER: files
+      SECRETS_DIR: /run/secrets
+      IDP_PORT: "8081"
+      IDP_BASE_PATH: /idp
+      IDP_ISSUER_URL: ${CVE_OIDC_ISSUER_URL:-http://localhost:${CVE_PORT:-8480}/idp}
+      IDP_CLIENT_ID: ${CVE_OIDC_CLIENT_ID:-cvenhanced}
+      IDP_REDIRECT_URIS: ${CVE_OIDC_REDIRECT_URIS:-http://localhost:${CVE_PORT:-8480}/api/auth/callback,http://127.0.0.1:${CVE_PORT:-8480}/api/auth/callback}
+      IDP_POST_LOGOUT_REDIRECT_URIS: ${CVE_OIDC_POST_LOGOUT_REDIRECT_URIS:-http://localhost:${CVE_PORT:-8480}/,http://127.0.0.1:${CVE_PORT:-8480}/}
+      IDP_DATABASE_HOST: postgres
+      IDP_DATABASE_PORT: "5432"
+      IDP_DATABASE_NAME: cvenhanced
+      IDP_DATABASE_USER: cvenhanced
+    user: ${CVE_BACKEND_USER:-65532:65532}
+    volumes:
+      - type: bind
+        source: ${CVE_SECRETS_DIR:?CVE_SECRETS_DIR is not set - run the stack through scripts/stack.ps1 or scripts/stack.sh}
+        target: /run/secrets
+        read_only: true
+    networks:
+      - edge
+      - data
+    depends_on:
+      db-bootstrap:
+        condition: service_completed_successfully
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "/app/idp", "healthcheck"]
+      interval: 5s
+      timeout: 5s
+      start_period: 30s
+      retries: 6
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ../../service/backend
+      args:
+        VERSION: ${CVE_VERSION:-dev}
+        COMMIT: ${CVE_COMMIT:-unknown}
+    environment:
+      SERVICE_ENV: local
+      SECRETS_PROVIDER: files
+      SECRETS_DIR: /run/secrets
+      SERVICE_DATABASE_HOST: postgres
+      SERVICE_IDENTITY_LOCALOWNER: ${CVE_LOCAL_OWNER:-false}
+      SERVICE_IDENTITY_ALLOWEDORIGINS: ${CVE_ALLOWED_ORIGINS:-http://localhost:${CVE_PORT:-8480},http://127.0.0.1:${CVE_PORT:-8480}}
+      SERVICE_LOGIN_ENABLED: ${CVE_LOGIN_ENABLED:-true}
+      SERVICE_LOGIN_ISSUERURL: ${CVE_OIDC_ISSUER_URL:-http://localhost:${CVE_PORT:-8480}/idp}
+      SERVICE_LOGIN_BACKCHANNELURL: ${CVE_OIDC_BACKCHANNEL_URL:-http://idp:8081/idp}
+      SERVICE_LOGIN_CLIENTID: ${CVE_OIDC_CLIENT_ID:-cvenhanced}
+      SERVICE_LOGIN_REDIRECTURL: ${CVE_OIDC_REDIRECT_URL:-http://localhost:${CVE_PORT:-8480}/api/auth/callback}
+      SERVICE_LOGIN_POSTLOGOUTREDIRECTURL: ${CVE_OIDC_POST_LOGOUT_REDIRECT_URL:-http://localhost:${CVE_PORT:-8480}/}
+      SERVICE_LOGIN_REQUIREDGROUP: ${CVE_OIDC_REQUIRED_GROUP:-cvenhanced-member}
+      # Config key render.gotenbergUrl, read by internal/platform/cvdoc.
+      SERVICE_RENDER_GOTENBERGURL: http://gotenberg:3000
+      # Browser sidecar and mounted user secrets (optional DISCORD_WEBHOOK_URL).
+      SERVICE_BROWSERURL: http://browser:3000
+      SERVICE_USERSECRETSDIR: /run/secrets
+    # The image's nonroot user. On Linux scripts/stack.sh runs it as the owner of the secrets folder
+    # (mode 700) instead, so that it can open the files; Docker Desktop needs no such thing.
+    user: ${CVE_BACKEND_USER:-65532:65532}
+    volumes:
+      # The whole folder, read-only: DB_OWNER_PASSWORD, and the optional keys (OPENAI_API_KEY,
+      # ANTHROPIC_API_KEY, GEMINI_API_KEY, JWT_PUBLIC_KEY) as soon as the user adds their files.
+      - type: bind
+        source: ${CVE_SECRETS_DIR:?CVE_SECRETS_DIR is not set - run the stack through scripts/stack.ps1 or scripts/stack.sh}
+        target: /run/secrets
+        read_only: true
+      # Uploaded files (CV photos): the blob store at storage.path, /data/blobs in the image.
+      - blobs:/data/blobs
+    networks:
+      # edge is the backend's way out: the AI providers (api.openai.com, api.anthropic.com,
+      # generativelanguage.googleapis.com, HTTPS) and HTTP job boards are reached through it.
+      # data and render are internal; scrape connects backend and the browser sidecar.
+      - edge
+      - data
+      - render
+      - scrape
+    depends_on:
+      db-bootstrap:
+        condition: service_completed_successfully
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      # /readyz: database reachable and migrations applied (the image has no shell or curl).
+      test: ["CMD", "/app/server", "healthcheck"]
+      interval: 5s
+      timeout: 5s
+      start_period: 60s
+      retries: 6
+    # Docker waits this long for the backend to stop before killing it. It must stay longer than the
+    # backend's own stop timeout (shutdown.timeout, 120 s), within which requests in flight finish
+    # (an AI call) or are cancelled and the background jobs give their claimed work back.
+    stop_grace_period: 300s
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:18.7-alpine3.23
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/POSTGRES_PASSWORD
+    secrets:
+      - source: postgres_password
+        target: POSTGRES_PASSWORD
+    volumes:
+      # PostgreSQL 18 images keep the cluster in a versioned folder below /var/lib/postgresql.
+      - pgdata:/var/lib/postgresql
+    networks:
+      - data
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      # Over TCP: the first-start server listens on its socket only, so this waits for the real one.
+      test: ["CMD-SHELL", "pg_isready -q -U postgres -h 127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      start_period: 30s
+      retries: 10
+    stop_grace_period: 30s
+    restart: unless-stopped
+
+  db-bootstrap:
+    build:
+      context: db-bootstrap
+    secrets:
+      - source: postgres_password
+        target: POSTGRES_PASSWORD
+      - source: db_owner_password
+        target: DB_OWNER_PASSWORD
+    networks:
+      - data
+    depends_on:
+      postgres:
+        condition: service_healthy
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: "no"
+
+  gotenberg:
+    image: gotenberg/gotenberg:8.40.0-chromium
+    # The Chromium-only image: no LibreOffice in it at all. Every flag below is in this version's
+    # `gotenberg --help`.
+    command:
+      - gotenberg
+      - --gotenberg-hide-banner
+      - --log-std-format=json
+      - --api-timeout=60s
+      - --api-body-limit=20MB
+      # Nothing is fetched from URLs a request names, and nothing is called back.
+      - --api-disable-download-from
+      - --webhook-disable
+      # The backend uses only the HTML route; merging, splitting and the other PDF routes are off.
+      - --pdfengines-disable-routes
+      # Chromium renders only the files of the request itself (Gotenberg writes them below /tmp),
+      # with JavaScript off: no remote URL, no other local file, no script.
+      - --chromium-disable-javascript
+      - --chromium-allow-list=^file:///tmp/.*
+      - --chromium-deny-private-ips
+      - --chromium-max-concurrency=2
+      - --chromium-max-queue-size=20
+      - --chromium-start-timeout=30s
+    networks:
+      - render
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:3000/health"]
+      interval: 5s
+      timeout: 5s
+      start_period: 20s
+      retries: 6
+    restart: unless-stopped
+
+  browser:
+    build:
+      context: ../../service/browser
+      target: runtime
+    init: true
+    shm_size: 512m
+    mem_limit: 1536m
+    environment:
+      BROWSER_PORT: "3000"
+      BROWSER_CONCURRENCY: "2"
+      BROWSER_HOST_DELAY_MS: "3000"
+    networks:
+      - scrape
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "node", "src/healthcheck.ts"]
+      interval: 5s
+      timeout: 5s
+      start_period: 10s
+      retries: 6
+    restart: unless-stopped
+
+networks:
+  edge: {}
+  data:
+    internal: true
+  render:
+    internal: true
+  scrape: {}
+
+volumes:
+  pgdata: {}
+  # The backend's uploaded files (CV photos); `reset` deletes it with the database.
+  blobs: {}
+
+secrets:
+  postgres_password:
+    file: ${CVE_SECRETS_DIR:?CVE_SECRETS_DIR is not set - run the stack through scripts/stack.ps1 or scripts/stack.sh}/POSTGRES_PASSWORD
+  db_owner_password:
+    file: ${CVE_SECRETS_DIR:?CVE_SECRETS_DIR is not set - run the stack through scripts/stack.ps1 or scripts/stack.sh}/DB_OWNER_PASSWORD

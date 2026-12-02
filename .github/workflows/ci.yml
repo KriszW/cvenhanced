@@ -1,0 +1,168 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  structure:
+    name: Structure & Anti-Leak Gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check structure, general rules, theme sync, and public safety
+        run: |
+          ./scripts/check-structure.sh
+          node --test scripts/check-theme-sync.test.mjs
+
+  backend:
+    name: Backend (Go + OpenAPI + Integration)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint OpenAPI contract
+        run: ./service/backend/scripts/lint-spec.sh
+      - name: Lint Go backend
+        run: ./service/backend/scripts/lint.sh
+      - name: Run unit and integration tests (-race)
+        run: ./service/backend/scripts/test.sh
+
+  idp:
+    name: Built-in OIDC IdP
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint IdP Go service
+        run: ./service/idp/scripts/lint.sh
+      - name: Run IdP unit and Postgres integration tests (-race)
+        run: ./service/idp/scripts/test.sh
+
+  frontend:
+    name: Frontend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: service/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: service/frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run check:api
+      - run: npm run build
+
+  browser:
+    name: Browser Sidecar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build test image (with Chromium) and run typecheck + tests
+        run: |
+          docker build --target test -t cvenhanced-browser:gh-test service/browser
+          docker run --rm --init --ipc=host cvenhanced-browser:gh-test
+
+  extension:
+    name: Browser Extension
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: extension
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: extension/package-lock.json
+      - run: npm ci
+      - run: npm run check:api
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  infra:
+    name: Infra Validate & OIDC E2E
+    needs: [structure, backend, idp, frontend, browser]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Compose configurations
+        env:
+          CVE_PORT: "18480"
+          CVE_SECRETS_DIR: /nonexistent
+          DB_OWNER_PASSWORD: ci-validate-password
+          OIDC_CLIENT_SECRET: ci-validate-secret
+          SESSION_SIGNING_KEY: ci-validate-key
+          SERVICE_AI_FIXTURESDIR: /app/ai-fixtures
+          SERVICE_LOGIN_ISSUERURL: https://idp.example.com/realms/cvenhanced
+          SERVICE_LOGIN_CLIENTID: cvenhanced
+          SERVICE_LOGIN_REDIRECTURL: https://cvenhanced.example.com/api/auth/callback
+          SERVICE_LOGIN_POSTLOGOUTREDIRECTURL: https://cvenhanced.example.com/
+          SERVICE_IDENTITY_ALLOWEDORIGINS: https://cvenhanced.example.com
+          ENV_ROOT: /tmp/cve-env
+          RELEASE_DIR: /tmp/cve-rel
+          IMAGE_POSTGRES: postgres:18.7-alpine3.23@sha256:339a86bf416979bb4d3d2e30a1f9e096e7302564faff4151b804cf53463059d5
+          IMAGE_GOTENBERG: gotenberg/gotenberg:8.40.0-chromium@sha256:a03fb9f9a7db6e1ff9b798137f3d9f60601ded73fe626b10fa72c920360b0efd
+          IMAGE_PROXY: cvenhanced-proxy:validate
+          IMAGE_DB_BOOTSTRAP: cvenhanced-db-bootstrap:validate
+          IMAGE_BROWSER: cvenhanced-browser:validate
+          IMAGE_BACKEND_BLUE: cvenhanced-backend:validate
+          IMAGE_BACKEND_GREEN: cvenhanced-backend:validate
+          IMAGE_FRONTEND_BLUE: cvenhanced-frontend:validate
+          IMAGE_FRONTEND_GREEN: cvenhanced-frontend:validate
+          IMAGE_BACKEND: cvenhanced-backend:validate
+          IMAGE_FRONTEND: cvenhanced-frontend:validate
+          IMAGE_IDP: cvenhanced-idp:validate
+        run: |
+          docker compose -f infra/homelab/compose.yml -f infra/homelab/compose.ci.yml config --quiet
+          docker compose -f infra/homelab/compose.yml -f infra/homelab/compose.ci.yml -f infra/homelab/compose.external-idp.yml config --quiet
+          docker compose -f infra/homelab/compose.yml -f infra/homelab/compose.ci.yml -f infra/homelab/compose.local-owner.yml config --quiet
+          docker compose -f infra/homelab/compose.prod.yml config --quiet
+      - name: Lint shell scripts with shellcheck
+        run: |
+          git ls-files -z -- '*.sh' \
+            | docker run --rm -i -v "$PWD:/w" -w /w alpine:3.24 sh -lc \
+              'apk add --no-cache shellcheck >/dev/null && xargs -0 shellcheck -x'
+      - name: Validate proxy nginx configuration
+        run: |
+          docker build -t cvenhanced-proxy:ci-check infra/homelab/proxy
+          docker run --rm --entrypoint sh cvenhanced-proxy:ci-check -lc \
+            'export CVE_PUBLIC_HOST=localhost CVE_TRUSTED_FORWARDER= CVE_IDP_ENABLED=true; /docker-entrypoint.d/40-cve-proxy-env.sh && nginx -t'
+      - name: Run Playwright OIDC E2E stack
+        env:
+          BACKEND_IMAGE: cvenhanced-backend:gh-ci-${{ github.run_id }}
+          FRONTEND_IMAGE: cvenhanced-frontend:gh-ci-${{ github.run_id }}
+          IDP_IMAGE: cvenhanced-idp:gh-ci-${{ github.run_id }}
+          COMPOSE_PROJECT_NAME: cve-gh-oidc-${{ github.run_id }}
+          COMPOSE_FILE: service/frontend/e2e/compose.idp.yml
+          E2E_PORT: ""
+        run: |
+          cleanup() {
+            docker compose --profile run down -v >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+          docker build --build-arg VERSION="$GITHUB_SHA" --build-arg COMMIT="$GITHUB_SHA" -t "$BACKEND_IMAGE" service/backend
+          docker build --build-arg VERSION="$GITHUB_SHA" --build-arg COMMIT="$GITHUB_SHA" -t "$IDP_IMAGE" service/idp
+          docker build --build-arg VERSION="$GITHUB_SHA" --build-arg COMMIT="$GITHUB_SHA" -t "$FRONTEND_IMAGE" service/frontend
+          E2E_SESSION_SIGNING_KEY=$(openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 2>/dev/null)
+          export E2E_SESSION_SIGNING_KEY
+          docker compose up -d --build --wait --wait-timeout 180
+          docker compose --profile run run --rm --build e2e

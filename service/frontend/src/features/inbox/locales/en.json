@@ -1,0 +1,43 @@
+{
+  "nav": {
+    "title": "Inbox"
+  },
+  "title": "Inbox",
+  "intro": "Reminders about your job listings: deadlines coming up and applications to follow up.",
+  "bell": {
+    "label": "Inbox",
+    "unread_one": "Inbox: {{count}} unread notification",
+    "unread_other": "Inbox: {{count}} unread notifications",
+    "overflow": "99+"
+  },
+  "filter": {
+    "label": "Show notifications",
+    "all": "All",
+    "unread": "Unread"
+  },
+  "list": {
+    "label": "Notifications",
+    "empty": "No notifications yet. Reminders about deadlines and follow-ups come here.",
+    "emptyUnread": "Nothing unread.",
+    "unread": "Unread"
+  },
+  "markRead": "Mark as read",
+  "markReadLabel": "Mark as read: {{text}}",
+  "markAllRead": "Mark all as read",
+  "allRead": "All notifications are read.",
+  "settingsHint": "When reminders come is set in Settings.",
+  "openSettings": "Reminder settings",
+  "text": {
+    "listing": "{{title}} at {{company}}",
+    "untitled": "an untitled listing",
+    "deadline": {
+      "today": "The application deadline for {{listing}} is today.",
+      "tomorrow": "The application deadline for {{listing}} is tomorrow, {{date}}.",
+      "soon_one": "The application deadline for {{listing}} is in {{count}} day, {{date}}.",
+      "soon_other": "The application deadline for {{listing}} is in {{count}} days, {{date}}."
+    },
+    "followUp_one": "You applied for {{listing}} {{count}} day ago. Time to follow up?",
+    "followUp_other": "You applied for {{listing}} {{count}} days ago. Time to follow up?",
+    "unknown": "You have a new notification."
+  }
+}

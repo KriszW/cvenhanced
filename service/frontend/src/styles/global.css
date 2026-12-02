@@ -1,0 +1,164 @@
+/* CVEnhanced editorial atelier styles: surface craft, 3-size body typography discipline,
+   architectural hairline borders, and reduced-motion hygiene across every workspace page. */
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--mantine-color-body);
+  color: var(--mantine-color-text);
+  font-size: var(--cve-text-body);
+  line-height: 1.55;
+}
+
+::selection {
+  background-color: var(--cve-brand-tint-strong);
+  color: var(--mantine-color-text);
+}
+
+/* Editorial page titles (exempt from the 3-size body scale) and disciplined section headings. */
+h1.mantine-Title-root {
+  font-family: var(--cve-font-display);
+  font-size: clamp(1.9rem, 2.6vw, 2.45rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.14;
+}
+
+h2.mantine-Title-root {
+  font-size: var(--cve-text-h2);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.28;
+}
+
+h3.mantine-Title-root,
+h4.mantine-Title-root {
+  font-size: var(--cve-text-body);
+  font-weight: 650;
+  letter-spacing: -0.008em;
+  line-height: 1.35;
+}
+
+/* Tabular figures on metrics, scores, dates and tables without introducing a 3rd font family. */
+.mantine-Table-table,
+.mantine-Badge-root,
+.mantine-Indicator-indicator,
+time {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp hairline surfaces across Cards, Papers, Accordions, Modals and Tables. */
+.mantine-Card-root[data-with-border],
+.mantine-Paper-root[data-with-border] {
+  background-color: var(--cve-surface);
+  border-color: var(--cve-border);
+  box-shadow: var(--cve-shadow-sm);
+}
+
+.mantine-Accordion-item {
+  border-color: var(--cve-border);
+  background-color: var(--cve-surface);
+}
+
+.mantine-Accordion-control {
+  transition: background-color 160ms var(--cve-ease-out);
+}
+
+.mantine-Accordion-control:hover {
+  background-color: var(--cve-surface-hover);
+}
+
+.mantine-Tabs-list::before {
+  border-color: var(--cve-border);
+}
+
+.mantine-Tabs-tab {
+  font-weight: 500;
+  font-size: var(--cve-text-sm);
+  transition: color 160ms var(--cve-ease-out), border-color 160ms var(--cve-ease-out),
+    background-color 160ms var(--cve-ease-out);
+}
+
+.mantine-SegmentedControl-root {
+  background-color: var(--cve-surface-subtle);
+  border: 1px solid var(--cve-border);
+}
+
+.mantine-Input-input {
+  background-color: var(--cve-surface);
+  border-color: var(--cve-border);
+  transition: border-color 160ms var(--cve-ease-out), background-color 160ms var(--cve-ease-out);
+}
+
+.mantine-Input-input:focus,
+.mantine-Input-input:focus-within {
+  border-color: var(--cve-brand-ink);
+}
+
+.mantine-Button-root {
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  transition: background-color 160ms var(--cve-ease-out), border-color 160ms var(--cve-ease-out),
+    color 160ms var(--cve-ease-out), transform 160ms var(--cve-ease-out);
+}
+
+.mantine-Button-root:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.mantine-ActionIcon-root {
+  transition: background-color 160ms var(--cve-ease-out), border-color 160ms var(--cve-ease-out),
+    color 160ms var(--cve-ease-out);
+}
+
+.mantine-Table-th {
+  font-weight: 600;
+  font-size: var(--cve-text-sm);
+  color: var(--mantine-color-dimmed);
+}
+
+.mantine-Table-tr {
+  border-color: var(--cve-border);
+}
+
+.mantine-Modal-content,
+.mantine-Drawer-content {
+  background-color: var(--cve-surface);
+  border: 1px solid var(--cve-border);
+}
+
+.mantine-Alert-root[data-variant='light'] {
+  border: 1px solid var(--cve-border);
+}
+
+[data-mantine-color-scheme='dark'] .mantine-Checkbox-label[data-disabled],
+[data-mantine-color-scheme='dark'] .mantine-Radio-label[data-disabled],
+[data-mantine-color-scheme='dark'] .mantine-Switch-label[data-disabled] {
+  color: var(--mantine-color-dark-2);
+}
+
+/* Interactive workspace list rows (listings, tailorings, notifications). */
+.cve-list-row {
+  transition: border-color 180ms var(--cve-ease-out), background-color 180ms var(--cve-ease-out),
+    transform 180ms var(--cve-ease-out);
+}
+
+.cve-list-row:hover {
+  border-color: var(--cve-border-strong);
+  background-color: var(--cve-surface-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

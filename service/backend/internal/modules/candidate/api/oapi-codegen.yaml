@@ -1,0 +1,11 @@
+# oapi-codegen settings for the candidate module: types and the strict chi server of the operations
+# tagged `candidate` in service/api/openapi.yaml. Regenerate with `go generate ./...`.
+package: api
+output: api.gen.go
+generate:
+  chi-server: true
+  strict-server: true
+  models: true
+output-options:
+  include-tags:
+    - candidate

@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Synthetic test page for the autofill browser tests: an application form meant to be embedded in another site's career page (served from a second origin and shown in an iframe by embed-host.html). All content is fictional. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Application form</title>
+  </head>
+  <body>
+    <form action="/apply/submitted.html" method="get">
+      <h2>Apply for Site Reliability Engineer</h2>
+      <p><label for="fn">First Name *</label> <input id="fn" name="first_name" type="text" required /></p>
+      <p><label for="ln">Last Name *</label> <input id="ln" name="last_name" type="text" required /></p>
+      <p><label for="em">Email *</label> <input id="em" name="email" type="email" required /></p>
+      <p><label for="cv">Resume/CV *</label> <input id="cv" name="resume" type="file" accept=".pdf" required /></p>
+      <p>
+        <label for="gender">Gender</label>
+        <select id="gender" name="gender">
+          <option value="">Please select</option>
+          <option value="m">Male</option>
+          <option value="f">Female</option>
+          <option value="x">Decline To Self Identify</option>
+        </select>
+      </p>
+      <button type="submit">Submit Application</button>
+    </form>
+    <script src="watch.js"></script>
+  </body>
+</html>

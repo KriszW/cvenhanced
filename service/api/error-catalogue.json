@@ -1,0 +1,717 @@
+{
+  "$comment": "Generated from service/backend/internal/platform/apierrors by `go generate ./...`; do not edit.",
+  "ranges": [
+    {
+      "from": 1000,
+      "to": 1999,
+      "area": "platform",
+      "note": "Generic outcomes are 1000 + the HTTP status; 1001-1099 are specific platform errors."
+    },
+    {
+      "from": 1100,
+      "to": 1199,
+      "area": "ai",
+      "note": "internal/platform/ai: the AI gateway and its providers."
+    },
+    {
+      "from": 1200,
+      "to": 1299,
+      "area": "cvdoc",
+      "note": "internal/platform/cvdoc: CV rendering (HTML, PDF through the renderer, DOCX)."
+    },
+    {
+      "from": 2000,
+      "to": 2999,
+      "area": "identity",
+      "note": "The owner, personal access tokens, local-owner mode."
+    },
+    {
+      "from": 3000,
+      "to": 3999,
+      "area": "candidate",
+      "note": "Main CV, application profile, CV import, improvement suggestions."
+    },
+    {
+      "from": 4000,
+      "to": 4999,
+      "area": "jobs",
+      "note": "Job listings, application tracker."
+    },
+    {
+      "from": 5000,
+      "to": 5999,
+      "area": "tailoring",
+      "note": "Tailored CVs, match analysis, cover letters, exports."
+    },
+    {
+      "from": 6000,
+      "to": 6999,
+      "area": "autofill",
+      "note": "Form-fill planning, answer library."
+    },
+    {
+      "from": 7000,
+      "to": 7999,
+      "area": "inbox",
+      "note": "The in-app inbox: the routes over the shared base's notifications (D-31)."
+    },
+    {
+      "from": 8000,
+      "to": 8999,
+      "area": "listings",
+      "note": "Discovered job board postings, scraped sources, search profile, and CV term suggestions."
+    },
+    {
+      "from": 9000,
+      "to": 9999,
+      "area": "alerts",
+      "note": "Job alert filters, matched listing inbox, and Discord webhook delivery."
+    }
+  ],
+  "errors": [
+    {
+      "status_code": 1001,
+      "status_name": "VALIDATION_FAILED",
+      "http_status": 400,
+      "area": "platform",
+      "message": "The request does not match the API"
+    },
+    {
+      "status_code": 1002,
+      "status_name": "LOGIN_REQUIRED",
+      "http_status": 401,
+      "area": "platform",
+      "message": "Sign-in is required"
+    },
+    {
+      "status_code": 1003,
+      "status_name": "INVALID_AUTHORIZATION_HEADER",
+      "http_status": 401,
+      "area": "platform",
+      "message": "The Authorization header is not 'Bearer <token>'"
+    },
+    {
+      "status_code": 1004,
+      "status_name": "INVALID_TOKEN",
+      "http_status": 401,
+      "area": "platform",
+      "message": "The bearer token is not valid"
+    },
+    {
+      "status_code": 1005,
+      "status_name": "SESSION_ENDED",
+      "http_status": 401,
+      "area": "platform",
+      "message": "The session has ended"
+    },
+    {
+      "status_code": 1006,
+      "status_name": "SESSION_CHECK_UNAVAILABLE",
+      "http_status": 503,
+      "area": "platform",
+      "message": "The session could not be checked, try again later"
+    },
+    {
+      "status_code": 1007,
+      "status_name": "PERMISSION_MISSING",
+      "http_status": 403,
+      "area": "platform",
+      "message": "A permission is missing"
+    },
+    {
+      "status_code": 1008,
+      "status_name": "FEATURE_DISABLED",
+      "http_status": 404,
+      "area": "platform",
+      "message": "The feature is switched off"
+    },
+    {
+      "status_code": 1009,
+      "status_name": "LIMIT_REACHED",
+      "http_status": 409,
+      "area": "platform",
+      "message": "A limit is reached"
+    },
+    {
+      "status_code": 1101,
+      "status_name": "AI_NOT_CONFIGURED",
+      "http_status": 503,
+      "area": "ai",
+      "message": "No AI provider is configured: add an API key and restart"
+    },
+    {
+      "status_code": 1102,
+      "status_name": "AI_PROVIDER_FAILED",
+      "http_status": 502,
+      "area": "ai",
+      "message": "The AI provider failed to answer, try again later"
+    },
+    {
+      "status_code": 1103,
+      "status_name": "AI_RATE_LIMITED",
+      "http_status": 503,
+      "area": "ai",
+      "message": "The AI provider is rate limiting or overloaded, try again later"
+    },
+    {
+      "status_code": 1104,
+      "status_name": "AI_TIMEOUT",
+      "http_status": 504,
+      "area": "ai",
+      "message": "The AI provider did not answer in time"
+    },
+    {
+      "status_code": 1105,
+      "status_name": "AI_OUTPUT_INVALID",
+      "http_status": 502,
+      "area": "ai",
+      "message": "The AI answer did not have the expected shape"
+    },
+    {
+      "status_code": 1106,
+      "status_name": "AI_INPUT_TOO_LARGE",
+      "http_status": 413,
+      "area": "ai",
+      "message": "The text is too long for the AI provider"
+    },
+    {
+      "status_code": 1107,
+      "status_name": "AI_KEY_REJECTED",
+      "http_status": 502,
+      "area": "ai",
+      "message": "The AI provider refused the configured API key"
+    },
+    {
+      "status_code": 1108,
+      "status_name": "AI_QUOTA_EXHAUSTED",
+      "http_status": 502,
+      "area": "ai",
+      "message": "The AI provider account has no quota or credit left"
+    },
+    {
+      "status_code": 1109,
+      "status_name": "AI_REFUSED",
+      "http_status": 422,
+      "area": "ai",
+      "message": "The AI provider declined to answer this input"
+    },
+    {
+      "status_code": 1201,
+      "status_name": "RENDER_UNAVAILABLE",
+      "http_status": 503,
+      "area": "cvdoc",
+      "message": "The PDF renderer cannot be reached, try again later"
+    },
+    {
+      "status_code": 1202,
+      "status_name": "RENDER_FAILED",
+      "http_status": 502,
+      "area": "cvdoc",
+      "message": "The PDF renderer failed to render the CV"
+    },
+    {
+      "status_code": 1203,
+      "status_name": "RENDER_TIMEOUT",
+      "http_status": 504,
+      "area": "cvdoc",
+      "message": "The PDF renderer did not answer in time"
+    },
+    {
+      "status_code": 1400,
+      "status_name": "BAD_REQUEST",
+      "http_status": 400,
+      "area": "platform",
+      "message": "Bad request"
+    },
+    {
+      "status_code": 1401,
+      "status_name": "UNAUTHORIZED",
+      "http_status": 401,
+      "area": "platform",
+      "message": "Unauthorized"
+    },
+    {
+      "status_code": 1403,
+      "status_name": "FORBIDDEN",
+      "http_status": 403,
+      "area": "platform",
+      "message": "Forbidden"
+    },
+    {
+      "status_code": 1404,
+      "status_name": "NOT_FOUND",
+      "http_status": 404,
+      "area": "platform",
+      "message": "Not found"
+    },
+    {
+      "status_code": 1405,
+      "status_name": "METHOD_NOT_ALLOWED",
+      "http_status": 405,
+      "area": "platform",
+      "message": "Method not allowed"
+    },
+    {
+      "status_code": 1409,
+      "status_name": "CONFLICT",
+      "http_status": 409,
+      "area": "platform",
+      "message": "Conflict"
+    },
+    {
+      "status_code": 1410,
+      "status_name": "GONE",
+      "http_status": 410,
+      "area": "platform",
+      "message": "Gone"
+    },
+    {
+      "status_code": 1413,
+      "status_name": "PAYLOAD_TOO_LARGE",
+      "http_status": 413,
+      "area": "platform",
+      "message": "Request body too large"
+    },
+    {
+      "status_code": 1429,
+      "status_name": "TOO_MANY_REQUESTS",
+      "http_status": 429,
+      "area": "platform",
+      "message": "Too many requests"
+    },
+    {
+      "status_code": 1500,
+      "status_name": "INTERNAL",
+      "http_status": 500,
+      "area": "platform",
+      "message": "Internal server error"
+    },
+    {
+      "status_code": 1501,
+      "status_name": "NOT_IMPLEMENTED",
+      "http_status": 501,
+      "area": "platform",
+      "message": "Not implemented"
+    },
+    {
+      "status_code": 1503,
+      "status_name": "UNAVAILABLE",
+      "http_status": 503,
+      "area": "platform",
+      "message": "The service is unavailable, try again later"
+    },
+    {
+      "status_code": 2001,
+      "status_name": "ORIGIN_NOT_ALLOWED",
+      "http_status": 403,
+      "area": "identity",
+      "message": "Requests from this origin may not change data"
+    },
+    {
+      "status_code": 2002,
+      "status_name": "ACCESS_TOKEN_INVALID",
+      "http_status": 401,
+      "area": "identity",
+      "message": "The personal access token is not valid"
+    },
+    {
+      "status_code": 2003,
+      "status_name": "TOKEN_NOT_FOUND",
+      "http_status": 404,
+      "area": "identity",
+      "message": "No such personal access token"
+    },
+    {
+      "status_code": 3001,
+      "status_name": "CV_REVISION_CONFLICT",
+      "http_status": 409,
+      "area": "candidate",
+      "message": "The CV was changed since it was loaded"
+    },
+    {
+      "status_code": 3002,
+      "status_name": "CV_REVISION_NOT_FOUND",
+      "http_status": 404,
+      "area": "candidate",
+      "message": "No such revision of the CV"
+    },
+    {
+      "status_code": 3003,
+      "status_name": "CV_PHOTO_NOT_FOUND",
+      "http_status": 404,
+      "area": "candidate",
+      "message": "The CV has no photo"
+    },
+    {
+      "status_code": 3004,
+      "status_name": "CV_PHOTO_UNSUPPORTED",
+      "http_status": 415,
+      "area": "candidate",
+      "message": "The photo must be a JPEG, PNG or WebP image"
+    },
+    {
+      "status_code": 3005,
+      "status_name": "CV_PHOTO_TOO_LARGE",
+      "http_status": 413,
+      "area": "candidate",
+      "message": "The photo is too large"
+    },
+    {
+      "status_code": 3006,
+      "status_name": "CV_PHOTO_INVALID",
+      "http_status": 400,
+      "area": "candidate",
+      "message": "The photo could not be read as an image"
+    },
+    {
+      "status_code": 3007,
+      "status_name": "CV_IMPORT_UNSUPPORTED",
+      "http_status": 415,
+      "area": "candidate",
+      "message": "The file must be a PDF, a DOCX or a JSON Resume"
+    },
+    {
+      "status_code": 3008,
+      "status_name": "CV_IMPORT_TOO_LARGE",
+      "http_status": 413,
+      "area": "candidate",
+      "message": "The CV file is larger than 10 MB"
+    },
+    {
+      "status_code": 3009,
+      "status_name": "CV_IMPORT_UNREADABLE",
+      "http_status": 422,
+      "area": "candidate",
+      "message": "The CV file could not be read"
+    },
+    {
+      "status_code": 3010,
+      "status_name": "CV_IMPORT_NO_TEXT",
+      "http_status": 422,
+      "area": "candidate",
+      "message": "The file has no text to import"
+    },
+    {
+      "status_code": 3011,
+      "status_name": "CV_IMPORT_NOT_FOUND",
+      "http_status": 404,
+      "area": "candidate",
+      "message": "No such CV import"
+    },
+    {
+      "status_code": 3012,
+      "status_name": "CV_IMPORT_NOT_READY",
+      "http_status": 409,
+      "area": "candidate",
+      "message": "The import is not ready to be applied"
+    },
+    {
+      "status_code": 3013,
+      "status_name": "CV_IMPORT_CLOSED",
+      "http_status": 409,
+      "area": "candidate",
+      "message": "The import was applied or discarded already"
+    },
+    {
+      "status_code": 3014,
+      "status_name": "CV_SUGGESTIONS_NOT_FOUND",
+      "http_status": 404,
+      "area": "candidate",
+      "message": "No such improvement suggestion"
+    },
+    {
+      "status_code": 3015,
+      "status_name": "CV_SUGGESTION_CLOSED",
+      "http_status": 409,
+      "area": "candidate",
+      "message": "The suggestion was accepted or dismissed already"
+    },
+    {
+      "status_code": 3016,
+      "status_name": "CV_SUGGESTION_OUTDATED",
+      "http_status": 409,
+      "area": "candidate",
+      "message": "The CV no longer has the text this suggestion is about"
+    },
+    {
+      "status_code": 3017,
+      "status_name": "CV_SUGGESTION_PLACEHOLDER",
+      "http_status": 422,
+      "area": "candidate",
+      "message": "Fill in the placeholders of the proposal first"
+    },
+    {
+      "status_code": 3018,
+      "status_name": "CV_SUGGESTION_NOT_APPLICABLE",
+      "http_status": 422,
+      "area": "candidate",
+      "message": "The suggestion has no single text field to write"
+    },
+    {
+      "status_code": 3019,
+      "status_name": "CV_IMPORT_PROFILE_EMPTY",
+      "http_status": 422,
+      "area": "candidate",
+      "message": "The profile capture has nothing to import"
+    },
+    {
+      "status_code": 4001,
+      "status_name": "LISTING_NOT_FOUND",
+      "http_status": 404,
+      "area": "jobs",
+      "message": "No such job listing"
+    },
+    {
+      "status_code": 4002,
+      "status_name": "LISTING_ARCHIVED",
+      "http_status": 409,
+      "area": "jobs",
+      "message": "The listing is archived: restore it to change its status"
+    },
+    {
+      "status_code": 4003,
+      "status_name": "LISTING_ALREADY_SAVED",
+      "http_status": 409,
+      "area": "jobs",
+      "message": "A listing with this address is already saved"
+    },
+    {
+      "status_code": 4004,
+      "status_name": "LISTING_TEXT_TOO_LONG",
+      "http_status": 413,
+      "area": "jobs",
+      "message": "The listing text is longer than 60 000 characters"
+    },
+    {
+      "status_code": 4005,
+      "status_name": "LISTING_TEXT_MISSING",
+      "http_status": 422,
+      "area": "jobs",
+      "message": "The listing has no description to extract from"
+    },
+    {
+      "status_code": 5001,
+      "status_name": "TAILORING_NOT_FOUND",
+      "http_status": 404,
+      "area": "tailoring",
+      "message": "No such tailored CV"
+    },
+    {
+      "status_code": 5002,
+      "status_name": "TAILORING_NOT_READY",
+      "http_status": 409,
+      "area": "tailoring",
+      "message": "The tailored CV is not ready yet"
+    },
+    {
+      "status_code": 5003,
+      "status_name": "TAILORING_REVISION_CONFLICT",
+      "http_status": 409,
+      "area": "tailoring",
+      "message": "The tailored CV was changed since it was loaded"
+    },
+    {
+      "status_code": 5004,
+      "status_name": "TAILORING_MAIN_CV_MISSING",
+      "http_status": 422,
+      "area": "tailoring",
+      "message": "Save the main CV before tailoring it"
+    },
+    {
+      "status_code": 5005,
+      "status_name": "TAILORING_NOT_FAILED",
+      "http_status": 409,
+      "area": "tailoring",
+      "message": "Only a failed tailoring can be run again"
+    },
+    {
+      "status_code": 5006,
+      "status_name": "COVER_LETTER_NOT_READY",
+      "http_status": 409,
+      "area": "tailoring",
+      "message": "The cover letter is not ready yet"
+    },
+    {
+      "status_code": 5007,
+      "status_name": "COVER_LETTER_IN_PROGRESS",
+      "http_status": 409,
+      "area": "tailoring",
+      "message": "A cover letter is being written already"
+    },
+    {
+      "status_code": 5008,
+      "status_name": "COVER_LETTER_REVISION_CONFLICT",
+      "http_status": 409,
+      "area": "tailoring",
+      "message": "The cover letter was changed since it was loaded"
+    },
+    {
+      "status_code": 5009,
+      "status_name": "COVER_LETTER_NOTHING_TRUTHFUL",
+      "http_status": 422,
+      "area": "tailoring",
+      "message": "The honesty check kept nothing of the cover letter"
+    },
+    {
+      "status_code": 5010,
+      "status_name": "INTERVIEW_PREP_NOT_FOUND",
+      "http_status": 404,
+      "area": "tailoring",
+      "message": "No such interview preparation"
+    },
+    {
+      "status_code": 5011,
+      "status_name": "INTERVIEW_PREP_IN_PROGRESS",
+      "http_status": 409,
+      "area": "tailoring",
+      "message": "An interview preparation is being written already"
+    },
+    {
+      "status_code": 5012,
+      "status_name": "INTERVIEW_PREP_NOT_READY",
+      "http_status": 409,
+      "area": "tailoring",
+      "message": "The interview preparation is not ready yet"
+    },
+    {
+      "status_code": 5013,
+      "status_name": "INTERVIEW_PREP_QUESTION_NOT_FOUND",
+      "http_status": 404,
+      "area": "tailoring",
+      "message": "No such interview question"
+    },
+    {
+      "status_code": 5014,
+      "status_name": "INTERVIEW_PREP_NOTHING_TRUTHFUL",
+      "http_status": 422,
+      "area": "tailoring",
+      "message": "The honesty check kept no interview question"
+    },
+    {
+      "status_code": 6001,
+      "status_name": "AUTOFILL_ANSWER_NOT_FOUND",
+      "http_status": 404,
+      "area": "autofill",
+      "message": "No such saved answer"
+    },
+    {
+      "status_code": 6002,
+      "status_name": "AUTOFILL_ANSWER_EXISTS",
+      "http_status": 409,
+      "area": "autofill",
+      "message": "An answer to this question is saved already"
+    },
+    {
+      "status_code": 6003,
+      "status_name": "AUTOFILL_SENSITIVE_QUESTION",
+      "http_status": 422,
+      "area": "autofill",
+      "message": "Sensitive questions are never filled, so their answers are not saved"
+    },
+    {
+      "status_code": 6004,
+      "status_name": "AUTOFILL_FILE_NOT_FOUND",
+      "http_status": 404,
+      "area": "autofill",
+      "message": "There is no CV file to attach"
+    },
+    {
+      "status_code": 7001,
+      "status_name": "NOTIFICATION_NOT_FOUND",
+      "http_status": 404,
+      "area": "inbox",
+      "message": "No such notification"
+    },
+    {
+      "status_code": 8001,
+      "status_name": "DISCOVER_LISTING_NOT_FOUND",
+      "http_status": 404,
+      "area": "listings",
+      "message": "No such discovered listing"
+    },
+    {
+      "status_code": 8002,
+      "status_name": "SOURCE_NOT_FOUND",
+      "http_status": 404,
+      "area": "listings",
+      "message": "No such source"
+    },
+    {
+      "status_code": 8003,
+      "status_name": "SOURCE_INTERVAL_TOO_SHORT",
+      "http_status": 400,
+      "area": "listings",
+      "message": "The interval is shorter than the source allows"
+    },
+    {
+      "status_code": 8004,
+      "status_name": "SOURCE_DISABLED",
+      "http_status": 409,
+      "area": "listings",
+      "message": "The source is disabled"
+    },
+    {
+      "status_code": 8005,
+      "status_name": "DISCOVER_CV_UNSUPPORTED_TYPE",
+      "http_status": 415,
+      "area": "listings",
+      "message": "The CV file must be a PDF, DOCX or plain text file"
+    },
+    {
+      "status_code": 8006,
+      "status_name": "DISCOVER_CV_TOO_LARGE",
+      "http_status": 413,
+      "area": "listings",
+      "message": "The CV file is larger than 5 MB"
+    },
+    {
+      "status_code": 8007,
+      "status_name": "DISCOVER_CV_UNREADABLE",
+      "http_status": 422,
+      "area": "listings",
+      "message": "The CV file could not be read"
+    },
+    {
+      "status_code": 8008,
+      "status_name": "DISCOVER_CV_NO_TEXT",
+      "http_status": 422,
+      "area": "listings",
+      "message": "The CV file has no text to read"
+    },
+    {
+      "status_code": 8009,
+      "status_name": "DISCOVER_MAIN_CV_MISSING",
+      "http_status": 422,
+      "area": "listings",
+      "message": "Save the main CV before suggesting search terms from it"
+    },
+    {
+      "status_code": 9001,
+      "status_name": "ALERT_AREA_CITY_UNKNOWN",
+      "http_status": 400,
+      "area": "alerts",
+      "message": "The city is not in the gazetteer for that country"
+    },
+    {
+      "status_code": 9002,
+      "status_name": "ALERT_COUNTRY_UNKNOWN",
+      "http_status": 400,
+      "area": "alerts",
+      "message": "The country code is not known"
+    },
+    {
+      "status_code": 9003,
+      "status_name": "ALERT_TIME_ZONE_UNKNOWN",
+      "http_status": 400,
+      "area": "alerts",
+      "message": "The time zone name is not known"
+    },
+    {
+      "status_code": 9004,
+      "status_name": "ALERT_LANGUAGE_UNKNOWN",
+      "http_status": 400,
+      "area": "alerts",
+      "message": "The spoken language code is not known"
+    }
+  ]
+}

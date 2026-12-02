@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CVEnhanced: CV import and improvement suggestions (mockup)</title>
+<style>
+  /* Static mockup of the cv-import and cv-suggestions features (D-21: saved for review, not
+     awaited). Colours mirror service/frontend/src/theme.ts (brand teal, accent orange, dark scheme
+     by default); in the app every colour comes from the theme and every text from the message
+     files. All people and companies are fictional (D-24). */
+  :root {
+    --brand-1: #c9f2ea; --brand-4: #3cc5ad; --brand-8: #067363;
+    --accent-1: #ffe8cc; --accent-4: #fdb766;
+    --body: #242424; --surface: #2e2e2e; --border: #424242; --text: #c9c9c9; --dimmed: #b8b8b8;
+    --red: #ff8787; --gray: #a6a7ab;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px; background: #121212; color: #e9e9e9; }
+  h1.page { font-size: 22px; margin: 0 0 4px; }
+  p.note { margin: 0 0 24px; color: #a0a0a0; max-width: 960px; }
+  .frames { display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 40px; }
+  .frame { border: 1px solid #555; border-radius: 12px; overflow: hidden; background: var(--body); color: var(--text); }
+  .frame-label { font-size: 13px; color: #a0a0a0; margin: 0 0 8px; }
+  .desktop { width: 1180px; min-height: 640px; display: grid; grid-template-rows: 56px 1fr; grid-template-columns: 240px 1fr; }
+  .phone { width: 390px; min-height: 844px; display: grid; grid-template-rows: 56px 1fr; }
+  .bar { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid var(--border); font-weight: 700; color: #f0f0f0; }
+  .menu { border-right: 1px solid var(--border); padding: 12px; font-size: 14px; }
+  .cat { font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 0 10px; margin: 8px 0 4px; }
+  .navlink { padding: 8px 10px; border-radius: 8px; }
+  .navlink.active { background: #12342f; color: var(--brand-1); }
+  .content { padding: 16px; }
+  .title { font-size: 28px; font-weight: 650; margin: 0 0 4px; color: #f0f0f0; }
+  .sub { font-size: 14px; color: var(--dimmed); margin: 0 0 12px; }
+  .small { font-size: 12px; color: var(--dimmed); }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 8px; background: var(--brand-8); color: #fff; font-weight: 600; font-size: 14px; }
+  .btn.default { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+  .btn.small { height: 28px; font-size: 12px; padding: 0 10px; }
+  .btn.off { opacity: .45; }
+  .input { border: 1px solid var(--border); border-radius: 8px; min-height: 36px; padding: 8px 12px; background: var(--surface); font-size: 14px; color: var(--text); }
+  .label { font-size: 14px; font-weight: 500; margin: 0 0 4px; color: #f0f0f0; }
+  .paper { border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+  .paper h2 { margin: 0 0 8px; font-size: 18px; color: #f0f0f0; }
+  .paper h3 { margin: 12px 0 6px; font-size: 14px; color: #f0f0f0; }
+  .badge { font-size: 11px; font-weight: 700; text-transform: uppercase; border-radius: 999px; padding: 2px 8px; display: inline-block; white-space: nowrap; }
+  .b-ready { background: #12342f; color: var(--brand-1); }
+  .b-pending { background: #1b2a3d; color: #a5d8ff; }
+  .b-applied { background: #0f3a33; color: #96f2d7; }
+  .b-drop { background: #3b1d1d; color: var(--red); }
+  .b-check { background: #3a2a14; color: var(--accent-1); }
+  .b-dup { background: #373a40; color: var(--gray); }
+  .flag { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0; font-size: 14px; }
+  .flag .where { font-size: 12px; color: var(--dimmed); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .entry { margin: 8px 0; font-size: 14px; }
+  .entry .t { font-weight: 600; color: #f0f0f0; }
+  .entry ul { margin: 2px 0 0 18px; padding: 0; }
+  .radio { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0; font-size: 14px; }
+  .dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--border); flex-shrink: 0; margin-top: 2px; }
+  .dot.on { border: 5px solid var(--brand-4); }
+  .tabs { display: flex; border-bottom: 1px solid var(--border); margin: 12px 0; font-size: 14px; }
+  .tabs span { flex: 1; text-align: center; padding: 8px 12px; }
+  .tabs .on { border-bottom: 2px solid var(--brand-4); color: #f0f0f0; font-weight: 600; }
+  blockquote { margin: 6px 0; padding: 6px 10px; border-left: 3px solid var(--brand-4); background: #272727; font-size: 14px; }
+  .alert { border-radius: 8px; padding: 10px 12px; font-size: 14px; background: #3a2a14; color: var(--accent-1); margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<h1 class="page">CV import and improvement suggestions</h1>
+<p class="note">Import CV (upload, reading, review side by side with the notes, replace or merge) and Improve my CV
+(checks without AI, AI suggestions with an editable proposal whose placeholders must be filled). Desktop 1280 px
+and phone 390 px, dark scheme; the light scheme uses the same layout.</p>
+
+<div class="frames">
+  <div>
+    <p class="frame-label">Desktop: the review of a PDF import</p>
+    <div class="frame desktop">
+      <div class="bar"><span>CVEnhanced</span><span class="small">☾</span></div>
+      <nav class="menu">
+        <div class="cat">Workspace</div>
+        <div class="navlink">Home</div>
+        <div class="navlink">Main CV</div>
+        <div class="navlink active">Import CV</div>
+        <div class="navlink">Improve CV</div>
+        <div class="navlink">Job listings</div>
+        <div class="cat">Account</div>
+        <div class="navlink">Profile</div>
+        <div class="navlink">Settings</div>
+      </nav>
+      <main class="content">
+        <div class="small">← All imports</div>
+        <div class="row"><div class="title">Review the import</div><span class="badge b-ready">Ready to review</span></div>
+        <div class="sub">Jordan Sample CV.pdf · PDF · 40 kB<br><span class="small">2 pages, 412 words read</span></div>
+        <div class="paper">
+          <h2>Notes on the import</h2>
+          <div class="small">The AI may not invent anything: what your file does not contain was left out. Check the rest.</div>
+          <div class="flag"><span class="badge b-drop">Left out</span><div>An employer, school or organisation your file does not name<div class="where">In Experience · “Invented Holdings Ltd.”</div></div></div>
+          <div class="flag"><span class="badge b-check">Check</span><div>The month of this date is not in your file: check it<div class="where">In Experience · “2016-01”</div></div></div>
+        </div>
+        <div class="paper">
+          <h2>How to apply it</h2>
+          <div class="radio"><span class="dot on"></span><div><b>Add what is new</b><div class="small">Only entries your CV does not have yet are added, and empty personal details are filled in. Nothing you have changes.</div></div></div>
+          <div class="radio"><span class="dot"></span><div><b>Replace my CV</b><div class="small">The imported CV becomes your CV. Your template, colours and photo stay. The CV you have now is kept in its history, so you can restore it.</div></div></div>
+          <div class="small">1 entry is already in your CV: adding what is new leaves it out.</div>
+          <div class="row" style="margin-top:10px"><span class="btn">✓ Apply to my CV</span><span class="btn default">Discard</span></div>
+        </div>
+        <div class="grid2">
+          <div>
+            <h2 style="font-size:18px;margin:0 0 8px;color:#f0f0f0">Imported</h2>
+            <div class="paper">
+              <div class="entry"><span class="t" style="font-size:18px">Jordan Sample</span><div>Senior Backend Engineer</div><div class="small">jordan.sample@example.com · +36 1 555 0123 · Budapest · HU</div></div>
+              <h3>Experience</h3>
+              <div class="entry"><span class="t">Senior Backend Engineer · Example Payments Ltd.</span> <span class="badge b-dup">Already in your CV</span><div class="small">Mar 2021 – now · Budapest</div><ul><li>Led the move of the card payment API to an event-driven design, cutting p95 latency by 40%.</li></ul></div>
+              <div class="entry"><span class="t">Backend Developer · Sample Logistics Kft.</span> <span class="badge b-check">Check this</span><div class="small">Sep 2017 – Feb 2021 · Debrecen</div></div>
+            </div>
+          </div>
+          <div>
+            <h2 style="font-size:18px;margin:0 0 8px;color:#f0f0f0">Your CV now</h2>
+            <div class="paper">
+              <div class="entry"><span class="t" style="font-size:18px">Jordan Sample</span><div>Backend engineer</div></div>
+              <h3>Experience</h3>
+              <div class="entry"><span class="t">Senior Backend Engineer · Example Payments Ltd.</span><div class="small">Mar 2021 – now</div></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div>
+    <p class="frame-label">Phone: upload, reading, the review as tabs</p>
+    <div class="frame phone">
+      <div class="bar"><span>☰ CVEnhanced</span><span class="small">☾</span></div>
+      <main class="content">
+        <div class="title" style="font-size:24px">Import a CV</div>
+        <div class="paper">
+          <h2>Upload a file</h2>
+          <div class="label">CV file</div>
+          <div class="small">PDF, DOCX or JSON Resume, at most 10 MB</div>
+          <div class="input" style="margin:6px 0 10px">robin.json</div>
+          <span class="btn">⇪ Upload and read</span>
+          <p class="small">The text of a PDF or DOCX is sent to the configured AI provider, which arranges it into the sections of a CV. The file is kept for 7 days and then deleted; the result stays here.</p>
+        </div>
+        <div class="paper"><div class="row"><span class="small">◌</span><b>Reading your CV…</b></div><div class="small">The text is being arranged into the sections of a CV. This usually takes less than a minute; you can leave this page and come back.</div></div>
+        <div class="tabs"><span class="on">Imported</span><span>Your CV now</span></div>
+        <div class="paper">
+          <div class="entry"><span class="t">Robin Példa</span><div>Data Engineer</div></div>
+          <h3>Experience</h3>
+          <div class="entry"><span class="t">Data Engineer · Példa Adat Kft.</span><div class="small">Apr 2020 – now</div></div>
+          <h3>Languages</h3>
+          <div class="entry"><span class="t">German</span> <span class="badge b-check">Check this</span><div class="small">native</div></div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<div class="frames">
+  <div>
+    <p class="frame-label">Desktop: Improve my CV</p>
+    <div class="frame desktop">
+      <div class="bar"><span>CVEnhanced</span><span class="small">☾</span></div>
+      <nav class="menu">
+        <div class="cat">Workspace</div>
+        <div class="navlink">Home</div>
+        <div class="navlink">Main CV</div>
+        <div class="navlink">Import CV</div>
+        <div class="navlink active">Improve CV</div>
+        <div class="navlink">Job listings</div>
+      </nav>
+      <main class="content">
+        <div class="title">Improve my CV</div>
+        <div class="sub">Checks for common problems, and suggestions from AI for each part of your CV. You decide: accept a suggestion (after editing it, if you like) or dismiss it.</div>
+        <div class="row" style="margin-bottom:12px"><span class="btn">✦ Analyse again</span></div>
+        <div class="small">Analysed version 7 of your CV, 28 Nov 2026, 09:15 · 1 proposal was removed because it made up a number.</div>
+        <h2 style="font-size:20px;color:#f0f0f0">Checks</h2>
+        <div class="paper">
+          <span class="badge b-check">ATS risk</span>
+          <div style="font-weight:600;margin:6px 0">Your CV has no phone number.</div>
+          <div class="small">Phone</div>
+          <div class="label" style="margin-top:8px">Your text</div><div class="input">+36 1 555 0123</div>
+          <div class="row" style="margin-top:8px"><span class="btn small">✓ Accept</span><span class="btn small default">✕ Dismiss</span></div>
+        </div>
+        <h2 style="font-size:20px;color:#f0f0f0">Suggestions</h2>
+        <h3 style="color:#f0f0f0">Experience</h3>
+        <div class="paper">
+          <span class="badge b-pending">No measure</span>
+          <div style="font-weight:600;margin:6px 0">Show the result with a number.</div>
+          <div class="small">Mobile Developer, Példa Mobil Kft. · Bullet point 1</div>
+          <blockquote>Made the app releases faster.</blockquote>
+          <div style="font-size:14px">Why: A number shows how big the result was.</div>
+          <div class="label" style="margin-top:8px">Your text</div>
+          <div class="input">Cut the release time of the mobile app by <b style="color:var(--accent-4)">[X%]</b> with automated store uploads.</div>
+          <div style="font-size:14px;margin-top:4px">Replace [X%] with your own facts first.</div>
+          <div class="row" style="margin-top:8px"><span class="btn small off">✓ Accept</span><span class="btn small default">✕ Dismiss</span></div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+</body>
+</html>

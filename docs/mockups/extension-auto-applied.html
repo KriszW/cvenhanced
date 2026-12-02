@@ -1,0 +1,120 @@
+<!doctype html>
+<!-- Mockup (D-21) of automatic application tracking (A-09): the side panel's "Marked as applied"
+     notice with Undo and Open in the tracker, the "Did you just apply?" suggestion when confidence
+     is medium or automatic tracking is off, the options switch, and the tracker row in both light
+     and dark schemes. Static, for review; built in extension/src/sidepanel/SentNotice.tsx,
+     TrackerRow.tsx and extension/src/options/OptionsApp.tsx. Fictional data (D-24). Colours match
+     src/theme.ts (no build step for mockups). -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Mockup: automatic application tracking in the extension</title>
+    <style>
+      :root { font: 14px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+      body { margin: 0; padding: 24px; background: #e9ecef; color: #212529; }
+      h1 { font-size: 20px; margin: 0 0 4px; }
+      p.lead { margin: 0 0 20px; max-width: 74ch; }
+      .row { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+      figure { margin: 0; }
+      figcaption { font-size: 12px; margin: 6px 0 0; max-width: 360px; }
+      .panel { width: 360px; border-radius: 8px; padding: 12px; box-sizing: border-box; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); }
+      .light { background: #ffffff; color: #212529; }
+      .dark { background: #242424; color: #c9c9c9; }
+      .brand { font-weight: 650; font-size: 18px; margin: 0 0 10px; }
+      .dark .brand, .dark h2 { color: #ffffff; }
+      .card { border: 1px solid #dee2e6; border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+      .dark .card { border-color: #424242; }
+      h2 { font-size: 16px; margin: 0 0 8px; }
+      .notice { border-radius: 8px; padding: 10px; margin-bottom: 10px; background: #e6fcf8; color: #035c4f; }
+      .dark .notice { background: rgba(21, 162, 140, 0.15); color: #98e3d5; }
+      .suggest { border-radius: 8px; padding: 10px; margin-bottom: 10px; background: #fff4e6; color: #7f4100; }
+      .dark .suggest { background: rgba(232, 140, 48, 0.15); color: #ffd8a8; }
+      .notice strong, .suggest strong { display: block; margin-bottom: 3px; }
+      .badge { display: inline-block; border-radius: 6px; padding: 2px 8px; font-size: 12px; background: #e6fcf8; color: #035c4f; font-weight: 600; }
+      .dark .badge { background: rgba(21, 162, 140, 0.2); color: #98e3d5; }
+      .buttons { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+      button { font: inherit; border-radius: 8px; padding: 4px 10px; border: 1px solid #ced4da; background: #ffffff; color: #212529; }
+      .dark button { background: #2e2e2e; color: #ffffff; border-color: #424242; }
+      button.primary { background: #067363; color: #ffffff; border-color: #067363; }
+      a { color: inherit; font-weight: 600; }
+      .dim { font-size: 12px; color: #495057; }
+      .dark .dim { color: #a6a6a6; }
+      .switch-row { display: flex; gap: 10px; align-items: flex-start; }
+      .switch { width: 36px; height: 20px; border-radius: 10px; background: #067363; flex: 0 0 auto; margin-top: 2px; position: relative; }
+      .switch::after { content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: #ffffff; top: 2px; right: 2px; }
+      .footer { border: 1px solid #dee2e6; border-radius: 8px; padding: 6px 10px; font-size: 13px; }
+      .dark .footer { border-color: #424242; }
+    </style>
+  </head>
+  <body>
+    <h1>Automatic application tracking in the extension (A-09)</h1>
+    <p class="lead">
+      When the owner sends an application form (never the extension itself, D-15), or a confirmation page follows,
+      CVEnhanced marks the listing as applied with origin <code>extension_auto</code>, shows a Chrome notification
+      with Undo and Open tracker, and displays the notice below at the top of the side panel. When confidence is medium
+      or automatic tracking is switched off in options, it only asks “Did you just apply?”.
+    </p>
+    <div class="row">
+      <figure>
+        <div class="panel light">
+          <p class="brand">CVEnhanced</p>
+          <div class="notice">
+            <strong>Marked as applied</strong>
+            <div><b>Platform Engineer at Example Systems Kft.</b></div>
+            <div>Applied on Nov 29, 2026 (added automatically)</div>
+            <div class="buttons">
+              <button>Undo</button>
+              <a href="#">Open in the tracker</a>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Platform Engineer</h2>
+            <p class="dim">Example Systems Kft. · Budapest</p>
+            <span class="badge">Applied on Nov 29, 2026 (added automatically)</span>
+          </div>
+          <div class="footer">● Connected as Alex Example</div>
+        </div>
+        <figcaption>1. Automatically marked after the owner submitted a filled form (light scheme).</figcaption>
+      </figure>
+
+      <figure>
+        <div class="panel dark">
+          <p class="brand">CVEnhanced</p>
+          <div class="suggest">
+            <strong>Did you just apply?</strong>
+            <div><b>Backend Systems Engineer at Danube Pay Kft.</b></div>
+            <div>A form like an application was sent on this page. Mark the listing as applied in your tracker?</div>
+            <div class="buttons">
+              <button class="primary">Mark as applied</button>
+              <button>Not now</button>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Backend Systems Engineer</h2>
+            <p class="dim">Danube Pay Kft. · Budapest</p>
+            <span class="badge">Saved</span>
+          </div>
+          <div class="footer">● Connected as Alex Example</div>
+        </div>
+        <figcaption>2. Medium-confidence submit or automatic tracking off: one-click suggestion (dark scheme).</figcaption>
+      </figure>
+
+      <figure>
+        <div class="panel light">
+          <p class="brand">CVEnhanced settings</p>
+          <div class="card">
+            <h2>Applications</h2>
+            <div class="switch-row">
+              <div class="switch" aria-hidden="true"></div>
+              <div>
+                <div><b>Add sent applications to the tracker automatically</b></div>
+                <div class="dim">When you send an application form (the extension never sends one) or a page confirms your application, CVEnhanced marks the listing as applied, saving it first if needed, and tells you, with Undo. Off: it only asks “Did you just apply?”.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption>3. Options page: Applications toggle (on by default).</figcaption>
+      </figure>
+    </div>
+  </body>
+</html>

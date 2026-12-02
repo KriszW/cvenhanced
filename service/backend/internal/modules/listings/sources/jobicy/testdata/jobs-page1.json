@@ -1,0 +1,163 @@
+{
+ "apiVersion": "2.3.05",
+ "documentationUrl": "https://jobi.cy/apidocs",
+ "unifiedEndpoint": "https://jobicy.com/api/jobs",
+ "friendlyNotice": "Thanks for using Jobicy API! Please ensure Jobicy is clearly credited with a direct link to the source, and all application buttons redirect to the original job URL provided in this feed. That’s all! You might be building something amazing, we wish you the best of luck!",
+ "jobCount": 7,
+ "lastUpdate": "2026-11-28T03:35:47+00:00",
+ "nextCursor": "page2",
+ "hasMore": true,
+ "appliedFilters": {
+  "count": 100,
+  "industry": "engineering"
+ },
+ "jobs": [
+  {
+   "id": 157684,
+   "url": "https://jobicy.com/jobs/157684-senior-engineering-manager-grafana-frontend-united-kingdom-remote",
+   "jobSlug": "157684-senior-engineering-manager-grafana-frontend-united-kingdom-remote",
+   "jobTitle": "Senior Engineering Manager, Grafana Frontend | United Kingdom | Remote",
+   "companyName": "Grafana Labs",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2021/11/42a3c42246467ec231dd876e92b63452.jpeg",
+   "jobIndustry": [
+    "Software Engineering"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobGeo": "UK",
+   "jobLevel": "Senior",
+   "jobExcerpt": "Grafana Labs is the company behind Grafana Cloud, the fully managed observability platform trusted by more than 10,000 organizations to ensure reliability, resolve incidents faster, and optimize telem",
+   "jobDescription": "<p>Grafana Labs is the company behind Grafana Cloud, the fully managed observability platform trusted by more than 10,000 organizations to ensure reliability, resolve incidents faster, and optimize telemetry at scale. Built on open source and open standards and designed for interoperability across any stack, Grafana Cloud brings AI to observability and observability to AI, giving teams (and their agents) unified visibility so they can see, understand, and act on all their disparate data, wherever it lives, and move at the speed of their ambitions. Customers, including Anthropic, Bloomberg, NVIDIA, Microsoft, and Salesforce, rely on Grafana Labs. We are a 100% remote company with team members across 40+ countries, backed by leading investors including Lightspeed Venture Partners, Sequoia Capital, GIC, Coatue, J.P. Morgan, CapitalG, and Lead Edge Capital. Learn more at <u><a href=\"http://grafana.com\" rel=\"nofollow ugc noopener\" target=\"_blank\">grafana.com</a></u> and follow us on <u><a href=\"https://www.linkedin.com/company/grafana-labs/\" rel=\"nofollow ugc noopener\" target=\"_blank\">LinkedIn</a></u> and <u><a href=\"https://twitter.com/grafana\" rel=\"nofollow ugc noopener\" target=\"_blank\">X</a></u><u>.</u></p>",
+   "pubDate": "2026-11-28T03:35:47+00:00",
+   "salaryMin": 117949,
+   "salaryMax": 141539,
+   "salaryCurrency": "GBP",
+   "salaryPeriod": "yearly"
+  },
+  {
+   "id": 157679,
+   "url": "https://jobicy.com/jobs/157679-principal-software-architect-2",
+   "jobSlug": "157679-principal-software-architect-2",
+   "jobTitle": "Principal Software Architect",
+   "companyName": "Testlio",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2025/06/11024036-221.png",
+   "jobIndustry": [
+    "Software Engineering"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobGeo": "EMEA,  USA",
+   "jobLevel": "Director",
+   "jobExcerpt": "Location: This is a 100% remote role open to those who reside in the US, UK, or EMEA region. About the job Testlio's fully managed crowdsourced testing platform, powered by our proprietary intelligenc",
+   "jobDescription": "<p><strong>Location:</strong> This is a 100% remote role open to those who reside in the US, UK, or EMEA region.</p>\n<h3><strong>About the job</strong></h3>\n<p>Testlio's fully managed crowdsourced testing platform, powered by our proprietary intelligence technology - LeoCore™, integrates expert, on-demand testers directly into your release process. Ship faster and more confidently with global coverage across 600,000+ devices, 800+ payment methods, 150+ countries, and 100+ languages. To learn more, visit <a href=\"http://testlio.com\" rel=\"nofollow ugc noopener\" target=\"_blank\">testlio.com</a>. </p>",
+   "pubDate": "2026-11-28T03:35:43+00:00"
+  },
+  {
+   "id": 164578,
+   "url": "https://jobicy.com/jobs/164578-senior-frontend-engineer-3",
+   "jobSlug": "164578-senior-frontend-engineer-3",
+   "jobTitle": "Senior Frontend Engineer",
+   "companyName": "LastPass",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2025/06/13842160-221.png",
+   "jobIndustry": [
+    "Software Engineering"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobGeo": "Hungary",
+   "jobLevel": "Senior",
+   "jobExcerpt": "About LastPassLastPass delivers Secure Access Essentials, helping individuals and organizations manage and protect access to AI, applications, and credentials straight from the browser. Trusted by mor",
+   "jobDescription": "<p><strong>About <a href=\"https://jobicy.com/company/lastpass\" target=\"_blank\" rel=\"noopener\">LastPass</a></strong><br>LastPass delivers Secure Access Essentials, helping individuals and organizations manage and protect access to AI, applications, and credentials straight from the browser. Trusted by more than 100,000 businesses and millions of users worldwide, LastPass blends strong security with everyday simplicity. From discovering unapproved AI and applications to reducing login friction and securing credentials across the business, LastPass delivers on its mission to give everyone seamless access to everything they need to work, move fast, and stay protected as their environments evolve.</p>",
+   "pubDate": "2026-11-27T16:26:20+00:00"
+  },
+  {
+   "id": 149520,
+   "url": "https://jobicy.com/jobs/149520-junior-linux-kernel-engineer-ubuntu",
+   "jobSlug": "149520-junior-linux-kernel-engineer-ubuntu",
+   "jobTitle": "Junior Linux Kernel Engineer - Ubuntu",
+   "companyName": "Canonical",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2025/06/b4d068a9-221-1.png",
+   "jobIndustry": [
+    "Software Engineering"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobGeo": "Anywhere",
+   "jobLevel": "Entry-Level, Junior",
+   "jobExcerpt": "Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise init",
+   "jobDescription": "<p>Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation, and IoT. Our customers include the world's leading public cloud and silicon providers, and industry leaders in many sectors. The company is a pioneer of global distributed collaboration, with 1200+ colleagues in 75+ countries and very few office-based roles. Teams meet two to four times yearly in person, in interesting locations around the world, to align on strategy and execution.</p>",
+   "pubDate": "2026-11-26T04:20:39+00:00"
+  },
+  {
+   "id": 164278,
+   "url": "https://jobicy.com/jobs/164278-crux-video-and-audio-raters-french-france",
+   "jobSlug": "164278-crux-video-and-audio-raters-french-france",
+   "jobTitle": "Crux - Video and Audio Raters - French (France)",
+   "companyName": "Welo Global",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2026/06/83c40f94-221.webp",
+   "jobIndustry": [
+    "QA & Testing"
+   ],
+   "jobType": [
+    "Contract"
+   ],
+   "jobGeo": "France",
+   "jobLevel": "Any",
+   "jobExcerpt": "Overview We are seeking evaluators for a project that combines Search Evaluation and Linguistic Analysis. In this role, you will assess user intent, annotate search queries, classify text, and evaluat",
+   "jobDescription": "<p><strong>Overview </strong></p>\n<p>We are seeking evaluators for a project that combines Search Evaluation and Linguistic Analysis. In this role, you will assess user intent, annotate search queries, classify text, and evaluate multimedia content including videos, images, and audio for relevance and quality. The ideal candidate possesses strong language proficiency, excellent analytical skills, and understanding of short-form video platforms and digital content trends. </p>",
+   "pubDate": "2026-11-25T13:23:52+00:00",
+   "salaryMin": 18,
+   "salaryMax": 18,
+   "salaryCurrency": "USD",
+   "salaryPeriod": "hourly"
+  },
+  {
+   "id": 164228,
+   "url": "https://jobicy.com/jobs/164228-1198-java-angular-developer",
+   "jobSlug": "164228-1198-java-angular-developer",
+   "jobTitle": "1198 - Java Angular Developer",
+   "companyName": "GoFasti",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2025/07/aeda8301-221.jpeg",
+   "jobIndustry": [
+    "Software Engineering"
+   ],
+   "jobType": [
+    "Contract"
+   ],
+   "jobGeo": "Mexico",
+   "jobLevel": "Entry-Level, Junior",
+   "jobExcerpt": "We Make Remote Work Remarkable • TopTalent from LatAm Hello! We are GoFasti, a Talent-as-a-Service. GoFasti bridges the gap between world-class developers and designers from LatAm and first-class comp",
+   "jobDescription": "<p><strong>We Make Remote Work Remarkable</strong><strong> • TopTalent from LatAm</strong></p>\n<p>Hello! We are <strong><a href=\"https://jobicy.com/company/gofasti\" target=\"_blank\" rel=\"noopener\">GoFasti</a>, </strong>a Talent-as-a-Service. GoFasti bridges the gap between world-class developers and designers from LatAm and first-class companies around the globe. </p>\n<p>We’re looking for an English-proficient<strong> Java/Angular Developer </strong>based in<strong> Guadalajara, Mexico, </strong>to work remotely.</p>",
+   "pubDate": "2026-11-25T11:32:28+00:00",
+   "salaryMin": 5800,
+   "salaryMax": 6200,
+   "salaryCurrency": "USD",
+   "salaryPeriod": "monthly"
+  },
+  {
+   "id": 156996,
+   "url": "https://jobicy.com/jobs/156996-iot-field-engineer-china-region",
+   "jobSlug": "156996-iot-field-engineer-china-region",
+   "jobTitle": "IoT Field Engineer - China & Region",
+   "companyName": "Canonical",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2025/06/b4d068a9-221-1.png",
+   "jobIndustry": [
+    "Software Engineering"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobGeo": "China",
+   "jobLevel": "Senior",
+   "jobExcerpt": "Role Summary Ubuntu is the most widely used Linux for innovation from cloud to connected device. Our growing team of IoT field engineers help customers deliver sophisticated IoT products and services ",
+   "jobDescription": "<p><strong>Role Summary</strong></p>\n<p>Ubuntu is the most widely used Linux for innovation from cloud to connected device. Our growing team of IoT field engineers help customers deliver sophisticated IoT products and services across a wide range of industries - from autonomous vehicles to refrigeration solutions.</p>\n<p>Field engineers carry a significant responsibility - helping customers understand the range of silicon and board options, helping them deliver their unique applications, and helping them ensure the security of critical infrastructure. Our team hires software engineers with experience in the full stack of Linux from firmware to GUI. We represent Canonical and its capabilities to some of the most important companies in the world. Our customers have tremendously varied goals - from mission critical and very expensive machines to tiny and low-cost things. We aim to bring the right insights at each stage of the process and to help these customers make effective choices. Most importantly, we aim to help them deliver devices that meet their business goals, on time. </p>",
+   "pubDate": "2026-11-25T03:30:36+00:00"
+  }
+ ],
+ "statusCode": 200,
+ "success": true
+}

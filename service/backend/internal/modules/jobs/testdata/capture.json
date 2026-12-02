@@ -1,0 +1,26 @@
+{
+  "url": "https://boards.example.com/acme-example/jobs/4821?gh_src=a1b2c3&utm_source=newsletter",
+  "canonical_url": "https://boards.example.com/acme-example/jobs/4821",
+  "source": "greenhouse",
+  "detection": "json_ld",
+  "title": "Senior Go Developer",
+  "company": "Acme Example Kft.",
+  "location": "Budapest, Hungary",
+  "employment_type": "full_time",
+  "workplace_type": "hybrid",
+  "salary_text": "HUF 1 200 000 – 1 500 000 gross / month",
+  "description_text": "Senior Go Developer\nAcme Example Kft. builds tools for fictional bakeries in Budapest.\n\nWhat you will do:\nDesign and build backend services in Go\nReview code and mentor two developers\n\nRequirements:\n5+ years of Go in production\nSolid PostgreSQL knowledge\n\nNice to have:\nKubernetes experience\n\nWe offer:\nFlexible hours\nA yearly learning budget",
+  "requirements": ["5+ years of Go in production", "Solid PostgreSQL knowledge"],
+  "nice_to_have": ["Kubernetes experience"],
+  "responsibilities": ["Design and build backend services in Go", "Review code and mentor two developers"],
+  "benefits": ["Flexible hours", "A yearly learning budget"],
+  "extra_info": [
+    { "label": "validThrough", "value": "2026-12-31T00:00:00.000Z" },
+    { "label": "identifier", "value": "ACME-4821" }
+  ],
+  "language": "en",
+  "posted_at": "2026-11-20T08:00:00.000Z",
+  "apply_url": "https://boards.example.com/acme-example/jobs/4821/apply",
+  "confidence": 0.95,
+  "captured_at": "2026-11-28T10:00:00.000Z"
+}

@@ -1,0 +1,264 @@
+{
+  "nav": {
+    "title": "Main CV"
+  },
+  "title": "Main CV",
+  "intro": "Your one source CV. Every change saves itself; tailored CVs start from this one.",
+  "status": {
+    "saved": "All changes saved",
+    "savedAt": "Saved {{time}}",
+    "saving": "Saving…",
+    "pending": "Unsaved changes",
+    "invalid": "Not saved: fix the marked fields",
+    "conflict": "Changed elsewhere",
+    "error": "Not saved",
+    "sample": "Sample, not saved yet"
+  },
+  "conflict": {
+    "title": "This CV was changed elsewhere",
+    "body": "Someone saved the CV in another tab or window after you opened it. Reload it to continue; your changes since the last save here are lost.",
+    "reload": "Reload the CV"
+  },
+  "saveError": "The last change could not be saved. Edit again to retry.",
+  "sample": {
+    "title": "This is a sample CV",
+    "body": "So the editor never starts empty, it shows a made-up person. Replace it with your own: it saves as you type.",
+    "startEmpty": "Start empty"
+  },
+  "actions": {
+    "downloadPdf": "Download PDF",
+    "downloadDocx": "Download DOCX",
+    "pdfPreview": "PDF preview",
+    "history": "History",
+    "import": "Import a CV",
+    "improve": "Improve",
+    "add": "Add",
+    "remove": "Remove",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "show": "Show in the CV",
+    "hide": "Hide from the CV",
+    "expand": "Open {{section}}",
+    "collapse": "Close {{section}}",
+    "removeItem": "Remove {{item}}",
+    "moveItemUp": "Move {{item}} up",
+    "moveItemDown": "Move {{item}} down",
+    "moveSectionUp": "Move {{section}} up in the CV",
+    "moveSectionDown": "Move {{section}} down in the CV",
+    "showSection": "Show {{section}} in the CV",
+    "hideSection": "Hide {{section}} from the CV"
+  },
+  "download": {
+    "failed": "The download failed.",
+    "saving": "Saving your last changes first…"
+  },
+  "tabs": {
+    "label": "Editor and preview",
+    "edit": "Edit",
+    "preview": "Preview"
+  },
+  "preview": {
+    "title": "Preview",
+    "frameTitle": "Preview of the saved CV",
+    "note": "The saved CV, as the PDF prints it. It refreshes after each save.",
+    "pdfTitle": "PDF preview",
+    "pdfFrameTitle": "The CV as a PDF"
+  },
+  "sections": {
+    "layout": "Layout",
+    "basics": "Personal details",
+    "summary": "Summary",
+    "work": "Experience",
+    "education": "Education",
+    "skills": "Skills",
+    "projects": "Projects",
+    "certifications": "Certifications",
+    "languages": "Languages",
+    "awards": "Awards",
+    "publications": "Publications",
+    "volunteer": "Volunteering",
+    "interests": "Interests",
+    "custom": "Your own sections",
+    "count": "{{section}} ({{count}})",
+    "hidden": "Hidden"
+  },
+  "add": {
+    "work": "Add experience",
+    "education": "Add education",
+    "skills": "Add a skill group",
+    "projects": "Add a project",
+    "certifications": "Add a certification",
+    "languages": "Add a language",
+    "awards": "Add an award",
+    "publications": "Add a publication",
+    "volunteer": "Add volunteering",
+    "interests": "Add an interest",
+    "custom": "Add a section",
+    "customItem": "Add an entry",
+    "profile": "Add a profile link",
+    "highlight": "Add a bullet point"
+  },
+  "untitled": "Untitled entry",
+  "monthFormat": "MMM YYYY",
+  "fields": {
+    "name": "Full name",
+    "headline": "Headline",
+    "headlineDescription": "Your role in a few words, e.g. Senior Backend Engineer",
+    "email": "E-mail",
+    "phone": "Phone",
+    "address": "Street address",
+    "postalCode": "Postal code",
+    "city": "City",
+    "region": "Region",
+    "countryCode": "Country code",
+    "countryCodeDescription": "Two letters, e.g. HU, DE, GB",
+    "website": "Website",
+    "summary": "Summary",
+    "profiles": "Online profiles",
+    "network": "Site",
+    "username": "User name",
+    "url": "Address (https://…)",
+    "company": "Company",
+    "position": "Position",
+    "location": "Location",
+    "employmentType": "Employment type",
+    "startDate": "From",
+    "endDate": "To",
+    "endDateDescription": "Empty: still there",
+    "description": "Description",
+    "highlights": "Bullet points",
+    "highlight": "Bullet point {{number}}",
+    "keywords": "Keywords",
+    "keywordsDescription": "Press Enter after each one",
+    "institution": "School or university",
+    "area": "Field of study",
+    "studyType": "Degree",
+    "score": "Grade",
+    "courses": "Courses",
+    "skillName": "Skill or group",
+    "level": "Level",
+    "category": "Category",
+    "projectName": "Project",
+    "certificationName": "Certificate",
+    "issuer": "Issued by",
+    "date": "Date",
+    "language": "Language",
+    "fluency": "Level",
+    "awardTitle": "Award",
+    "awarder": "Awarded by",
+    "publicationName": "Title",
+    "publisher": "Publisher or event",
+    "releaseDate": "Date",
+    "organization": "Organisation",
+    "role": "Role",
+    "interestName": "Interest",
+    "sectionTitle": "Section title",
+    "itemTitle": "Title",
+    "subtitle": "Subtitle",
+    "freeDate": "Date or period",
+    "monthPlaceholder": "Pick a month"
+  },
+  "layout": {
+    "template": "Template",
+    "accent": "Accent colour",
+    "pageSize": "Page size",
+    "fontScale": "Text size",
+    "language": "Language of the CV",
+    "languageDescription": "Headings and dates follow it; the content stays as you write it.",
+    "photoVisible": "Show the photo",
+    "sectionsHelp": "Change the order and visibility of sections with the buttons in each section's heading."
+  },
+  "templates": {
+    "ats_classic": {
+      "name": "ATS-classic",
+      "description": "One column, plain structure: the safest for applicant tracking systems."
+    },
+    "modern_two_column": {
+      "name": "Modern two-column",
+      "description": "A sidebar with contact, skills and languages next to your experience."
+    },
+    "compact": {
+      "name": "Compact",
+      "description": "Dense and small, to fit one page."
+    }
+  },
+  "accents": {
+    "slate": "Slate",
+    "blue": "Blue",
+    "teal": "Teal",
+    "green": "Green",
+    "burgundy": "Burgundy",
+    "plum": "Plum"
+  },
+  "pageSizes": {
+    "A4": "A4",
+    "Letter": "US Letter"
+  },
+  "fontScales": {
+    "small": "Small",
+    "normal": "Normal",
+    "large": "Large"
+  },
+  "cvLanguages": {
+    "en": "English",
+    "hu": "Hungarian",
+    "de": "German",
+    "fr": "French",
+    "es": "Spanish",
+    "it": "Italian",
+    "nl": "Dutch",
+    "pt": "Portuguese",
+    "pl": "Polish"
+  },
+  "fluency": {
+    "A1": "A1 – Beginner",
+    "A2": "A2 – Elementary",
+    "B1": "B1 – Intermediate",
+    "B2": "B2 – Upper intermediate",
+    "C1": "C1 – Advanced",
+    "C2": "C2 – Proficient",
+    "native": "Native"
+  },
+  "employmentTypes": {
+    "none": "Not given",
+    "full_time": "Full-time",
+    "part_time": "Part-time",
+    "contract": "Contract",
+    "freelance": "Freelance",
+    "internship": "Internship",
+    "apprenticeship": "Apprenticeship",
+    "temporary": "Temporary"
+  },
+  "photo": {
+    "label": "Photo",
+    "description": "JPEG, PNG or WebP, up to 2 MB. It is scaled down and stored without its metadata (location, camera).",
+    "upload": "Upload a photo",
+    "replace": "Replace the photo",
+    "remove": "Remove the photo",
+    "alt": "Your CV photo",
+    "tooLarge": "The photo is larger than 2 MB.",
+    "uploaded": "Photo saved",
+    "removed": "Photo removed"
+  },
+  "problems": {
+    "required": "Required",
+    "date": "Not a valid month",
+    "url": "An address starting with http:// or https://",
+    "email": "Not an e-mail address",
+    "endBeforeStart": "Ends before it starts",
+    "country": "Two letters"
+  },
+  "revisions": {
+    "title": "Earlier versions",
+    "intro": "Every save keeps the version before it. Restoring one keeps the current version too, so you can go back again.",
+    "current": "Current: version {{revision}}",
+    "empty": "No earlier versions yet.",
+    "item": "Version {{revision}}",
+    "savedAt": "Saved {{time}}",
+    "replacedAt": "Replaced {{time}}",
+    "restore": "Restore",
+    "restoreLabel": "Restore version {{revision}}",
+    "restored": "Version {{revision}} restored",
+    "template": "Template: {{template}}"
+  }
+}

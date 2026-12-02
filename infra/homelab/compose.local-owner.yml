@@ -1,0 +1,14 @@
+# Override to run the single-user local stack in localhost-only local-owner mode without OIDC.
+# Never expose a local-owner stack beyond 127.0.0.1.
+services:
+  idp:
+    profiles: ["disabled"]
+
+  proxy:
+    environment:
+      CVE_IDP_ENABLED: "false"
+
+  backend:
+    environment:
+      SERVICE_IDENTITY_LOCALOWNER: "true"
+      SERVICE_LOGIN_ENABLED: "false"

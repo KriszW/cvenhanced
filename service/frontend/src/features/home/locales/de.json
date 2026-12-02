@@ -1,0 +1,51 @@
+{
+  "nav": {
+    "title": "Start"
+  },
+  "greeting": "Willkommen",
+  "greetingNamed": "Willkommen, {{name}}",
+  "intro": "Pflege einen zentralen Lebenslauf und erhalte für jede Stellenanzeige eine ehrliche, maßgeschneiderte Version.",
+  "cardsLabel": "Was CVEnhanced bietet",
+  "cards": {
+    "mainCv": {
+      "title": "Haupt-Lebenslauf",
+      "description": "Dein zentraler Ausgangs-Lebenslauf: Erfahrung, Ausbildung, Fähigkeiten und dein Bewerbungsprofil."
+    },
+    "importCv": {
+      "title": "Lebenslauf importieren",
+      "description": "Starte mit deinem vorhandenen Lebenslauf: ein PDF, Word-Dokument oder JSON Resume, nach deiner Prüfung direkt im Editor."
+    },
+    "improveCv": {
+      "title": "Lebenslauf verbessern",
+      "description": "Prüfungen und KI-Vorschläge für jeden Abschnitt deines Lebenslaufs; du übernimmst oder verwirfst jeden einzeln."
+    },
+    "discover": {
+      "title": "Entdecken",
+      "description": "Aktuelle Stellenanzeigen von Jobbörsen, gefiltert nach Arbeitsmodell, Tech-Stack, Sprache und Ort – bereit zur Übernahme."
+    },
+    "searchProfile": {
+      "title": "Suchprofil",
+      "description": "Gesuchte Rollen und Fähigkeiten für die Jobquellen, auf Wunsch direkt aus deinem Haupt-Lebenslauf vorgeschlagen."
+    },
+    "alerts": {
+      "title": "Job-Alerts",
+      "description": "Filterregeln und Discord-Benachrichtigungen für passende Stellen, getrennt von Bewerbungserinnerungen."
+    },
+    "jobs": {
+      "title": "Stellenanzeigen",
+      "description": "Mit der Erweiterung erfasste oder eingefügte Stellen sowie der aktuelle Stand jeder Bewerbung."
+    },
+    "tailored": {
+      "title": "Angepasste Lebensläufe",
+      "description": "Ein Lebenslauf pro Stellenanzeige mit Match-Wert und Lücken, fertig als PDF oder DOCX."
+    },
+    "extension": {
+      "title": "Erweiterung",
+      "description": "Erkennt Stellenanzeigen, passt deinen Lebenslauf mit einem Klick an und füllt Bewerbungsformulare aus."
+    }
+  },
+  "mainCvUpdated": "Zuletzt gespeichert {{time}}",
+  "mainCvSample": "Noch der Beispiel-Lebenslauf: Öffne ihn, um deinen eigenen zu erstellen.",
+  "open": "{{name}} öffnen",
+  "pairExtension": "In den Einstellungen koppeln"
+}

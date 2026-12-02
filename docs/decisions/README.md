@@ -1,0 +1,44 @@
+# CVEnhanced Architecture Decisions
+
+Cross-cutting product and engineering decisions for CVEnhanced. Feature-level designs live in
+[design.md](design.md).
+
+## Core product & architecture decisions
+
+| ID | Decision |
+|---|---|
+| A-01 | **Canonical main CV tailored per job listing**: Maintain one structured main CV that AI tailors to individual job listings without mutating the source CV. |
+| A-02 | **Browser extension with one-click tailoring**: Chrome/Edge Manifest V3 extension detects job listings on visited pages, extracts requirements, tailors the CV with one click, and downloads PDF/DOCX exports. |
+| A-03 | **Application form autofill (never auto-submit)**: The extension scans application forms and fills fields from profile, CV, answer library, and AI drafts on user click, attaching CV/cover-letter PDFs while never submitting forms automatically (D-15). |
+| A-09 | **Automatic application tracking**: When the user submits an application form or reaches a confirmation page, the extension marks the listing as `applied` (`origin: extension_auto`) with an Undo toast and an opt-out setting. |
+| A-10 | **Protected `main` branch**: Pull requests require passing CI checks on `main` (`.github/workflows/ci.yml`). |
+| A-11 | **OIDC authentication & self-hosted deployment**: Standard OpenID Connect 1.0 sign-in via `internal/infra/oidclogin` — works out of the box with the built-in Go OIDC IdP (`service/idp` at `/idp/*`) or any external OIDC provider (Keycloak, Authentik, Authelia, Okta) via `infra/homelab/compose.external-idp.yml`, alongside personal access tokens for the browser extension and `local-owner` mode for local testing. Supports Blue/Green production deployments (`infra/homelab/compose.prod.yml`, `deploy/deploy.yml`). |
+| D-01 | **Brand name**: `CVEnhanced` (repository and code identifier `cvenhanced`). |
+| D-02 | **Pluggable AI gateway**: OpenAI (Responses API), Anthropic (Messages API), and Google Gemini (`generateContent`) behind one `internal/platform/ai` interface over `net/http`, plus a deterministic `fake` fixture provider for offline demos and tests. Missing API keys never prevent startup; AI features return `AI_NOT_CONFIGURED`. |
+| D-03 | **Stack & self-contained builds**: PostgreSQL 18, OpenAPI 3.0 spec-first Go modular monolith with inlined infrastructure packages (`service/backend/internal/infra`), built-in Go OIDC IdP (`service/idp`), headless Chromium scraper sidecar (`service/browser`), React 19 + Mantine web app (`service/frontend`), Chrome MV3 extension (`extension/`), and GitHub Actions CI (`.github/workflows/ci.yml`). |
+| D-04 | **Modular monolith with vertical slices**: Modules (`identity`, `candidate`, `jobs`, `tailoring`, `autofill`, `inbox`, `listings`, `alerts`) own separate PostgreSQL schemas and never import each other directly; cross-module reads go through small contracts in `internal/platform/contracts` wired in `internal/app` (D-29). |
+| D-06 | **Main CV import & prompt-injection hardening**: Structured web editor plus import from PDF (Poppler `pdftotext -bbox-layout -nodiag` with microscopic/off-page hidden-text filtering and `gopdf` link/fallback support), DOCX (skipping `w:vanish`, `w:webHidden`, and microscopic runs), JSON Resume, and LinkedIn profiles (via extension, no AI). Untrusted CV text strips invisible Unicode format/Tags smuggling runes, uses per-request cryptographic XML boundary tags, and passes an honesty check against extracted source text before applying as Replace or Merge. |
+| D-07 | **Export formats**: PDF and DOCX for main CVs, tailored CVs, cover letters, and interview prep packs. |
+| D-08 | **Three CV templates**: ATS-classic (single column, default), modern two-column, and compact, with an optional per-CV photo toggle. |
+| D-09 | **Strict tailoring honesty**: AI only selects, reorders, and rephrases facts already in the main CV — never inventing employers, titles, dates, degrees, skills, or metrics. The backend deterministically verifies AI output against the main CV, reverts violating changes, and reports every reverted change and skill gap transparently. |
+| D-10 | **Tailoring extras**: Match score with keyword gap breakdown, cover letters, interview preparation packs (with an AI-free deterministic baseline), application tracker, and CV improvement suggestions. |
+| D-11 | **Extension tailoring flow**: Side panel displays match score, coverage, gaps, honesty report, preview, PDF/DOCX/cover-letter downloads, and a direct link into the web editor. |
+| D-12 | **Internationalisation**: UI ships with i18n message catalogues (English, Hungarian, German). Tailored CV language defaults to the job listing's language; main CV stays in one language. |
+| D-13 | **Job site detection**: Dedicated content-script readers for major job boards and ATS platforms plus a generic schema.org `JobPosting` / heuristic reader and optional AI extraction. |
+| D-14 | **Extension target**: Chrome Manifest V3 (compatible with Chromium/Edge), loaded unpacked from `extension/dist`. |
+| D-15 | **Autofill safety**: Fills fields and attaches PDFs only on explicit user click, highlights every touched field by source/review state, supports Undo, and never presses Submit or Next. |
+| D-16 | **Open-question drafts & answer library**: AI drafts answers to free-text form questions marked for review; approved/edited answers are saved to the reusable answer library. |
+| D-17 | **Sensitive fields never filled**: Demographic and protected-attribute questions (gender, ethnicity, disability, veteran status, age, health, etc.) are classified and skipped across both backend and extension, never sent to AI, and never stored in the answer library. |
+| D-18 | **Application profile**: Stores reusable non-CV application fields (contact, links, work authorisation/sponsorship, integer minor-unit salary expectation, notice period, relocation/remote preferences, driver's licence, references, spoken languages). |
+| D-19 | **Owner-scoped data model**: All records carry an `owner_id`. Production uses OIDC sessions (`service/idp` or external OIDC); local development also supports `local-owner` mode bound to `127.0.0.1` with strict `Origin` checks; the extension authenticates with revocable hashed personal access tokens. |
+| D-20 | **Single-command self-hosted stack**: One Docker Compose stack (`scripts/stack.sh` / `scripts/stack.ps1`) behind a single reverse proxy on `127.0.0.1:8480` with isolated internal networks (`data`, `render`, `scrape`). |
+| D-22 | **Shared HTML rendering engine**: Each CV template is HTML + CSS rendered by `internal/platform/cvdoc` (used directly for sandboxed web previews), exported to PDF via Gotenberg's hardened Chromium route (no JS, internal network only) and to DOCX via Office Open XML generation. |
+| D-23 | **Observability**: Structured JSON logs, OpenTelemetry traces, Prometheus RED + business metrics (`cvenhanced_<area>_<thing>_<unit>`) on container-only `/metrics`, and transactional append-only audit records. |
+| D-24 | **No personal data in git**: Committed fixtures use only fictional sample identities (`Jordan Sample`, `example.com`, unassignable phone ranges) and synthetic HTML pages; enforced by `scripts/check-public-safe.sh`. |
+| D-25 | **External secret files**: Runtime secrets live outside the repository (`~/.cvenhanced-secrets/<env>/<KEY>` or `/run/secrets`), never committed to git. `scripts/init-local-secrets.*` generates missing local database, OIDC, and signing keys without printing values. |
+| D-26 | **Extension security boundary**: Only the extension service worker holds the bearer token and communicates with the backend; content and autofill scripts make no network requests and cannot access extension storage. |
+| D-27 | **Stable error code ranges**: `1000–1999` platform (`1100–1199` AI, `1200–1299` rendering), `2000–2999` identity, `3000–3999` candidate, `4000–4999` jobs, `5000–5999` tailoring, `6000–6999` autofill, `7000–7999` inbox, `8000–8999` listings, `9000–9999` alerts. |
+| D-28 | **Canonical source keys**: Supported job-site source keys appear in the OpenAPI contract and backend validation so extension captures and backend queries share strict typing. |
+| D-29 | **Cross-module read contracts**: Shared read interfaces and DTOs live in `internal/platform/contracts`; providing modules implement them and `internal/app` wires them into consumers. |
+| D-30 | **Feature scope**: Main CV + import + suggestions, honest tailoring + cover letters + interview prep, job tracker + deadline/follow-up reminders, Discover job board aggregation + search profile + Discord alerts/digests, Chrome/Edge companion extension, and built-in OIDC 1.0 authentication. |
+| D-31 | **In-app inbox module**: `inbox` (range `7000–7999`) exposes the in-app notification inbox over `internal/infra/notifications`, populated transactionally by producers (`jobs` reminders and `alerts` matches). |

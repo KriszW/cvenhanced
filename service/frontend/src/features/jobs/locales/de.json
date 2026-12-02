@@ -1,0 +1,195 @@
+{
+  "nav": {
+    "title": "Stellenanzeigen"
+  },
+  "title": "Stellenanzeigen",
+  "intro": "Wo du dich beworben hast oder bewerben möchtest, und wie weit jede Bewerbung ist.",
+  "add": "Stelle hinzufügen",
+  "views": {
+    "label": "Ansicht",
+    "list": "Liste",
+    "board": "Board"
+  },
+  "search": {
+    "label": "Stellenanzeigen durchsuchen",
+    "placeholder": "Position oder Unternehmen"
+  },
+  "tabs": {
+    "label": "Stellenanzeigen nach Status",
+    "active": "Aktiv",
+    "all": "Alle"
+  },
+  "status": {
+    "saved": "Gespeichert",
+    "applied": "Beworben",
+    "interviewing": "Gespräch",
+    "offer": "Angebot",
+    "rejected": "Abgelehnt",
+    "withdrawn": "Zurückgezogen",
+    "archived": "Archiviert"
+  },
+  "workplace": {
+    "onsite": "Vor Ort",
+    "hybrid": "Hybrid",
+    "remote": "Remote"
+  },
+  "list": {
+    "label": "Stellenanzeigen",
+    "empty": "Noch keine Stellenanzeigen. Füge hier eine hinzu oder speichere eine über die Browser-Erweiterung.",
+    "noMatch": "Keine Stellenanzeige passt zur Suche.",
+    "untitled": "Unbenannte Stellenanzeige",
+    "noCompany": "Unternehmen nicht angegeben",
+    "saved": "Gespeichert {{date}}",
+    "applied": "Beworben {{date}}",
+    "deadline": "Frist {{date}}",
+    "addedAutomatically": "Automatisch hinzugefügt"
+  },
+  "board": {
+    "label": "Bewerbungen nach Status",
+    "count_one": "{{count}} Stelle",
+    "count_other": "{{count}} Stellen",
+    "empty": "Hier ist nichts.",
+    "move": "Verschieben",
+    "moveLabel": "{{title}} in anderen Status verschieben",
+    "moveTo": "Nach „{{status}}“ verschieben",
+    "moved": "{{title}} steht jetzt auf „{{status}}“.",
+    "archivedHint": "Archivierte Stellenanzeigen findest du in der Liste unter dem Tab „Alle“."
+  },
+  "detail": {
+    "back": "Alle Stellenanzeigen",
+    "statusLabel": "Status",
+    "sections": {
+      "requirements": "Anforderungen",
+      "niceToHave": "Wünschenswert",
+      "responsibilities": "Aufgaben",
+      "benefits": "Vorteile",
+      "extraInfo": "Weitere Angaben",
+      "description": "Beschreibung"
+    },
+    "noneFound": "In der Stellenanzeige nicht gefunden.",
+    "showDescription": "Vollständigen Text anzeigen",
+    "hideDescription": "Text ausblenden",
+    "noDescription": "Diese Stellenanzeige hat keinen Beschreibungstext.",
+    "incomplete": "Diese Bewerbung wurde von der Browser-Erweiterung automatisch auf einer Bewerbungsseite erfasst, die nur wenig zur Stelle zeigte. Einige Angaben fehlen: Ergänze Unternehmen, Adresse und Beschreibung über „Bearbeiten“.",
+    "details": "Details",
+    "fields": {
+      "page": "Anzeigenseite",
+      "openPage": "{{host}} öffnen",
+      "noPage": "Manuell hinzugefügt, ohne Seite",
+      "apply": "Bewerbungsseite",
+      "employmentType": "Anstellung",
+      "workplaceType": "Arbeitsort",
+      "salary": "Gehalt",
+      "language": "Sprache",
+      "posted": "Veröffentlicht",
+      "saved": "Gespeichert",
+      "foundBy": "Erfasst über"
+    },
+    "detection": {
+      "site": "Seitenstruktur",
+      "json_ld": "strukturierte Seitendaten",
+      "heuristic": "Seitentext",
+      "manual": "von Hand",
+      "discover": "Jobsuche"
+    },
+    "notStated": "Nicht angegeben"
+  },
+  "statusChange": {
+    "title": "Status ändern",
+    "to": "Neuer Status",
+    "when": "Wann",
+    "whenHint": "Leer lassen für jetzt.",
+    "save": "Status ändern",
+    "restore": "Wiederherstellen",
+    "restoreTitle": "Stellenanzeige wiederherstellen",
+    "archivedNote": "Diese Stellenanzeige ist archiviert. Stelle sie wieder her, um sie in deinen Bewerbungen weiterzubewegen.",
+    "done": "Status auf „{{status}}“ geändert.",
+    "futureDate": "Das Datum darf nicht in der Zukunft liegen."
+  },
+  "history": {
+    "title": "Statusverlauf",
+    "saved": "Gespeichert",
+    "moved": "{{from}} → {{to}}",
+    "recorded": "Erfasst {{date}}",
+    "byExtensionAuto": "Von der Browser-Erweiterung beim Absenden der Bewerbung automatisch gespeichert",
+    "byExtension": "Aus der Browser-Erweiterung"
+  },
+  "notes": {
+    "title": "Notizen",
+    "label": "Deine Notizen",
+    "save": "Notizen speichern",
+    "saved": "Notizen gespeichert."
+  },
+  "deadline": {
+    "title": "Frist",
+    "label": "Bewerbungsfrist",
+    "save": "Frist speichern",
+    "clear": "Frist entfernen",
+    "saved": "Frist gespeichert.",
+    "none": "Keine Frist gesetzt."
+  },
+  "refine": {
+    "button": "Mit KI verfeinern",
+    "hint": "Liest den Anzeigentext erneut und gliedert ihn in Abschnitte. Der Text wird an den konfigurierten KI-Anbieter gesendet.",
+    "changed_one": "Verfeinert: {{count}} Feld aktualisiert.",
+    "changed_other": "Verfeinert: {{count}} Felder aktualisiert.",
+    "nothing": "Die KI hat nichts Neues gefunden.",
+    "dropped_one": "{{count}} Vorschlag der KI stand nicht im Text und wurde ausgelassen.",
+    "dropped_other": "{{count}} Vorschläge der KI standen nicht im Text und wurden ausgelassen."
+  },
+  "ai": {
+    "notConfiguredTitle": "KI ist nicht konfiguriert",
+    "aboutHint": "Auf der Über-Seite steht, wie du einen Schlüssel für einen KI-Anbieter hinterlegst.",
+    "openAbout": "Über öffnen"
+  },
+  "edit": {
+    "button": "Bearbeiten",
+    "title": "Stellenanzeige bearbeiten",
+    "save": "Änderungen speichern",
+    "saved": "Stellenanzeige gespeichert."
+  },
+  "form": {
+    "url": "Adresse der Stellenanzeige",
+    "urlHint": "Die Seite, auf der du sie gefunden hast, falls vorhanden.",
+    "title": "Position",
+    "company": "Unternehmen",
+    "location": "Ort",
+    "employmentType": "Anstellungsart",
+    "workplaceType": "Arbeitsmodell",
+    "workplaceNone": "Nicht angegeben",
+    "salary": "Gehalt (wie angegeben)",
+    "language": "Sprache",
+    "languageHint": "Sprachcode, z. B. de, en oder hu.",
+    "applyUrl": "Bewerbungsseite",
+    "description": "Anzeigentext",
+    "descriptionHint": "Füge die vollständige Stellenanzeige ein; höchstens 60.000 Zeichen.",
+    "requirements": "Anforderungen",
+    "niceToHave": "Wünschenswert",
+    "responsibilities": "Aufgaben",
+    "benefits": "Vorteile",
+    "itemsHint": "Eines pro Zeile.",
+    "extraInfo": "Weitere Angaben",
+    "extraInfoHint": "Eine pro Zeile im Format Bezeichnung: Wert.",
+    "required": "Erforderlich.",
+    "invalidUrl": "Gib eine Adresse mit http:// oder https:// ein.",
+    "tooLong": "Höchstens {{max}} Zeichen.",
+    "tooMany": "Höchstens {{max}} Zeilen.",
+    "invalidLanguage": "Gib einen Sprachcode wie de, en oder hu ein."
+  },
+  "addPage": {
+    "title": "Stellenanzeige hinzufügen",
+    "intro": "Füge den Text der Stellenanzeige ein. Die KI kann die übrigen Felder ausfüllen; prüfe sie vor dem Speichern.",
+    "extract": "Felder mit KI ausfüllen",
+    "extractHint": "Der Text wird an den konfigurierten KI-Anbieter gesendet.",
+    "needText": "Füge zuerst den Text der Stellenanzeige ein.",
+    "extracted": "Die KI hat die Felder unten aus dem Text gefüllt. Prüfe sie vor dem Speichern.",
+    "save": "Stellenanzeige speichern",
+    "cancel": "Abbrechen",
+    "saved": "Stellenanzeige gespeichert.",
+    "openSaved": "Gespeicherte Anzeige öffnen"
+  },
+  "slot": {
+    "tailorTitle": "Lebenslauf anpassen",
+    "tailorSoon": "Sobald das Anpassen verfügbar ist, entsteht hier dein auf diese Stelle zugeschnittener Lebenslauf."
+  }
+}

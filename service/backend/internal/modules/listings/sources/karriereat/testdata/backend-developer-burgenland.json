@@ -1,0 +1,104 @@
+{
+ "data": {
+  "jobsSearchform": {
+   "page": 1
+  },
+  "jobsSearchList": {
+   "jobsListHeader": {
+    "count": false
+   },
+   "activeJobsCount": 0,
+   "loadMoreJobsButton": {
+    "active": false,
+    "number": 1,
+    "next": false,
+    "showLoadingDots": false
+   },
+   "activeItems": {
+    "items": [
+     {
+      "alarmDisruptor": {
+       "active": true
+      }
+     }
+    ]
+   },
+   "inactiveItems": {
+    "items": [
+     {
+      "jobsItem": {
+       "id": "10025609",
+       "link": "https://www.karriere.at/jobs/10025609",
+       "title": "Developer (m/w/d) – Startup / Sport-Tech (Geringfügig / Studentenjob)",
+       "company": {
+        "name": "CheckMotion"
+       },
+       "locations": [
+        {
+         "name": "Steiermark"
+        },
+        {
+         "name": "Wien"
+        },
+        {
+         "name": "Voralberg"
+        },
+        {
+         "name": "Kärnten"
+        },
+        {
+         "name": "Niederösterreich"
+        },
+        {
+         "name": "Burgenland"
+        },
+        {
+         "name": "Tirol"
+        },
+        {
+         "name": "Salzburg"
+        },
+        {
+         "name": "Österreich"
+        },
+        {
+         "name": "Oberösterreich"
+        }
+       ],
+       "isHomeOffice": false,
+       "employmentTypes": "Geringfügig",
+       "salary": "551,10 € monatlich",
+       "date": "24.7.2026",
+       "pushedJob": false,
+       "isActive": false
+      }
+     },
+     {
+      "jobsItem": {
+       "id": "7705859",
+       "link": "https://www.karriere.at/jobs/7705859",
+       "title": "Senior Java Backend Developer (f/m/d)",
+       "company": {
+        "name": "MYFLEXBOX Austria GmbH"
+       },
+       "locations": [
+        {
+         "name": "Österreich"
+        }
+       ],
+       "isHomeOffice": true,
+       "employmentTypes": "Vollzeit",
+       "salary": "ab 3.468,40 € monatlich",
+       "date": "8.2.2026",
+       "pushedJob": false,
+       "isActive": false
+      }
+     }
+    ]
+   },
+   "jobsEmptyResult": {
+    "visible": true
+   }
+  }
+ }
+}

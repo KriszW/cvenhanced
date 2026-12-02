@@ -1,0 +1,128 @@
+{
+  "nav": {
+    "title": "Sources"
+  },
+  "title": "Sources",
+  "description": "Where CVEnhanced looks for jobs: how each source is doing, its recent runs and its schedule.",
+  "loading": "Loading the sources…",
+  "empty": "No sources are registered.",
+  "listLabel": "Sources",
+  "newTab": "(opens in a new tab)",
+  "summary": {
+    "label": "Health of the sources",
+    "on": "Switched on",
+    "ofTotal": "{{on}} of {{total}}",
+    "ok": "Healthy",
+    "attention": "Need attention",
+    "recent": "Listings, last 72 hours"
+  },
+  "health": {
+    "off": "Switched off",
+    "running": "Running",
+    "none": "Not run yet",
+    "ok": "Healthy",
+    "partial": "Partly working",
+    "failed": "Failing",
+    "blocked": "Blocked"
+  },
+  "card": {
+    "enabled": "Collect listings",
+    "enabledLabel": "Collect listings from {{name}}",
+    "on": "Switched on",
+    "off": "Switched off",
+    "recent_one": "{{count}} listing posted in the last 72 hours",
+    "recent_other": "{{count}} listings posted in the last 72 hours",
+    "nextRun": "Next run {{when}}",
+    "nextRunDue": "Next run: due now",
+    "terms": "Terms of the source",
+    "search": {
+      "role_one": "Searches the first {{searched}} of {{count}} role",
+      "role_other": "Searches the first {{searched}} of {{count}} roles",
+      "skill_one": "Searches the first {{searched}} of {{count}} skill",
+      "skill_other": "Searches the first {{searched}} of {{count}} skills",
+      "term_one": "Searches the first {{searched}} of {{count}} search term",
+      "term_other": "Searches the first {{searched}} of {{count}} search terms"
+    }
+  },
+  "every": {
+    "minutes_one": "every minute",
+    "minutes_other": "every {{count}} minutes",
+    "hours_one": "every hour",
+    "hours_other": "every {{count}} hours"
+  },
+  "interval": {
+    "label": "Run every (minutes)",
+    "hint": "At least {{min}} minutes, as the source's terms ask.",
+    "current": "Runs {{every}}.",
+    "tooShort": "At least {{min}} minutes.",
+    "tooLong": "At most {{max}} minutes.",
+    "save": "Save",
+    "saved": "Interval saved."
+  },
+  "lastRun": {
+    "title": "Last run",
+    "none": "No run yet.",
+    "running": "Running now…",
+    "started": "Started {{when}}",
+    "duration": "took {{duration}}",
+    "counts": "{{fetched}} read, {{kept}} kept, {{new}} new, {{updated}} updated, {{merged}} merged",
+    "dropped": "{{tooOld}} too old, {{parseFailed}} unreadable",
+    "reason": "Reason: {{reason}}"
+  },
+  "outcome": {
+    "ok": "OK",
+    "partial": "Partial",
+    "failed": "Failed",
+    "blocked": "Blocked",
+    "running": "Running"
+  },
+  "trigger": {
+    "scheduled": "Scheduled",
+    "manual": "Run now"
+  },
+  "errorCode": {
+    "http_403": "The site refused access (HTTP 403).",
+    "http_404": "The page was not found (HTTP 404).",
+    "http_429": "The site asked us to slow down (HTTP 429).",
+    "http_999": "The site refused automated access (HTTP 999).",
+    "timeout": "The site took too long to answer.",
+    "network": "The site could not be reached.",
+    "cancelled": "The run was cancelled.",
+    "internal": "CVEnhanced ran into a problem during the run.",
+    "parse": "The site's answer could not be read.",
+    "bad_url": "The source gave an address that is not valid.",
+    "too_large": "The site's answer was too large.",
+    "robots_disallowed": "The site's robots.txt does not allow reading this page.",
+    "robots_unavailable": "The site's robots.txt could not be read.",
+    "no_browser": "This source needs the browser service, which is not set up.",
+    "browser_unavailable": "The browser service could not be reached.",
+    "browser_invalid": "The browser service refused the request.",
+    "browser_failed": "The browser could not load the page.",
+    "browser_blocked": "The site blocked the browser.",
+    "login_wall": "The site showed a sign-in page instead of the jobs.",
+    "challenge": "The site showed a browser check instead of the page.",
+    "captcha": "The site asked to prove a human is reading (a captcha).",
+    "block_page": "The site showed a page saying the access is blocked.",
+    "abandoned": "The run stopped before it finished (CVEnhanced was restarted)."
+  },
+  "errorCodeHttp": "The site answered with HTTP {{status}}.",
+  "errorCodeUnknown": "Error code {{code}}.",
+  "run": {
+    "now": "Run now",
+    "nowLabel": "Run now: {{name}}",
+    "requested": "Run requested: it starts within a minute.",
+    "disabled": "Switch the source on to run it."
+  },
+  "history": {
+    "open": "Run history",
+    "openLabel": "Run history: {{name}}",
+    "title": "Runs of {{name}}",
+    "listLabel": "Runs",
+    "loading": "Loading the runs…",
+    "loadingMore": "Loading more runs…",
+    "loadMore": "Load more",
+    "allShown": "That is every run.",
+    "empty": "This source has not run yet.",
+    "close": "Close"
+  }
+}

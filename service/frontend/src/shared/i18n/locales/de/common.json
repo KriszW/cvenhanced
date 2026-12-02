@@ -1,0 +1,61 @@
+{
+  "brand": "CVEnhanced",
+  "pageTitle": "{{page}} · {{brand}}",
+  "shell": {
+    "openNavigation": "Navigation öffnen",
+    "closeNavigation": "Navigation schließen",
+    "mainNavigation": "Hauptnavigation",
+    "toLight": "Zum hellen Design wechseln",
+    "toDark": "Zum dunklen Design wechseln",
+    "home": "CVEnhanced-Startseite"
+  },
+  "categories": {
+    "overview": "Übersicht",
+    "cv": "Lebenslauf",
+    "discover": "Entdecken",
+    "applications": "Bewerbungen",
+    "account": "Konto",
+    "system": "System"
+  },
+  "status": {
+    "ready": "Bereit",
+    "beta": "Beta",
+    "coming-soon": "Demnächst"
+  },
+  "actions": {
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "retry": "Erneut versuchen",
+    "reload": "Seite neu laden",
+    "loadMore": "Mehr laden"
+  },
+  "loading": "Wird geladen…",
+  "error": {
+    "title": "Etwas ist schiefgelaufen",
+    "traceId": "Trace-ID",
+    "copyTraceId": "Trace-ID kopieren",
+    "traceIdCopied": "Trace-ID kopiert"
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "body": "Unter dieser Adresse gibt es keine Seite.",
+    "home": "Zur Startseite"
+  },
+  "auth": {
+    "signInTitle": "Bei CVEnhanced anmelden",
+    "signInBody": "Melde dich mit deinem Konto an, um deine Lebensläufe, Stellenanzeigen und dein Bewerbungsprofil zu verwalten.",
+    "signInButton": "Anmelden",
+    "signOut": "Abmelden",
+    "errors": {
+      "cancelled": "Die Anmeldung wurde abgebrochen.",
+      "invalid_request": "Die Anmeldeanfrage ist abgelaufen oder ungültig. Versuche es erneut.",
+      "not_allowed": "Dein Konto hat keinen Zugriff auf diesen Dienst.",
+      "unavailable": "Der Identitätsanbieter ist derzeit nicht erreichbar. Versuche es gleich noch einmal.",
+      "failed": "Die Anmeldung konnte nicht abgeschlossen werden. Versuche es erneut."
+    }
+  },
+  "yes": "Ja",
+  "no": "Nein"
+}

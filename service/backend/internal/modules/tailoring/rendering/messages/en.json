@@ -1,0 +1,21 @@
+{
+  "title": "Interview preparation",
+  "why_they_ask": "Why they ask: {{text}}",
+  "from": "from: {{items}}",
+  "answer_outline": "Answer outline: {{text}}",
+  "gap_requirement": "Missing requirement: {{text}}",
+  "gap_strategy": "How to address it: {{text}}",
+  "notes": "Your notes: {{text}}",
+  "answer_draft": "Your answer: {{text}}",
+  "questions_to_ask": "Questions to ask them",
+  "checklist": "Checklist",
+  "done": "(done)",
+  "categories": {
+    "role": "The role",
+    "technical": "Technical questions",
+    "behavioural": "Behavioural questions",
+    "motivation": "Motivation",
+    "company": "The company",
+    "gap": "Gaps in your CV"
+  }
+}

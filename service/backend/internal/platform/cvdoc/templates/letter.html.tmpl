@@ -1,0 +1,48 @@
+{{- /* A cover letter as one self-contained HTML page in a CV template's styling: the CV's header
+     (name, headline, contact), then the date, the recipient, the subject and the text. No scripts,
+     no external resources. Uses the "header" and "contact" templates of cv.html.tmpl. */ -}}
+<!doctype html>
+<html lang="{{.Lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="CVEnhanced">
+<title>{{.Title}}</title>
+<style>{{.CSS}}</style>
+</head>
+<body class="t-{{.Template}} letter">
+<main class="page">
+{{template "header" .}}
+{{- if and .Contact (eq .Template "modern_two_column")}}
+<div class="letter-contact">
+{{template "contact" .Contact}}
+</div>
+{{- end}}
+<div class="letter-meta">
+{{- with .Date}}
+<p class="letter-date">{{.}}</p>
+{{- end}}
+{{- with .Recipient}}
+<p class="letter-recipient">{{.}}</p>
+{{- end}}
+</div>
+{{- with .Subject}}
+<h2 class="letter-subject">{{.}}</h2>
+{{- end}}
+<article class="letter-body">
+{{- with .Greeting}}
+<p class="letter-greeting">{{.}}</p>
+{{- end}}
+{{- range .Paragraphs}}
+<p class="letter-paragraph">{{.}}</p>
+{{- end}}
+{{- with .Closing}}
+<p class="letter-closing">{{.}}</p>
+{{- end}}
+{{- with .Signature}}
+<p class="letter-signature">{{.}}</p>
+{{- end}}
+</article>
+</main>
+</body>
+</html>

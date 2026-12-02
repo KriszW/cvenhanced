@@ -1,0 +1,83 @@
+<!doctype html>
+<!-- Synthetic test page for the autofill browser tests: the application page of the "Senior Go Engineer" listing (careers/senior-go-engineer.html links here), in the style of Lever: a résumé upload first, contact fields named by their name attributes, links, and custom questions as cards with radio buttons and check boxes. The text fields keep their values in a script's state like a framework's controlled inputs (controlled.js). All content is fictional. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Example Systems Kft. - Senior Go Engineer - Application</title>
+    <style>
+      .application-question { margin: 12px 0; list-style: none; }
+      .application-label { display: block; }
+    </style>
+  </head>
+  <body>
+    <div class="content">
+      <div class="posting-headline"><h2>Senior Go Engineer</h2></div>
+      <form method="post" action="/apply/submitted.html" enctype="multipart/form-data">
+        <h4>Submit your application</h4>
+        <ul>
+          <li class="application-question">
+            <label>
+              <div class="application-label">Resume/CV <span class="required">✱</span></div>
+              <input type="file" name="resume" accept=".pdf,.doc,.docx" />
+            </label>
+          </li>
+          <li class="application-question">
+            <label>
+              <div class="application-label">Full name <span class="required">✱</span></div>
+              <input type="text" name="name" data-controlled required />
+            </label>
+          </li>
+          <li class="application-question">
+            <label>
+              <div class="application-label">Email <span class="required">✱</span></div>
+              <input type="email" name="email" data-controlled required />
+            </label>
+          </li>
+          <li class="application-question">
+            <label>
+              <div class="application-label">Phone</div>
+              <input type="text" name="phone" data-controlled />
+            </label>
+          </li>
+          <li class="application-question">
+            <label>
+              <div class="application-label">Current company</div>
+              <input type="text" name="org" data-controlled />
+            </label>
+          </li>
+        </ul>
+        <h4>Links</h4>
+        <ul>
+          <li class="application-question">
+            <label>
+              <div class="application-label">Portfolio URL</div>
+              <input type="text" name="urls[Portfolio]" data-controlled />
+            </label>
+          </li>
+        </ul>
+        <h4>Questions</h4>
+        <ul>
+          <li class="application-question">
+            <div class="application-label">Are you willing to relocate to Budapest?</div>
+            <ul>
+              <li><label><input type="radio" name="cards[relocate][field0]" value="Yes" data-controlled /> Yes</label></li>
+              <li><label><input type="radio" name="cards[relocate][field0]" value="No" data-controlled /> No</label></li>
+            </ul>
+          </li>
+          <li class="application-question">
+            <div class="application-label">What is your preferred pronoun?</div>
+            <input type="text" name="cards[pronoun][field0]" data-controlled />
+          </li>
+          <li class="application-question">
+            <div class="application-label">Additional information</div>
+            <textarea name="comments" placeholder="Add a cover letter or anything else you want to share." data-controlled></textarea>
+          </li>
+        </ul>
+        <p>What the form holds: <output id="state-summary"></output></p>
+        <button type="submit" data-watch="navigation">Submit application</button>
+      </form>
+    </div>
+    <script src="/apply/watch.js"></script>
+    <script src="/apply/controlled.js"></script>
+  </body>
+</html>

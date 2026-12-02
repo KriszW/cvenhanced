@@ -1,0 +1,264 @@
+{
+  "nav": {
+    "title": "Haupt-Lebenslauf"
+  },
+  "title": "Haupt-Lebenslauf",
+  "intro": "Dein zentraler Ausgangs-Lebenslauf. Alle Änderungen werden automatisch gespeichert; angepasste Lebensläufe starten von hier.",
+  "status": {
+    "saved": "Alle Änderungen gespeichert",
+    "savedAt": "Gespeichert {{time}}",
+    "saving": "Wird gespeichert…",
+    "pending": "Ungespeicherte Änderungen",
+    "invalid": "Nicht gespeichert: markierte Felder korrigieren",
+    "conflict": "Anderswo geändert",
+    "error": "Nicht gespeichert",
+    "sample": "Beispiel, noch nicht gespeichert"
+  },
+  "conflict": {
+    "title": "Der Lebenslauf wurde anderswo geändert",
+    "body": "Seit du ihn geöffnet hast, hat jemand den Lebenslauf in einem anderen Tab oder Fenster gespeichert. Lade ihn neu, um fortzufahren; Änderungen seit der letzten Speicherung hier gehen verloren.",
+    "reload": "Lebenslauf neu laden"
+  },
+  "saveError": "Die letzte Änderung konnte nicht gespeichert werden. Ändere erneut etwas, um es noch einmal zu versuchen.",
+  "sample": {
+    "title": "Dies ist ein Beispiel-Lebenslauf",
+    "body": "Damit der Editor nicht leer startet, zeigt er eine fiktive Person. Ersetze die Angaben durch deine eigenen: Gespeichert wird beim Tippen.",
+    "startEmpty": "Leer starten"
+  },
+  "actions": {
+    "downloadPdf": "PDF herunterladen",
+    "downloadDocx": "DOCX herunterladen",
+    "pdfPreview": "PDF-Vorschau",
+    "history": "Verlauf",
+    "import": "Lebenslauf importieren",
+    "improve": "Verbessern",
+    "add": "Hinzufügen",
+    "remove": "Entfernen",
+    "moveUp": "Nach oben",
+    "moveDown": "Nach unten",
+    "show": "Im Lebenslauf anzeigen",
+    "hide": "Im Lebenslauf ausblenden",
+    "expand": "{{section}} ausklappen",
+    "collapse": "{{section}} einklappen",
+    "removeItem": "{{item}} entfernen",
+    "moveItemUp": "{{item}} nach oben",
+    "moveItemDown": "{{item}} nach unten",
+    "moveSectionUp": "{{section}} im Lebenslauf nach oben verschieben",
+    "moveSectionDown": "{{section}} im Lebenslauf nach unten verschieben",
+    "showSection": "{{section}} im Lebenslauf anzeigen",
+    "hideSection": "{{section}} im Lebenslauf ausblenden"
+  },
+  "download": {
+    "failed": "Herunterladen fehlgeschlagen.",
+    "saving": "Letzte Änderungen werden zuerst gespeichert…"
+  },
+  "tabs": {
+    "label": "Editor und Vorschau",
+    "edit": "Bearbeiten",
+    "preview": "Vorschau"
+  },
+  "preview": {
+    "title": "Vorschau",
+    "frameTitle": "Vorschau des gespeicherten Lebenslaufs",
+    "note": "Dein gespeicherter Lebenslauf so, wie er ins PDF kommt. Wird nach jedem Speichern aktualisiert.",
+    "pdfTitle": "PDF-Vorschau",
+    "pdfFrameTitle": "Der Lebenslauf als PDF"
+  },
+  "sections": {
+    "layout": "Layout",
+    "basics": "Persönliche Daten",
+    "summary": "Zusammenfassung",
+    "work": "Berufserfahrung",
+    "education": "Ausbildung",
+    "skills": "Fähigkeiten",
+    "projects": "Projekte",
+    "certifications": "Zertifikate",
+    "languages": "Sprachen",
+    "awards": "Auszeichnungen",
+    "publications": "Publikationen",
+    "volunteer": "Ehrenamt",
+    "interests": "Interessen",
+    "custom": "Eigene Abschnitte",
+    "count": "{{section}} ({{count}})",
+    "hidden": "Ausgeblendet"
+  },
+  "add": {
+    "work": "Station hinzufügen",
+    "education": "Ausbildung hinzufügen",
+    "skills": "Fähigkeitsgruppe hinzufügen",
+    "projects": "Projekt hinzufügen",
+    "certifications": "Zertifikat hinzufügen",
+    "languages": "Sprache hinzufügen",
+    "awards": "Auszeichnung hinzufügen",
+    "publications": "Publikation hinzufügen",
+    "volunteer": "Ehrenamt hinzufügen",
+    "interests": "Interesse hinzufügen",
+    "custom": "Abschnitt hinzufügen",
+    "customItem": "Eintrag hinzufügen",
+    "profile": "Profil-Link hinzufügen",
+    "highlight": "Aufzählungspunkt hinzufügen"
+  },
+  "untitled": "Ohne Titel",
+  "monthFormat": "MMM YYYY",
+  "fields": {
+    "name": "Vollständiger Name",
+    "headline": "Überschrift",
+    "headlineDescription": "Deine Rolle in wenigen Worten, z. B. Senior Backend-Entwickler",
+    "email": "E-Mail",
+    "phone": "Telefon",
+    "address": "Straße und Hausnummer",
+    "postalCode": "Postleitzahl",
+    "city": "Ort",
+    "region": "Bundesland oder Region",
+    "countryCode": "Ländercode",
+    "countryCodeDescription": "Zwei Buchstaben, z. B. DE, AT, HU",
+    "website": "Website",
+    "summary": "Zusammenfassung",
+    "profiles": "Online-Profile",
+    "network": "Seite",
+    "username": "Benutzername",
+    "url": "URL (https://…)",
+    "company": "Unternehmen",
+    "position": "Position",
+    "location": "Ort",
+    "employmentType": "Anstellungsart",
+    "startDate": "Beginn",
+    "endDate": "Ende",
+    "endDateDescription": "Leer lassen, falls aktuell",
+    "description": "Beschreibung",
+    "highlights": "Aufzählungspunkte",
+    "highlight": "Punkt {{number}}",
+    "keywords": "Schlüsselwörter",
+    "keywordsDescription": "Nach jedem Eintrag Enter drücken",
+    "institution": "Schule oder Universität",
+    "area": "Fachrichtung",
+    "studyType": "Abschluss",
+    "score": "Note",
+    "courses": "Kurse",
+    "skillName": "Fähigkeit oder Gruppe",
+    "level": "Niveau",
+    "category": "Kategorie",
+    "projectName": "Projekt",
+    "certificationName": "Zertifikat",
+    "issuer": "Aussteller",
+    "date": "Datum",
+    "language": "Sprache",
+    "fluency": "Niveau",
+    "awardTitle": "Auszeichnung",
+    "awarder": "Verliehen von",
+    "publicationName": "Titel",
+    "publisher": "Verlag oder Veranstaltung",
+    "releaseDate": "Datum",
+    "organization": "Organisation",
+    "role": "Rolle",
+    "interestName": "Interesse",
+    "sectionTitle": "Abschnittstitel",
+    "itemTitle": "Titel",
+    "subtitle": "Untertitel",
+    "freeDate": "Datum oder Zeitraum",
+    "monthPlaceholder": "Monat wählen"
+  },
+  "layout": {
+    "template": "Vorlage",
+    "accent": "Akzentfarbe",
+    "pageSize": "Papierformat",
+    "fontScale": "Schriftgröße",
+    "language": "Sprache des Lebenslaufs",
+    "languageDescription": "Überschriften und Datumsangaben folgen ihr; der Inhalt bleibt so, wie du ihn schreibst.",
+    "photoVisible": "Foto anzeigen",
+    "sectionsHelp": "Reihenfolge und Sichtbarkeit der Abschnitte änderst du über die Schaltflächen in den Abschnitts-Kopfzeilen."
+  },
+  "templates": {
+    "ats_classic": {
+      "name": "ATS-Klassisch",
+      "description": "Einspaltig und schlicht aufgebaut: am zuverlässigsten für Bewerbermanagementsysteme."
+    },
+    "modern_two_column": {
+      "name": "Modern zweispaltig",
+      "description": "Seitenleiste mit Kontaktdaten, Fähigkeiten und Sprachen neben der Berufserfahrung."
+    },
+    "compact": {
+      "name": "Kompakt",
+      "description": "Enger gesetzt mit kleinerer Schrift, damit alles auf eine Seite passt."
+    }
+  },
+  "accents": {
+    "slate": "Schiefer",
+    "blue": "Blau",
+    "teal": "Petrol",
+    "green": "Grün",
+    "burgundy": "Burgunder",
+    "plum": "Pflaume"
+  },
+  "pageSizes": {
+    "A4": "A4",
+    "Letter": "US Letter"
+  },
+  "fontScales": {
+    "small": "Klein",
+    "normal": "Normal",
+    "large": "Groß"
+  },
+  "cvLanguages": {
+    "en": "Englisch",
+    "hu": "Ungarisch",
+    "de": "Deutsch",
+    "fr": "Französisch",
+    "es": "Spanisch",
+    "it": "Italienisch",
+    "nl": "Niederländisch",
+    "pt": "Portugiesisch",
+    "pl": "Polnisch"
+  },
+  "fluency": {
+    "A1": "A1 – Anfänger",
+    "A2": "A2 – Grundlegende Kenntnisse",
+    "B1": "B1 – Mittelstufe",
+    "B2": "B2 – Gute Mittelstufe",
+    "C1": "C1 – Fortgeschritten",
+    "C2": "C2 – Verhandlungssicher",
+    "native": "Muttersprache"
+  },
+  "employmentTypes": {
+    "none": "Nicht angegeben",
+    "full_time": "Vollzeit",
+    "part_time": "Teilzeit",
+    "contract": "Auftragsbasis",
+    "freelance": "Freiberuflich",
+    "internship": "Praktikum",
+    "apprenticeship": "Ausbildung",
+    "temporary": "Befristet"
+  },
+  "photo": {
+    "label": "Foto",
+    "description": "JPEG, PNG oder WebP, höchstens 2 MB. Verkleinert und ohne Metadaten (Ort, Kamera) gespeichert.",
+    "upload": "Foto hochladen",
+    "replace": "Foto ersetzen",
+    "remove": "Foto entfernen",
+    "alt": "Foto deines Lebenslaufs",
+    "tooLarge": "Das Foto ist größer als 2 MB.",
+    "uploaded": "Foto gespeichert",
+    "removed": "Foto entfernt"
+  },
+  "problems": {
+    "required": "Erforderlich",
+    "date": "Kein gültiger Monat",
+    "url": "Beginnt mit http:// oder https://",
+    "email": "Keine gültige E-Mail-Adresse",
+    "endBeforeStart": "Endet vor dem Beginn",
+    "country": "Zwei Buchstaben"
+  },
+  "revisions": {
+    "title": "Frühere Versionen",
+    "intro": "Jedes Speichern bewahrt die vorherige Version auf. Das Wiederherstellen einer Version behält auch die aktuelle, sodass du jederzeit zurückwechseln kannst.",
+    "current": "Aktuell: Version {{revision}}",
+    "empty": "Noch keine früheren Versionen.",
+    "item": "Version {{revision}}",
+    "savedAt": "Gespeichert {{time}}",
+    "replacedAt": "Ersetzt {{time}}",
+    "restore": "Wiederherstellen",
+    "restoreLabel": "Version {{revision}} wiederherstellen",
+    "restored": "Version {{revision}} wiederhergestellt",
+    "template": "Vorlage: {{template}}"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "nav": {
+    "title": "Antwortbibliothek"
+  },
+  "title": "Antwortbibliothek",
+  "intro": "Deine Antworten auf Fragen in Bewerbungsformularen. Die Browser-Erweiterung nutzt sie erneut, wenn ein Formular Ähnliches fragt, und mit „Antworten speichern“ übernimmt sie deine Eingaben aus dem Formular.",
+  "how": {
+    "title": "Wie Autofill funktioniert",
+    "summary": "Wenn du die Browser-Erweiterung bittest, ein Bewerbungsformular auszufüllen, geht sie Feld für Feld vor. Du siehst, was ausgefüllt wurde und woher jeder Wert stammt.",
+    "filled": {
+      "title": "Was ausgefüllt wird",
+      "profile": "Kontaktdaten, Adresse, Links, Arbeitserlaubnis, Gehaltswunsch, Kündigungsfrist, frühester Starttermin, Umzugsbereitschaft, Arbeitsmodell und Führerschein aus deinem Bewerbungsprofil.",
+      "cv": "Aktuelle Position, Jahre an Berufserfahrung (aus den Daten deines Lebenslaufs berechnet), Ausbildung und Sprachkenntnisse aus deinem Lebenslauf oder dem für die Stelle angepassten Lebenslauf.",
+      "library": "Fragen, die du bereits beantwortet hast, aus dieser Bibliothek. Ist eine Frage nur ähnlich, wird die Antwort zur Prüfung markiert.",
+      "ai": "Für andere offene Fragen erstellt die KI einen Entwurf aus deinem Lebenslauf und der Stellenanzeige, sofern KI eingerichtet ist. Entwürfe werden immer zur Prüfung markiert, und Sätze mit Fakten außerhalb deines Lebenslaufs werden entfernt.",
+      "file": "In Lebenslauf-Uploadfelder wird der angepasste Lebenslauf als PDF eingefügt – oder dein Haupt-Lebenslauf. In Uploadfelder für ein Anschreiben kommt das zu deinem angepassten Lebenslauf geschriebene Anschreiben, zur Prüfung markiert."
+    },
+    "never": {
+      "title": "Was niemals ausgefüllt wird",
+      "sensitive": "Sensible Fragen: Geschlecht, Anrede und Pronomen, ethnische Herkunft, Behinderung, Militärdienst, sexuelle Orientierung, Religion, Alter oder Geburtsdatum, Familienstand, Gesundheit, Vorstrafen, Gewerkschaftszugehörigkeit und politische Ansichten. Diese werden hervorgehoben, aber nie an die KI gesendet und nie hier gespeichert.",
+      "consent": "Einwilligungen und Erklärungen wie Datenschutzerklärungen oder Unterschriften: Diese gibst nur du selbst ab.",
+      "submit": "Formulare werden niemals automatisch abgeschickt. Du prüfst alle Felder und sendest die Bewerbung selbst ab."
+    }
+  },
+  "search": {
+    "label": "Antworten durchsuchen",
+    "placeholder": "Wörter aus der Frage oder Antwort"
+  },
+  "add": "Antwort hinzufügen",
+  "list": {
+    "label": "Gespeicherte Antworten",
+    "empty": "Noch keine gespeicherten Antworten. Füge hier eine hinzu oder nutze nach dem Ausfüllen eines Formulars „Antworten speichern“ in der Erweiterung.",
+    "noMatch": "Keine gespeicherte Antwort passt zur Suche.",
+    "learned": "Aus der Erweiterung",
+    "manual": "Von dir hinzugefügt",
+    "aiDraft": "Aus KI-Entwurf",
+    "learnedOn": "Gelernt auf {{host}}",
+    "used_one": "Einmal verwendet",
+    "used_other": "{{count}}-mal verwendet",
+    "neverUsed": "Noch nicht verwendet",
+    "lastUsed": "Zuletzt verwendet {{date}}",
+    "updated": "Aktualisiert {{date}}",
+    "anyLanguage": "Beliebige Sprache",
+    "edit": "Bearbeiten",
+    "editLabel": "Antwort auf „{{question}}“ bearbeiten",
+    "retire": "Entfernen",
+    "retireLabel": "Antwort auf „{{question}}“ entfernen"
+  },
+  "form": {
+    "addTitle": "Antwort hinzufügen",
+    "editTitle": "Antwort bearbeiten",
+    "question": "Frage",
+    "questionHelp": "Wie Formulare fragen, z. B. „Wie hast du von uns erfahren?“",
+    "answer": "Antwort",
+    "language": "Sprache",
+    "languageHelp": "Autofill nutzt die Antwort nur in Formularen derselben Sprache.",
+    "anyLanguage": "Beliebige Sprache",
+    "tags": "Schlagwörter",
+    "tagsHelp": "Optionale Wörter zum leichteren Wiederfinden.",
+    "tagsTooMany": "Höchstens {{max}} Schlagwörter.",
+    "save": "Speichern",
+    "saved": "Antwort gespeichert.",
+    "required": "Erforderlich.",
+    "tooLong": "Höchstens {{max}} Zeichen."
+  },
+  "retire": {
+    "title": "Diese Antwort entfernen?",
+    "body": "Autofill wird deine Antwort auf „{{question}}“ nicht mehr verwenden.",
+    "confirm": "Entfernen",
+    "done": "Antwort entfernt."
+  }
+}

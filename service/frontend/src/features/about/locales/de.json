@@ -1,0 +1,20 @@
+{
+  "nav": {
+    "title": "Über"
+  },
+  "title": "Über CVEnhanced",
+  "backend": "Server",
+  "webApp": "Webanwendung",
+  "version": "Version",
+  "commit": "Commit",
+  "environment": "Umgebung",
+  "signIn": "Anmelden",
+  "signInOn": "Aktiviert",
+  "signInOff": "Deaktiviert (Einzelbesitzer)",
+  "ownerMode": "Lokaler Besitzermodus",
+  "ai": "KI",
+  "aiConfigured": "Konfiguriert",
+  "aiConfiguredWith": "Konfiguriert ({{provider}})",
+  "aiNotConfigured": "Nicht konfiguriert",
+  "aiHint": "Für KI-Funktionen (Lebenslauf-Import, Anpassung, Anschreiben) wird der Schlüssel eines KI-Anbieters benötigt. Lege eine Datei namens ANTHROPIC_API_KEY, OPENAI_API_KEY oder GEMINI_API_KEY mit nur dem Schlüssel im Secrets-Ordner der lokalen Installation ab und starte den Server neu."
+}

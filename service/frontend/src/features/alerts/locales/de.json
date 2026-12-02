@@ -1,0 +1,149 @@
+{
+  "nav": {
+    "title": "Alerts"
+  },
+  "title": "Job-Alerts",
+  "description": "Jede neu entdeckte Stelle, die zu deinem Filter passt, erscheint hier und einmalig in deinem Discord-Kanal: sofort, als tägliche Zusammenfassung oder beides.",
+  "loading": "Wird geladen…",
+  "delivery": {
+    "title": "Discord-Zustellung",
+    "configured": "Webhook konfiguriert",
+    "notConfigured": "Webhook nicht konfiguriert",
+    "setupIntro": "Treffer warten in der Warteschlange, bis über den folgenden Secret-Schlüssel eine Discord-Webhook-URL hinterlegt ist:",
+    "setupPath": "DISCORD_WEBHOOK_URL",
+    "setupAfter": "Nach der Einrichtung und Bereitstellung werden wartende Nachrichten automatisch zugestellt.",
+    "pending": "Wartend",
+    "sent": "Gesendet",
+    "failed": "Fehlgeschlagen",
+    "lastAttempt": "Letzter Versuch {{time}}: {{result}}",
+    "noAttempt": "Noch nichts gesendet.",
+    "sendTest": "Testnachricht senden",
+    "testResult": "Testnachricht: {{result}}",
+    "sendTestDigest": "Test-Zusammenfassung senden",
+    "testDigestResult": "Test-Zusammenfassung: {{result}}"
+  },
+  "result": {
+    "ok": "gesendet",
+    "not_configured": "kein Webhook konfiguriert",
+    "webhook_invalid": "der konfigurierte Webhook enthält keine gültige URL",
+    "rate_limited": "Discord bat um Wartezeit; wird später gesendet",
+    "network": "Discord war nicht erreichbar; erneuter Versuch folgt",
+    "timeout": "Discord hat nicht rechtzeitig geantwortet; erneuter Versuch folgt",
+    "discord_unavailable": "bei Discord trat ein Problem auf; erneuter Versuch folgt",
+    "invalid_payload": "Discord hat die Nachricht abgelehnt",
+    "webhook_unauthorized": "Discord hat den Webhook abgelehnt",
+    "webhook_not_found": "Discord kennt diesen Webhook nicht",
+    "discord_rejected": "Discord hat die Nachricht abgelehnt",
+    "unknown": "Ergebnis {{code}}"
+  },
+  "filter": {
+    "title": "Alert-Filter",
+    "group": {
+      "match": "Was passt",
+      "who": "Sprachen, Erfahrungsstufe und Arbeitsmodell",
+      "where": "Wo",
+      "discord": "Discord-Nachrichten"
+    },
+    "appliesLater": "Änderungen gelten für Stellen, die nach dem Speichern entdeckt werden; bereits geprüfte Anzeigen werden nicht erneut geprüft.",
+    "keywords": "Schlüsselwörter",
+    "keywordsHelp": "Wird verwendet, wenn unten kein spezifischer Tech-Stack gewählt ist. Bearbeitung im Suchprofil.",
+    "editKeywords": "Suchbegriffe bearbeiten",
+    "kind": {
+      "role": "Rolle",
+      "skill": "Fähigkeit"
+    },
+    "termWithKind": "{{term}} ({{kind}})",
+    "noTerms": "Dein Suchprofil enthält noch keine Begriffe; wähle daher unten mindestens Fähigkeiten aus.",
+    "skills": "Tech-Stack / Fähigkeiten",
+    "skillsHelp": "Nur benachrichtigen, wenn mindestens die unten genannte Anzahl dieser Technologien vorkommt. Leer lassen für alle Begriffe aus deinem Suchprofil.",
+    "skillsPlaceholder": "Technologien auswählen (optional)",
+    "skillsNothingFound": "Keine Technologie gefunden",
+    "minSkillOverlap": "Mindestanzahl passender Fähigkeiten",
+    "minSkillOverlapHelp": "Wie viele der ausgewählten Fähigkeiten (oder Suchprofil-Fähigkeiten) in der Anzeige vorkommen müssen.",
+    "exclusions": "Ausschlüsse",
+    "exclusionsHelp": "Anzeigen, deren Titel eines dieser Wörter enthält, werden ausgeschlossen. Nach jedem Eintrag Enter drücken.",
+    "exclusionsPlaceholder": "z. B. intern",
+    "allowedLanguages": "Gesprochene Sprachen",
+    "allowedLanguagesHelp": "Leer lassen für beliebige Sprachen. Anzeigen mit anderen Pflichtsprachen werden ausgefiltert.",
+    "allowedLanguagesPlaceholder": "Beliebige Sprache",
+    "allowedLanguagesNothingFound": "Keine Sprache gefunden",
+    "seniorities": "Erfahrungsstufe",
+    "senioritiesHelp": "Keine Auswahl: beliebige Stufe. Anzeigen ohne Angabe passieren immer.",
+    "seniority": {
+      "intern": "Praktikum",
+      "junior": "Junior",
+      "mid": "Mid",
+      "senior": "Senior",
+      "lead": "Lead"
+    },
+    "workModes": "Arbeitsmodelle",
+    "workMode": {
+      "remote": "Remote",
+      "hybrid": "Hybrid",
+      "onsite": "Vor Ort"
+    },
+    "areas": "Regionen für Hybrid- und Vor-Ort-Stellen",
+    "areasHelp": "Eine Hybrid- oder Vor-Ort-Anzeige passt, wenn eine ihrer Städte im Radius einer Region liegt.",
+    "area": {
+      "label": "Name",
+      "city": "Stadt",
+      "country": "Ländercode",
+      "radius": "Radius (km)",
+      "remove": "Region {{label}} entfernen",
+      "add": "Region hinzufügen",
+      "row": "Region {{number}}"
+    },
+    "noAreas": "Keine Regionen: Hybrid- und Vor-Ort-Anzeigen werden nicht gemeldet.",
+    "remoteCountries": "Remote-Arbeit aus",
+    "remoteCountriesHelp": "Zweistellige Ländercodes. Nach jedem Eintrag Enter drücken.",
+    "discord": {
+      "mode": "Wie Treffer Discord erreichen",
+      "modeHelp": "Dieses Alert-Postfach erhält immer jeden Treffer, getrennt von deinem Erinnerungs-Posteingang.",
+      "modes": {
+        "instant": "Eine Nachricht pro Stelle",
+        "digest": "Tägliche Zusammenfassung",
+        "both": "Beides"
+      },
+      "modesHelp": {
+        "instant": "Jeder Treffer wird sofort zugestellt.",
+        "digest": "Eine Nachricht pro Tag mit allen Treffern seit der letzten Zusammenfassung.",
+        "both": "Sofortige Nachrichten und tägliche Zusammenfassung."
+      },
+      "time": "Uhrzeit der Zusammenfassung",
+      "timeHelp": "Ortszeit im 24-Stunden-Format.",
+      "timeZone": "Zeitzone",
+      "timeZoneHelp": "Tippen zum Suchen, z. B. Berlin oder Budapest.",
+      "noTimeZone": "Keine Zeitzone gefunden"
+    },
+    "save": "Filter speichern",
+    "saved": "Der Filter wurde gespeichert."
+  },
+  "inbox": {
+    "title": "Passende Stellen",
+    "unread": "{{formatted}} ungelesen",
+    "markAllRead": "Alle als gelesen markieren",
+    "empty": "Noch keine passenden Stellen.",
+    "new": "Neu",
+    "matchedAt": "Gefunden {{time}}",
+    "loadMore": "Mehr anzeigen",
+    "loadingMore": "Wird geladen",
+    "allShown": "Das sind alle.",
+    "remoteFrom": "Remote: {{scope}}",
+    "cityInCountry": "{{city}}, {{country}}",
+    "locationUnclear": "{{places}} (Ort unklar)",
+    "nearArea": "{{places}} (bei {{area}})",
+    "anywhere": "weltweit",
+    "notStated": "nicht angegeben",
+    "delivery": "{{channel}}: {{state}}",
+    "channel": {
+      "discord": "Discord"
+    },
+    "state": {
+      "pending": "wartend",
+      "sent": "gesendet",
+      "failed": "fehlgeschlagen",
+      "cancelled": "abgebrochen"
+    },
+    "stateWithReason": "{{state}} ({{reason}})"
+  }
+}

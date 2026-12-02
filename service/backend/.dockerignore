@@ -1,0 +1,13 @@
+# Not needed to build the image. vendor/ stays: the DEPS=vendor build reads it.
+bin/
+*.test
+*.out
+.golangci.yml
+.dockerignore
+Dockerfile
+README.md
+scripts/test.sh
+scripts/lint.sh
+scripts/lint-spec.sh
+scripts/build-image.sh
+scripts/vendor.sh

@@ -1,0 +1,89 @@
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-md);
+  padding: var(--mantine-spacing-lg);
+  border-color: var(--cve-border);
+  background-color: var(--cve-surface);
+}
+
+.card[data-health='failed'],
+.card[data-health='blocked'] {
+  border-top: 3px solid var(--mantine-color-red-filled);
+}
+
+.card[data-health='partial'] {
+  border-top: 3px solid var(--mantine-color-accent-filled);
+}
+
+.cardHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--mantine-spacing-md);
+}
+
+.cardTitle {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mantine-spacing-xs);
+}
+
+.nameLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--mantine-color-text);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--mantine-spacing-xs) var(--mantine-spacing-md);
+}
+
+.block {
+  padding-top: var(--mantine-spacing-md);
+  border-top: 1px solid var(--cve-border);
+}
+
+.blockTitle {
+  letter-spacing: 0.04em;
+  margin-bottom: var(--mantine-spacing-xs);
+}
+
+.actions {
+  margin-top: auto;
+  padding-top: var(--mantine-spacing-md);
+  border-top: 1px solid var(--cve-border);
+}
+
+.interval {
+  flex: 1;
+  max-width: 14rem;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--mantine-spacing-sm);
+}
+
+.drawerHeader {
+  border-bottom: 1px solid var(--cve-border);
+}
+
+.historyList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}

@@ -1,0 +1,233 @@
+# The tech dictionary of the listings module's extraction (D-14): one canonical technology per line.
+#
+#   canonical | category | aliases (comma-separated) | implies (comma-separated, optional)
+#
+# Aliases are matched in a posting's tags (whole tag, any case) and in its title and description
+# (as a whole token: not inside a longer word, so "java" never matches "javascript"). Markers:
+#   =Alias   case-sensitive in text ("React" the library, not "react" the verb)
+#   ~Alias   ambiguous: case-sensitive and only with technical context in text: followed by a role
+#            word ("Go developer"), in parentheses ("(Go)"), or next to another technology in a
+#            list ("Go/Golang", "Python, Go"); always matched as a tag
+#   !Alias   tags only (the letter R)
+# The canonical name is an alias too unless it is listed with a marker.
+# Categories: language, backend, frontend, mobile, data, database, devops, cloud, testing, tool.
+
+# Languages
+Go | language | ~Go, golang, go-lang, go lang
+Java | language | java, java 8, java 11, java 17, java 21, jvm
+JavaScript | language | javascript, =JS, java script, ecmascript, es6, vanilla js
+TypeScript | language | typescript, =TS
+Python | language | python, python3, python 3
+C | language | ~C, ansi c, embedded c
+C++ | language | c++, cpp, cplusplus, modern c++
+C# | language | c#, csharp, c sharp
+Rust | language | =Rust, rustlang
+Ruby | language | ~Ruby
+PHP | language | php, php8, php 8
+Kotlin | language | kotlin
+Swift | language | =Swift, swiftui
+Objective-C | language | objective-c, objective c, objc
+Scala | language | =Scala
+Elixir | language | elixir
+Erlang | language | erlang
+Haskell | language | haskell
+Clojure | language | clojure
+F# | language | f#, fsharp
+Dart | language | =Dart
+R | language | !R, rstats, r-lang, r language, r programming
+Perl | language | =Perl
+Lua | language | =Lua
+Bash | language | bash, shell scripting, shell script
+PowerShell | language | powershell
+Groovy | language | =Groovy
+Julia | language | ~Julia
+Solidity | language | solidity
+Zig | language | =Zig
+OCaml | language | ocaml
+Visual Basic | language | vb.net, visual basic, vba
+COBOL | language | cobol
+Fortran | language | fortran
+MATLAB | language | matlab
+Delphi | language | delphi, object pascal
+Pascal | language | ~Pascal
+SQL | language | sql
+GraphQL | backend | graphql
+HTML | frontend | html, html5
+CSS | frontend | css, css3
+
+# Backend frameworks and runtimes
+Node.js | backend | node.js, nodejs, ~Node, node js
+Deno | backend | =Deno
+Bun | backend | =Bun
+Express | backend | express.js, expressjs, ~Express
+NestJS | backend | nestjs, nest.js
+Spring | backend | spring boot, springboot, spring framework, spring cloud, ~Spring
+Quarkus | backend | quarkus
+Micronaut | backend | micronaut
+Hibernate | backend | hibernate
+.NET | backend | .net, dotnet, .net core, dot net, .net framework
+ASP.NET | backend | asp.net, asp.net core, aspnet | .NET
+Entity Framework | backend | entity framework, ef core
+Django | backend | django
+Flask | backend | =Flask
+FastAPI | backend | fastapi
+Ruby on Rails | backend | ruby on rails, =Rails, ror | Ruby
+Laravel | backend | laravel | PHP
+Symfony | backend | symfony | PHP
+Phoenix | backend | phoenix framework | Elixir
+gRPC | backend | grpc
+REST | backend | rest api, restful, rest apis, =REST
+Microservices | backend | microservices, micro-services, microservice architecture
+Gin | backend | gin-gonic, gin framework | Go
+Ktor | backend | ktor | Kotlin
+Akka | backend | akka
+Celery | backend | celery
+RabbitMQ | backend | rabbitmq
+Kafka | data | kafka, apache kafka
+NATS | backend | =NATS
+ActiveMQ | backend | activemq
+Redis | database | redis
+Elasticsearch | database | elasticsearch, elastic search, opensearch, elk
+Solr | database | =Solr, apache solr
+
+# Frontend
+React | frontend | =React, react.js, reactjs, react js
+Next.js | frontend | next.js, nextjs | React
+Vue.js | frontend | =Vue, vue.js, vuejs, vue 3
+Nuxt | frontend | nuxt, nuxt.js, nuxtjs | Vue.js
+Angular | frontend | angular, angularjs, angular.js
+Svelte | frontend | svelte, sveltekit
+Ember.js | frontend | ember.js, emberjs
+jQuery | frontend | jquery
+htmx | frontend | htmx
+Alpine.js | frontend | alpine.js, alpinejs
+Redux | frontend | redux
+Tailwind CSS | frontend | tailwind, tailwindcss, tailwind css
+Sass | frontend | sass, scss
+Webpack | frontend | webpack
+Vite | frontend | =Vite
+Storybook | frontend | storybook
+Material UI | frontend | material ui, material-ui, mui
+Bootstrap | frontend | =Bootstrap
+Three.js | frontend | three.js, threejs
+WebAssembly | frontend | webassembly, wasm
+D3.js | frontend | d3.js, d3js
+
+# Mobile
+Android | mobile | android
+iOS | mobile | ios
+React Native | mobile | react native, react-native
+Flutter | mobile | flutter | Dart
+Xamarin | mobile | xamarin
+Jetpack Compose | mobile | jetpack compose
+Ionic | mobile | =Ionic
+
+# Data and machine learning
+Spark | data | apache spark, pyspark, =Spark
+Hadoop | data | hadoop
+Airflow | data | airflow, apache airflow
+dbt | data | =dbt
+Flink | data | ~Flink, apache flink
+Pandas | data | pandas
+NumPy | data | numpy
+TensorFlow | data | tensorflow
+PyTorch | data | pytorch
+scikit-learn | data | scikit-learn, sklearn, scikit learn
+Machine Learning | data | machine learning, =ML
+LLM | data | =LLM, =LLMs, large language models
+Snowflake | data | =Snowflake
+Databricks | data | databricks
+BigQuery | data | bigquery, big query
+Redshift | data | redshift
+Power BI | data | power bi, powerbi
+Tableau | data | =Tableau
+Looker | data | =Looker
+LangChain | data | langchain, langgraph
+
+# Databases
+PostgreSQL | database | postgresql, postgres, psql, postgre
+MySQL | database | mysql
+MariaDB | database | mariadb
+SQL Server | database | sql server, mssql, ms sql, t-sql, tsql, microsoft sql server
+Oracle Database | database | oracle db, oracle database, pl/sql, plsql, =Oracle
+SQLite | database | sqlite
+MongoDB | database | mongodb, mongo
+Cassandra | database | cassandra
+DynamoDB | database | dynamodb
+CouchDB | database | couchdb
+Neo4j | database | neo4j
+ClickHouse | database | clickhouse
+CockroachDB | database | cockroachdb
+TimescaleDB | database | timescaledb, timescale
+InfluxDB | database | influxdb
+Firebase | database | firebase
+Supabase | database | supabase
+NoSQL | database | nosql
+
+# DevOps and infrastructure
+Docker | devops | docker, dockerfile, docker compose, docker-compose
+Kubernetes | devops | kubernetes, k8s, kube, openshift
+Helm | devops | =Helm, helm charts
+Terraform | devops | terraform
+Pulumi | devops | pulumi
+Ansible | devops | ansible
+Puppet | devops | =Puppet
+Chef | devops | ~Chef, chef infra
+Jenkins | devops | jenkins
+GitLab CI | devops | gitlab ci, gitlab-ci, gitlab ci/cd
+GitHub Actions | devops | github actions
+CircleCI | devops | circleci
+Argo CD | devops | argocd, argo cd
+CI/CD | devops | ci/cd, cicd, continuous integration, continuous delivery, continuous deployment
+Git | tool | git
+GitLab | tool | gitlab
+Linux | devops | linux, unix
+Nginx | devops | nginx
+Prometheus | devops | prometheus
+Grafana | devops | grafana
+OpenTelemetry | devops | opentelemetry, otel
+Datadog | devops | datadog
+Istio | devops | istio
+Vault | devops | ~Vault, hashicorp vault
+Serverless | cloud | serverless
+OpenStack | cloud | openstack
+Yocto | devops | yocto, yocto project
+
+# Cloud
+AWS | cloud | aws, amazon web services, aws lambda, amazon aws
+GCP | cloud | gcp, google cloud, google cloud platform
+Azure | cloud | azure, microsoft azure
+Cloudflare | cloud | cloudflare
+DigitalOcean | cloud | digitalocean, digital ocean
+Heroku | cloud | heroku
+Vercel | cloud | vercel
+
+# Testing
+Jest | testing | =Jest
+Cypress | testing | cypress
+Playwright | testing | playwright
+Selenium | testing | selenium
+JUnit | testing | junit
+pytest | testing | pytest
+Testing Library | testing | testing library, react testing library
+Vitest | testing | vitest
+
+# Tools and practices
+Jira | tool | =Jira
+Figma | tool | figma
+Unity | tool | =Unity, unity3d
+Unreal Engine | tool | unreal engine, ue5, ue4
+SAP | tool | =SAP, sap abap
+ABAP | language | abap
+Salesforce | tool | salesforce, =Apex
+Dynamics 365 | tool | dynamics 365, d365, dynamics crm, dynamics ax
+Shopify | tool | shopify
+WordPress | tool | wordpress
+Magento | tool | magento
+OAuth | backend | oauth, oauth2, openid connect, oidc
+WebSockets | backend | websocket, websockets
+SOAP | backend | =SOAP
+IBM MQ | backend | ibm mq, websphere mq, mqseries
+Maven | tool | =Maven, apache maven
+Gradle | tool | gradle
+Blockchain | tool | blockchain, web3

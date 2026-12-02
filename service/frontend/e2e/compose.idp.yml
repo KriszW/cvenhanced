@@ -1,0 +1,130 @@
+# E2E stack exercising real OpenID Connect authentication via the built-in Go IdP (service/idp)
+# and the hardened nginx reverse proxy (infra/homelab/proxy) on one origin.
+# Usage:
+#   E2E_SESSION_SIGNING_KEY="$(openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048)" \
+#   docker compose -f service/frontend/e2e/compose.idp.yml --profile run run --rm --build e2e
+services:
+  postgres:
+    image: postgres:18.7-alpine3.23
+    environment:
+      POSTGRES_PASSWORD: throwaway-e2e-only
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  idp:
+    build:
+      context: ../../idp
+    image: ${IDP_IMAGE:-cvenhanced-idp:dev}
+    environment:
+      SECRETS_PROVIDER: env
+      DB_OWNER_PASSWORD: throwaway-e2e-only
+      OIDC_CLIENT_SECRET: throwaway-oidc-e2e-secret
+      IDP_PORT: "8081"
+      IDP_BASE_PATH: /idp
+      IDP_ISSUER_URL: ${E2E_ORIGIN:-http://localhost:8080}/idp
+      IDP_CLIENT_ID: cvenhanced
+      IDP_REDIRECT_URIS: ${E2E_ORIGIN:-http://localhost:8080}/api/auth/callback
+      IDP_POST_LOGOUT_REDIRECT_URIS: ${E2E_ORIGIN:-http://localhost:8080}/
+      IDP_DATABASE_HOST: postgres
+      IDP_DATABASE_NAME: postgres
+      IDP_DATABASE_USER: postgres
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/app/idp", "healthcheck"]
+      interval: 2s
+      timeout: 3s
+      start_period: 20s
+      retries: 20
+
+  backend:
+    image: ${BACKEND_IMAGE:-cvenhanced-backend:dev}
+    environment:
+      SERVICE_ENV: local
+      SERVICE_DATABASE_HOST: postgres
+      SERVICE_DATABASE_USER: postgres
+      SERVICE_DATABASE_NAME: postgres
+      SECRETS_PROVIDER: env
+      DB_OWNER_PASSWORD: throwaway-e2e-only
+      OIDC_CLIENT_SECRET: throwaway-oidc-e2e-secret
+      SESSION_SIGNING_KEY: ${E2E_SESSION_SIGNING_KEY:-}
+      SERVICE_IDENTITY_LOCALOWNER: "false"
+      SERVICE_IDENTITY_ALLOWEDORIGINS: "${E2E_ORIGIN:-http://localhost:8080},http://localhost:${E2E_PORT-8483}"
+      SERVICE_LOGIN_ENABLED: "true"
+      SERVICE_LOGIN_ISSUERURL: ${E2E_ORIGIN:-http://localhost:8080}/idp
+      SERVICE_LOGIN_BACKCHANNELURL: http://idp:8081/idp
+      SERVICE_LOGIN_CLIENTID: cvenhanced
+      SERVICE_LOGIN_REDIRECTURL: ${E2E_ORIGIN:-http://localhost:8080}/api/auth/callback
+      SERVICE_LOGIN_POSTLOGOUTREDIRECTURL: ${E2E_ORIGIN:-http://localhost:8080}/
+      SERVICE_LOGIN_REQUIREDGROUP: cvenhanced-member
+      SERVICE_RENDER_GOTENBERGURL: http://gotenberg:3000
+      SERVICE_LISTINGS_SCHEDULERENABLED: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      gotenberg:
+        condition: service_healthy
+      idp:
+        condition: service_healthy
+
+  gotenberg:
+    image: gotenberg/gotenberg:8.40.0-chromium
+    command:
+      - gotenberg
+      - --gotenberg-hide-banner
+      - --api-timeout=60s
+      - --api-disable-download-from
+      - --webhook-disable
+      - --pdfengines-disable-routes
+      - --chromium-disable-javascript
+      - --chromium-allow-list=^file:///tmp/.*
+      - --chromium-deny-private-ips
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:3000/health"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  frontend:
+    image: ${FRONTEND_IMAGE:-cvenhanced-frontend:dev}
+
+  proxy:
+    build:
+      context: ../../../infra/homelab/proxy
+    image: cvenhanced-oidc-e2e-proxy:dev
+    ports:
+      - "127.0.0.1:${E2E_PORT-8483}:8080"
+    environment:
+      NGINX_ENTRYPOINT_QUIET_LOGS: "1"
+      CVE_IDP_ENABLED: "true"
+    depends_on:
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_healthy
+      idp:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8081/healthz"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  e2e:
+    profiles: ["run"]
+    build:
+      context: ..
+      dockerfile: e2e/Dockerfile
+    image: cvenhanced-frontend-e2e:dev
+    command: ["npx", "playwright", "test", "--config", "playwright.idp.config.ts"]
+    environment:
+      E2E_BASE_URL: ${E2E_ORIGIN:-http://localhost:8080}
+      CI: "1"
+    network_mode: service:proxy
+    depends_on:
+      proxy:
+        condition: service_healthy

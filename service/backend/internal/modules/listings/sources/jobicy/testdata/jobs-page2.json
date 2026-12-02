@@ -1,0 +1,95 @@
+{
+ "apiVersion": "2.3.05",
+ "documentationUrl": "https://jobi.cy/apidocs",
+ "unifiedEndpoint": "https://jobicy.com/api/jobs",
+ "friendlyNotice": "Thanks for using Jobicy API! Please ensure Jobicy is clearly credited with a direct link to the source, and all application buttons redirect to the original job URL provided in this feed. That’s all! You might be building something amazing, we wish you the best of luck!",
+ "jobCount": 4,
+ "lastUpdate": "2026-11-25T03:25:18+00:00",
+ "nextCursor": null,
+ "hasMore": false,
+ "appliedFilters": {
+  "count": 100,
+  "industry": "engineering",
+  "cursor": "AwAAAABrCqeuAAAAAGsGVlwAAAAAAAJlRE0zVhQkI8JYfGeOL2bNeSwvpjGOV7-iA1vhuPyR3yEvdsUtbDDeaLVKy00Bl9tvzG8g92WOX8l7LZSksXQItpo"
+ },
+ "jobs": [
+  {
+   "id": 156945,
+   "url": "https://jobicy.com/jobs/156945-distributed-systems-engineer-3",
+   "jobSlug": "156945-distributed-systems-engineer-3",
+   "jobTitle": "Distributed Systems Engineer",
+   "companyName": "Canonical",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2025/06/b4d068a9-221-1.png",
+   "jobIndustry": [
+    "Software Engineering"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobGeo": "Anywhere",
+   "jobLevel": "Senior",
+   "jobExcerpt": "Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise init",
+   "jobDescription": "<p>Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation, and IoT. Our customers include the world's leading public cloud and silicon providers, and industry leaders in many sectors. The company is a pioneer of global distributed collaboration, with 1200+ colleagues in 75+ countries and very few office-based roles. Teams meet two to four times yearly in person, in interesting locations around the world, to align on strategy and execution.</p>",
+   "pubDate": "2026-11-25T03:25:18+00:00"
+  },
+  {
+   "id": 156940,
+   "url": "https://jobicy.com/jobs/156940-software-engineer-storage",
+   "jobSlug": "156940-software-engineer-storage",
+   "jobTitle": "Software Engineer - Storage",
+   "companyName": "Supabase",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2026/06/611d3bfa-221.png",
+   "jobIndustry": [
+    "Software Engineering"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobGeo": "Anywhere",
+   "jobLevel": "Any",
+   "jobExcerpt": "About Supabase Supabase is the Postgres development platform, built by developers for developers. We provide a complete backend solution including Database, Auth, Storage, Edge Functions, Realtime, an",
+   "jobDescription": "<h3><strong>About Supabase</strong></h3>\n<p>Supabase is the Postgres development platform, built by developers for developers. We provide a complete backend solution including Database, Auth, Storage, Edge Functions, Realtime, and Vector Search. All services are deeply integrated and designed for growth.</p>\n<h3><strong>About the Role</strong></h3>\n<p><a href=\"https://supabase.com/docs/guides/storage\" rel=\"nofollow ugc noopener\" target=\"_blank\">Supabase Storage</a> is a scalable and high performance object storage service and is one of our fastest growing services. The current landscape of tools for uploading, storing, processing and delivering assets is complicated. Developers are forced to think about regions, caching, codecs and security before they can start uploading anything.</p>",
+   "pubDate": "2026-11-25T03:25:15+00:00"
+  },
+  {
+   "id": 151197,
+   "url": "https://jobicy.com/jobs/151197-c-rust-graphics-and-windowing-system-software-engineer-mir",
+   "jobSlug": "151197-c-rust-graphics-and-windowing-system-software-engineer-mir",
+   "jobTitle": "C++/Rust Graphics and Windowing System Software Engineer - Mir",
+   "companyName": "Canonical",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2025/06/b4d068a9-221-1.png",
+   "jobIndustry": [
+    "Software Engineering"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobGeo": "APAC,  EMEA",
+   "jobLevel": "Any",
+   "jobExcerpt": "Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise init",
+   "jobDescription": "<p>Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation, and IoT. Our customers include the world's leading public cloud and silicon providers, and industry leaders in many sectors. The company is a pioneer of global distributed collaboration, with 1200+ colleagues in 75+ countries and very few office-based roles. Teams meet two to four times yearly in person, in interesting locations around the world, to align on strategy and execution.</p>",
+   "pubDate": "2026-11-23T03:25:31+00:00"
+  },
+  {
+   "id": 151308,
+   "url": "https://jobicy.com/jobs/151308-senior-software-engineer-backend-usa-only-100-remote",
+   "jobSlug": "151308-senior-software-engineer-backend-usa-only-100-remote",
+   "jobTitle": "Senior Software Engineer – Backend (USA Only - 100% Remote)",
+   "companyName": "Close",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2020/09/Closeio.png",
+   "jobIndustry": [
+    "Software Engineering"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobGeo": "USA",
+   "jobLevel": "Senior",
+   "jobExcerpt": "About Us Since 2013, we’ve been building a CRM that gets out of your way and helps your team sell more, faster. Now we’re building AI into every part of it, so Close does the busywork and your team do",
+   "jobDescription": "<h3>About Us</h3>\n<p>Since 2013, we’ve been building a CRM that gets out of your way and helps your team sell more, faster. Now we’re building AI into every part of it, so Close does the busywork and your team does the selling. No manual data entry, no 10-click workflows. Just communication-first, AI-powered sales software designed to help you succeed and scale.</p>\n<p>We're bootstrapped and profitable which means we answer to our customers and play by our rules. We're proud of our 120-person, 100% remote team, focused on building Close so that no small, scaling business fails because it can't figure out sales.</p>",
+   "pubDate": "2026-11-23T03:25:22+00:00"
+  }
+ ],
+ "statusCode": 200,
+ "success": true
+}

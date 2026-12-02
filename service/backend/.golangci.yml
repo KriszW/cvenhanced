@@ -1,0 +1,68 @@
+# golangci-lint v2 configuration. Run it in its pinned container: scripts/lint.sh (README).
+version: "2"
+
+run:
+  timeout: 5m
+  build-tags:
+    - integration
+
+linters:
+  default: standard
+  enable:
+    - bodyclose
+    - copyloopvar
+    - errorlint
+    - gosec
+    - misspell
+    - nilerr
+    - noctx
+    - nolintlint
+    - revive
+    - unconvert
+    - unparam
+    - whitespace
+  settings:
+    revive:
+      rules:
+        - name: exported
+          arguments:
+            - disableStutteringCheck
+        - name: package-comments
+        - name: var-naming
+        - name: receiver-naming
+        - name: indent-error-flow
+        - name: error-strings
+        - name: errorf
+        - name: blank-imports
+        - name: context-as-argument
+        - name: unused-parameter
+          disabled: true
+  exclusions:
+    generated: strict
+    presets:
+      - std-error-handling
+    rules:
+      # Tests may be terse: no doc comments, fixtures with fixed values, and httptest.NewRequest
+      # (its context is the test's).
+      - path: _test\.go
+        linters:
+          - gosec
+          - noctx
+          - revive
+          - unparam
+      # Inlined shared base keeps its original exported names and package layout.
+      - path: ^internal/infra/
+        linters:
+          - revive
+
+issues:
+  # Show every finding, not the first few of a kind.
+  max-issues-per-linter: 0
+  max-same-issues: 0
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  exclusions:
+    generated: strict

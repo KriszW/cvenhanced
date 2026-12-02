@@ -1,0 +1,6 @@
+# Build output of the browser-test build and Playwright's own files (dist/ and node_modules/
+# are ignored at the repository root).
+dist-e2e/
+.e2e-profile/
+test-results/
+playwright-report/

@@ -1,0 +1,127 @@
+{{- /* The CV as one self-contained HTML page: no scripts, no external resources. The view (view.go)
+     decides what is shown and in which order; this file only lays it out. */ -}}
+<!doctype html>
+<html lang="{{.Lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="CVEnhanced">
+<title>{{.Title}}</title>
+<style>{{.CSS}}</style>
+</head>
+<body class="t-{{.Template}}">
+<main class="page">
+{{- if eq .Template "modern_two_column"}}
+{{template "header" .}}
+<div class="columns">
+<aside class="sidebar">
+{{- if .Contact}}
+<section class="section section-contact" id="cv-contact" aria-labelledby="cv-contact-h">
+<h2 id="cv-contact-h">{{.ContactHeading}}</h2>
+{{template "contact" .Contact}}
+</section>
+{{- end}}
+{{- range .Sidebar}}
+{{template "section" .}}
+{{- end}}
+</aside>
+<div class="main">
+{{- range .Main}}
+{{template "section" .}}
+{{- end}}
+</div>
+</div>
+{{- else}}
+{{template "header" .}}
+{{- range .Sections}}
+{{template "section" .}}
+{{- end}}
+{{- end}}
+</main>
+</body>
+</html>
+
+{{define "header" -}}
+<header class="cv-header">
+{{- if .PhotoURI}}
+<img class="photo" src="{{.PhotoURI}}" alt="{{.PhotoAlt}}">
+{{- end}}
+<div class="identity">
+<h1>{{.Name}}</h1>
+{{- with .Headline}}
+<p class="headline">{{.}}</p>
+{{- end}}
+{{- if and .Contact (ne .Template "modern_two_column")}}
+{{template "contact" .Contact}}
+{{- end}}
+</div>
+</header>
+{{- end}}
+
+{{define "contact" -}}
+<ul class="contact">
+{{- range .}}
+<li class="contact-{{.Kind}}">{{if .Label}}<span class="contact-label">{{.Label}}: </span>{{end}}{{if .Href}}<a href="{{.Href}}">{{.Text}}</a>{{else}}{{.Text}}{{end}}</li>
+{{- end}}
+</ul>
+{{- end}}
+
+{{define "section" -}}
+<section class="section section-{{.Kind}}" id="{{.ID}}" aria-labelledby="{{.ID}}-h">
+<h2 id="{{.ID}}-h">{{.Heading}}</h2>
+{{- if eq .Kind "text"}}
+<p class="text">{{.Text}}</p>
+{{- else if eq .Kind "skills"}}
+<ul class="skills">
+{{- range .Entries}}
+<li><span class="item-name">{{.Title}}</span>{{with .MetaLine}} <span class="muted">({{.}})</span>{{end}}{{if .Keywords}}<span class="item-sep">: </span><span class="item-keywords">{{join .Keywords ", "}}</span>{{end}}</li>
+{{- end}}
+</ul>
+{{- else if eq .Kind "languages"}}
+<ul class="languages">
+{{- range .Entries}}
+<li><span class="item-name">{{.Title}}</span><span class="item-sep"> – </span><span class="muted">{{.MetaLine}}</span></li>
+{{- end}}
+</ul>
+{{- else if eq .Kind "tags"}}
+<ul class="tags">
+{{- range .Entries}}
+<li><span class="item-name">{{.Title}}</span>{{if .Keywords}} <span class="muted">({{join .Keywords ", "}})</span>{{end}}</li>
+{{- end}}
+</ul>
+{{- else}}
+{{- range .Entries}}
+<article class="entry">
+<div class="entry-head">
+<h3>{{.Title}}{{with .Subtitle}}<span class="entry-sub">, {{.}}</span>{{end}}</h3>
+{{- with .Dates}}
+<p class="dates">{{.}}</p>
+{{- end}}
+</div>
+{{- with .MetaLine}}
+<p class="meta">{{.}}</p>
+{{- end}}
+{{- with .Text}}
+<p class="text">{{.}}</p>
+{{- end}}
+{{- with .Bullets}}
+<ul class="bullets">
+{{- range .}}
+<li>{{.}}</li>
+{{- end}}
+</ul>
+{{- end}}
+{{- with .Courses}}
+<p class="courses">{{.}}</p>
+{{- end}}
+{{- with .Keywords}}
+<p class="keywords">{{join . " · "}}</p>
+{{- end}}
+{{- if .Link}}
+<p class="link"><a href="{{.Link}}">{{.LinkText}}</a></p>
+{{- end}}
+</article>
+{{- end}}
+{{- end}}
+</section>
+{{- end}}

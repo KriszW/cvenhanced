@@ -1,0 +1,53 @@
+# CI override of compose.yml (.github/workflows/ci.yml). The runner avoids host-bound secret files:
+# daemon, which cannot see files in the job container, so nothing may be bind-mounted from there:
+#   - the secrets come from throwaway values in the job's environment (CVE_CI_POSTGRES_PASSWORD,
+#     CVE_CI_DB_OWNER_PASSWORD, CVE_CI_OIDC_CLIENT_SECRET, CVE_CI_SESSION_SIGNING_KEY), which
+#     compose copies into each container's /run/secrets.
+# Use it as the second file: COMPOSE_FILE=infra/homelab/compose.yml:infra/homelab/compose.ci.yml
+services:
+  idp:
+    environment:
+      IDP_ISSUER_URL: http://proxy:8080/idp
+      IDP_REDIRECT_URIS: http://proxy:8080/api/auth/callback
+      IDP_POST_LOGOUT_REDIRECT_URIS: http://proxy:8080/
+    volumes: !reset []
+    secrets:
+      - source: db_owner_password
+        target: DB_OWNER_PASSWORD
+      - source: oidc_client_secret
+        target: OIDC_CLIENT_SECRET
+    read_only: false
+
+  backend:
+    environment:
+      # Automated CI smoke stacks never scrape live job boards.
+      SERVICE_LISTINGS_SCHEDULERENABLED: "false"
+      SERVICE_IDENTITY_ALLOWEDORIGINS: http://proxy:8080,http://localhost:${CVE_PORT:-8480},http://127.0.0.1:${CVE_PORT:-8480}
+      SERVICE_LOGIN_ISSUERURL: http://proxy:8080/idp
+      SERVICE_LOGIN_BACKCHANNELURL: http://idp:8081/idp
+      SERVICE_LOGIN_REDIRECTURL: http://proxy:8080/api/auth/callback
+      SERVICE_LOGIN_POSTLOGOUTREDIRECTURL: http://proxy:8080/
+    # No secrets folder: DB/OIDC secrets copied in by compose, which refuses to copy into a
+    # read-only container.
+    volumes: !reset []
+    secrets:
+      - source: db_owner_password
+        target: DB_OWNER_PASSWORD
+      - source: oidc_client_secret
+        target: OIDC_CLIENT_SECRET
+      - source: session_signing_key
+        target: SESSION_SIGNING_KEY
+    read_only: false
+
+  db-bootstrap:
+    read_only: false
+
+secrets:
+  postgres_password: !override
+    environment: CVE_CI_POSTGRES_PASSWORD
+  db_owner_password: !override
+    environment: CVE_CI_DB_OWNER_PASSWORD
+  oidc_client_secret:
+    environment: CVE_CI_OIDC_CLIENT_SECRET
+  session_signing_key:
+    environment: CVE_CI_SESSION_SIGNING_KEY

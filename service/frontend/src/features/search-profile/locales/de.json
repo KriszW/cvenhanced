@@ -1,0 +1,61 @@
+{
+  "nav": {
+    "title": "Suchprofil"
+  },
+  "title": "Suchprofil",
+  "description": "Die Begriffe, nach denen CVEnhanced sucht: Rollen (Berufsbezeichnungen) und Fähigkeiten (Technologien). Quellen suchen mit den Rollen; nach Technologien geordnete Quellen nutzen die Fähigkeiten.",
+  "loading": "Suchprofil wird geladen…",
+  "terms": {
+    "roles": "Rollen",
+    "skills": "Fähigkeiten",
+    "rolesEmpty": "Noch keine Rollen.",
+    "skillsEmpty": "Noch keine Fähigkeiten.",
+    "count": "{{count}} von {{max}} Begriffen",
+    "remove": "{{term}} entfernen",
+    "toSkill": "{{term}} zu Fähigkeit machen",
+    "toRole": "{{term}} zu Rolle machen"
+  },
+  "add": {
+    "label": "Begriff hinzufügen",
+    "placeholder": "z. B. Backend-Entwickler oder Go",
+    "kind": "Art des neuen Begriffs",
+    "role": "Rolle",
+    "skill": "Fähigkeit",
+    "submit": "Hinzufügen",
+    "duplicate": "Dieser Begriff steht bereits in der Liste.",
+    "tooLong": "Höchstens {{max}} Zeichen.",
+    "full": "Die Liste ist voll ({{max}} Begriffe)."
+  },
+  "save": {
+    "submit": "Speichern",
+    "reset": "Änderungen verwerfen",
+    "unsaved": "Es gibt ungespeicherte Änderungen.",
+    "saved": "Suchprofil gespeichert."
+  },
+  "cv": {
+    "title": "Vorschläge aus deinem Lebenslauf",
+    "privacy": "Vorschläge werden lokal ermittelt, ohne deinen Lebenslauf an externe Server zu senden; hochgeladene Dateien werden nicht gespeichert.",
+    "fromMainCv": "Aus Haupt-Lebenslauf vorschlagen",
+    "orUpload": "oder Lebenslauf-Datei scannen",
+    "mainCvMissingTitle": "Noch kein Haupt-Lebenslauf gespeichert",
+    "mainCvMissingBody": "Speichere zuerst deinen Haupt-Lebenslauf oder lade unten eine Datei für Rollen- und Fähigkeitsvorschläge hoch.",
+    "openMainCv": "Haupt-Lebenslauf öffnen",
+    "drop": "Lebenslauf hier ablegen: PDF, DOCX oder Text, höchstens 5 MB.",
+    "dropLabel": "Lebenslauf-Ablagebereich",
+    "choose": "Datei auswählen",
+    "reading": "Lebenslauf wird gelesen…",
+    "tooLarge": "Diese Datei ist größer als 5 MB.",
+    "nothing": "In diesem Lebenslauf wurden keine Rollen oder Fähigkeiten gefunden.",
+    "roles": "Vorgeschlagene Rollen",
+    "skills": "Vorgeschlagene Fähigkeiten",
+    "mentioned_one": "einmal erwähnt",
+    "mentioned_other": "{{count}}-mal erwähnt",
+    "mentionedInList_one": "einmal erwähnt, bereits in der Liste",
+    "mentionedInList_other": "{{count}}-mal erwähnt, bereits in der Liste",
+    "addSelected_one": "{{count}} ausgewählten Begriff hinzufügen",
+    "addSelected_other": "{{count}} ausgewählte Begriffe hinzufügen",
+    "added_one": "{{count}} Begriff hinzugefügt. Speichere, um ihn zu behalten.",
+    "added_other": "{{count}} Begriffe hinzugefügt. Speichere, um sie zu behalten.",
+    "dismiss": "Vorschläge schließen"
+  }
+}

@@ -1,0 +1,363 @@
+{
+ "data": {
+  "jobsSearchform": {
+   "page": 1
+  },
+  "jobsSearchList": {
+   "jobsListHeader": {
+    "count": "33"
+   },
+   "activeJobsCount": 15,
+   "loadMoreJobsButton": {
+    "active": true,
+    "number": 1,
+    "next": 2,
+    "showLoadingDots": false
+   },
+   "activeItems": {
+    "items": [
+     {
+      "jobsItem": {
+       "id": "10038230",
+       "link": "https://www.karriere.at/jobs/10038230",
+       "title": "Backend Developer - C# / .NET / Blazor (m/w/d)",
+       "company": {
+        "name": "Sportsbook Software GmbH"
+       },
+       "locations": [
+        {
+         "name": "Wien 22. Bezirk (Donaustadt)"
+        }
+       ],
+       "isHomeOffice": false,
+       "employmentTypes": "Vollzeit",
+       "salary": "ab 60.000 € jährlich",
+       "date": "vor 3 Tagen veröffentlicht",
+       "pushedJob": false,
+       "isActive": true
+      }
+     },
+     {
+      "jobsItem": {
+       "id": "7870450",
+       "link": "https://www.karriere.at/jobs/7870450",
+       "title": "Backend Developer (w/m/x)",
+       "company": {
+        "name": "epunkt GmbH"
+       },
+       "locations": [
+        {
+         "name": "Freistadt"
+        },
+        {
+         "name": "Wien"
+        }
+       ],
+       "isHomeOffice": true,
+       "employmentTypes": "Vollzeit",
+       "salary": "3.800 € – 5.000 € monatlich",
+       "date": "Gestern veröffentlicht",
+       "pushedJob": false,
+       "isActive": true
+      }
+     },
+     {
+      "jobsItem": {
+       "id": "7867444",
+       "link": "https://www.karriere.at/jobs/7867444",
+       "title": "Senior .NET Backend Developer (f/m/d)",
+       "company": {
+        "name": "Greentube GmbH"
+       },
+       "locations": [
+        {
+         "name": "Wien"
+        }
+       ],
+       "isHomeOffice": false,
+       "employmentTypes": "Vollzeit",
+       "salary": "ab 58.000 € jährlich",
+       "date": "Gestern veröffentlicht",
+       "pushedJob": false,
+       "isActive": true
+      }
+     },
+     {
+      "jobsItem": {
+       "id": "7904471",
+       "link": "https://www.karriere.at/jobs/7904471",
+       "title": "C#/.NET Backend Developer (m/w/d)",
+       "company": {
+        "name": "IVM Technical Consultants"
+       },
+       "locations": [
+        {
+         "name": "Südliches Wien"
+        }
+       ],
+       "isHomeOffice": true,
+       "employmentTypes": "Vollzeit",
+       "salary": "ab 3.598 € monatlich",
+       "date": "vor 6 Tagen veröffentlicht",
+       "pushedJob": false,
+       "isActive": true
+      }
+     },
+     {
+      "jobsItem": {
+       "id": "7849601",
+       "link": "https://www.karriere.at/jobs/7849601",
+       "title": "Senior Backend Developer (f/m/x) with AI Expertise",
+       "company": {
+        "name": "Raiffeisen Bank International AG"
+       },
+       "locations": [
+        {
+         "name": "Vienna"
+        }
+       ],
+       "isHomeOffice": true,
+       "employmentTypes": "Vollzeit",
+       "salary": "ab 3.725,93 € monatlich",
+       "date": "vor 2 Tagen veröffentlicht",
+       "pushedJob": false,
+       "isActive": true
+      }
+     },
+     {
+      "alarmDisruptor": {
+       "active": true
+      }
+     },
+     {
+      "jobsItem": {
+       "id": "10039060",
+       "link": "https://www.karriere.at/jobs/10039060",
+       "title": "Senior Software Engineer (Frontend | Backend)",
+       "company": {
+        "name": "FiveSquare GmbH"
+       },
+       "locations": [
+        {
+         "name": "Wien"
+        },
+        {
+         "name": "Linz"
+        }
+       ],
+       "isHomeOffice": true,
+       "employmentTypes": "Vollzeit",
+       "salary": "ab 4.000 € monatlich",
+       "date": "12.11.2026",
+       "pushedJob": false,
+       "isActive": true
+      }
+     },
+     {
+      "jobsItem": {
+       "id": "7916957",
+       "link": "https://www.karriere.at/jobs/7916957",
+       "title": "Lead Backend Entwickler:in",
+       "company": {
+        "name": "ÖBB-Konzern"
+       },
+       "locations": [
+        {
+         "name": "Wien 2. Bezirk (Leopoldstadt)"
+        }
+       ],
+       "isHomeOffice": false,
+       "employmentTypes": "Vollzeit",
+       "salary": "ab 56.854 € jährlich",
+       "date": "Gestern veröffentlicht",
+       "pushedJob": false,
+       "isActive": true
+      }
+     },
+     {
+      "jobsItem": {
+       "id": "7888237",
+       "link": "https://www.karriere.at/jobs/7888237",
+       "title": "Backend Engineer for George (all humans)",
+       "company": {
+        "name": "Erste Bank"
+       },
+       "locations": [
+        {
+         "name": "Wien"
+        }
+       ],
+       "isHomeOffice": false,
+       "employmentTypes": "Vollzeit",
+       "salary": "ab 64.554 € jährlich",
+       "date": "Heute veröffentlicht",
+       "pushedJob": false,
+       "isActive": true
+      }
+     },
+     {
+      "jobsItem": {
+       "id": "7901071",
+       "link": "https://www.karriere.at/jobs/7901071",
+       "title": "Senior C#/.NET Developer (w/m/d)",
+       "company": {
+        "name": "STEINER-HITECH GmbH"
+       },
+       "locations": [
+        {
+         "name": "Wien"
+        }
+       ],
+       "isHomeOffice": true,
+       "employmentTypes": "Vollzeit",
+       "salary": "4.500 € – 5.500 € monatlich",
+       "date": "vor 3 Tagen veröffentlicht",
+       "pushedJob": false,
+       "isActive": true
+      }
+     },
+     {
+      "jobsItem": {
+       "id": "7888135",
+       "link": "https://www.karriere.at/jobs/7888135",
+       "title": "Fullstack Entwickler:in - Angular/C#",
+       "company": {
+        "name": "HDI Versicherung AG"
+       },
+       "locations": [
+        {
+         "name": "Wien"
+        }
+       ],
+       "isHomeOffice": true,
+       "employmentTypes": "Vollzeit",
+       "salary": "ab 51.358,86 € jährlich",
+       "date": "vor 4 Tagen veröffentlicht",
+       "pushedJob": false,
+       "isActive": true
+      }
+     },
+     {
+      "contentAd": {
+       "active": true
+      }
+     },
+     {
+      "jobsItem": {
+       "id": "7857446",
+       "link": "https://www.karriere.at/jobs/7857446",
+       "title": "Web-Entwickler (w/m/x)",
+       "company": {
+        "name": "epunkt GmbH"
+       },
+       "locations": [
+        {
+         "name": "Wien"
+        }
+       ],
+       "isHomeOffice": true,
+       "employmentTypes": "Vollzeit",
+       "salary": "ab 4.000 € monatlich",
+       "date": "Heute veröffentlicht",
+       "pushedJob": false,
+       "isActive": true
+      }
+     },
+     {
+      "jobsItem": {
+       "id": "7912055",
+       "link": "https://www.karriere.at/jobs/7912055",
+       "title": "Senior Full Stack Engineer (m/f/x) - Database Observability",
+       "company": {
+        "name": "Dynatrace Austria GmbH"
+       },
+       "locations": [
+        {
+         "name": "Vienna"
+        }
+       ],
+       "isHomeOffice": false,
+       "employmentTypes": "Vollzeit",
+       "salary": "61.000 € – 76.000 € jährlich",
+       "date": "Heute veröffentlicht",
+       "pushedJob": false,
+       "isActive": true
+      }
+     },
+     {
+      "jobsItem": {
+       "id": "7911911",
+       "link": "https://www.karriere.at/jobs/7911911",
+       "title": "Senior Software Engineer (m/w/d)",
+       "company": {
+        "name": "Linsinger Maschinenbau GesmbH"
+       },
+       "locations": [
+        {
+         "name": "Steyrermühl"
+        },
+        {
+         "name": "Wien"
+        }
+       ],
+       "isHomeOffice": false,
+       "employmentTypes": "Vollzeit",
+       "salary": "ab 60.000 € jährlich",
+       "date": "Heute veröffentlicht",
+       "pushedJob": false,
+       "isActive": true
+      }
+     },
+     {
+      "jobsItem": {
+       "id": "7842524",
+       "link": "https://www.karriere.at/jobs/7842524",
+       "title": "Senior Java Fullstack Developer (w/m/d) - Digitale Aktenführung",
+       "company": {
+        "name": "Bundesrechenzentrum GmbH"
+       },
+       "locations": [
+        {
+         "name": "Wien"
+        }
+       ],
+       "isHomeOffice": true,
+       "employmentTypes": "Vollzeit",
+       "salary": "ab 69.011,60 € jährlich",
+       "date": "Gestern veröffentlicht",
+       "pushedJob": false,
+       "isActive": true
+      }
+     },
+     {
+      "jobsItem": {
+       "id": "7885192",
+       "link": "https://www.karriere.at/jobs/7885192",
+       "title": ".NET Core/C# Software Entwickler (m/w) #Linux #Container #SQL #Haubenniveau #Pioniere #ExpertIn #Krisensicher #Missionpossible",
+       "company": {
+        "name": "HR Consulting Alexander Wozak GmbH"
+       },
+       "locations": [
+        {
+         "name": "Wien"
+        }
+       ],
+       "isHomeOffice": true,
+       "employmentTypes": "Vollzeit",
+       "salary": "ab 6.000 € monatlich",
+       "date": "Gestern veröffentlicht",
+       "pushedJob": false,
+       "isActive": true
+      }
+     }
+    ]
+   },
+   "inactiveItems": {
+    "items": []
+   },
+   "jobsEmptyResult": {
+    "visible": false
+   }
+  }
+ }
+}

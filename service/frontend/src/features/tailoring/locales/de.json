@@ -1,0 +1,313 @@
+{
+  "nav": {
+    "title": "Angepasste Lebensläufe"
+  },
+  "title": "Angepasste Lebensläufe",
+  "intro": "Jeder für eine Stellenanzeige angepasste Lebenslauf, der neueste zuerst. Jeder sagt nur das, was in deinem Haupt-Lebenslauf steht.",
+  "list": {
+    "label": "Angepasste Lebensläufe",
+    "empty": "Noch kein angepasster Lebenslauf. Öffne eine Stellenanzeige und wähle „Lebenslauf anpassen“.",
+    "openJobs": "Stellenanzeigen",
+    "untitled": "Unbenannte Stellenanzeige",
+    "made": "Erstellt {{date}}",
+    "score": "{{score}}% Übereinstimmung",
+    "reverted_one": "{{count}} KI-Änderung zurückgesetzt",
+    "reverted_other": "{{count}} KI-Änderungen zurückgesetzt"
+  },
+  "status": {
+    "pending": "Ausstehend",
+    "running": "In Arbeit",
+    "ready": "Fertig",
+    "failed": "Fehlgeschlagen"
+  },
+  "templates": {
+    "ats_classic": "ATS-Klassisch",
+    "modern_two_column": "Modern zweispaltig",
+    "compact": "Kompakt"
+  },
+  "slot": {
+    "title": "Lebenslauf anpassen",
+    "intro": "Eine ehrliche Version deines Haupt-Lebenslaufs für diese Stelle: Nur was in deinem Lebenslauf steht, ausgewählt, sortiert und umformuliert.",
+    "language": "Sprache des Lebenslaufs",
+    "listingLanguage": "Sprache der Anzeige",
+    "template": "Vorlage",
+    "cvTemplate": "Vorlage deines Haupt-Lebenslaufs",
+    "targetPages": "Ziellänge",
+    "noPageLimit": "Kein Seitenlimit",
+    "pageOption_one": "{{count}} Seite",
+    "pageOption_other": "{{count}} Seiten",
+    "coverLetter": "Auch ein Anschreiben verfassen",
+    "submit": "Lebenslauf anpassen",
+    "earlier": "Früher für diese Stelle",
+    "earlierItem": "{{date}} · {{status}}",
+    "earlierScore": "{{date}} · {{score}}% Übereinstimmung",
+    "preview": "Schlagwort-Übereinstimmung ohne KI: {{matched}} von {{total}} ({{score}}%)",
+    "previewNone": "Keine erkennbaren Schlagwörter in den Anforderungen der Anzeige.",
+    "matched": "In deinem Lebenslauf",
+    "missing": "Nicht in deinem Lebenslauf",
+    "noMainCv": "Speichere zuerst deinen Haupt-Lebenslauf: Die Anpassung startet bei ihm.",
+    "openCv": "Haupt-Lebenslauf öffnen"
+  },
+  "ai": {
+    "notConfiguredTitle": "KI ist nicht konfiguriert",
+    "aboutHint": "Für die Anpassung wird ein KI-Anbieter benötigt. Auf der Über-Seite steht, wie du einen Schlüssel hinterlegst.",
+    "openAbout": "Über öffnen"
+  },
+  "detail": {
+    "back": "Angepasste Lebensläufe",
+    "meta": "{{company}} · {{language}} · {{template}}",
+    "source": "Erstellt aus Version {{revision}} deines Haupt-Lebenslaufs",
+    "pageCount_one": "{{count}} Seite",
+    "pageCount_other": "{{count}} Seiten",
+    "targetPages_one": "Ziel: {{count}} Seite",
+    "targetPages_other": "Ziel: {{count}} Seiten",
+    "overTarget": "Es wurden {{pages}} Seiten (Ziel: {{target}}). Wechsle zur Vorlage „Kompakt“ oder blende ältere Einträge unten aus, um zu kürzen.",
+    "statusLabel": "Status",
+    "openListing": "Stellenanzeige öffnen",
+    "working": "Dein Lebenslauf wird für „{{title}}“ angepasst…",
+    "workingHint": "Das dauert meist unter einer Minute. Du kannst die Seite verlassen; das Ergebnis bleibt erhalten.",
+    "failed": "Die Anpassung ist fehlgeschlagen.",
+    "retry": "Erneut versuchen",
+    "honestyNone": "Die Ehrlichkeitsprüfung hat nichts zurückgesetzt: Alle Änderungen stimmen mit deinem Haupt-Lebenslauf überein.",
+    "honesty_one": "{{count}} KI-Änderung wurde zurückgesetzt, damit dein Lebenslauf ehrlich bleibt.",
+    "honesty_other": "{{count}} KI-Änderungen wurden zurückgesetzt, damit dein Lebenslauf ehrlich bleibt.",
+    "showHonesty": "Was und warum",
+    "tabs": {
+      "label": "Ansichten des angepassten Lebenslaufs",
+      "cv": "Angepasster Lebenslauf",
+      "match": "Übereinstimmung",
+      "compare": "Vergleich mit Haupt-Lebenslauf",
+      "letter": "Anschreiben",
+      "prep": "Gesprächsvorbereitung"
+    }
+  },
+  "downloads": {
+    "pdf": "PDF herunterladen",
+    "docx": "DOCX herunterladen",
+    "failed": "Herunterladen fehlgeschlagen."
+  },
+  "match": {
+    "title": "Übereinstimmung",
+    "score": "Übereinstimmungswert",
+    "scoreValue": "{{score}}%",
+    "matched": "Passende Schlagwörter",
+    "gaps": "Lücken",
+    "gapsHint": "Die Anzeige fragt danach, dein Haupt-Lebenslauf weist dies nicht aus. Im angepassten Lebenslauf erscheinen diese Punkte niemals.",
+    "none": "Keine",
+    "requirements": "Anforderungen",
+    "covered": "Abgedeckt",
+    "gap": "Lücke",
+    "evidence": "Gezeigt durch {{items}}",
+    "notes": "Hinweise"
+  },
+  "honesty": {
+    "title": "Zurückgesetzte KI-Änderungen",
+    "intro": "Die KI darf nur auswählen, neu anordnen, ausblenden, umformulieren und übersetzen, was in deinem Haupt-Lebenslauf steht. Diese Änderungen verstießen dagegen und wurden vor dem Speichern zurückgesetzt.",
+    "none": "Nichts musste zurückgesetzt werden.",
+    "kept": "Behalten: {{text}}",
+    "proposed": "Vorgeschlagen: {{text}}",
+    "values": "({{values}})",
+    "userTitle": "Deine Bearbeitungen, die nicht im Haupt-Lebenslauf stehen",
+    "userIntro": "Du kannst deinem Lebenslauf jederzeit eigene Fakten hinzufügen; sie werden hier nur zu deiner Kontrolle aufgeführt.",
+    "letterTitle": "Aus dem Anschreiben entfernt",
+    "rules": {
+      "unknown_item": "Eintrag nicht in deinem Haupt-Lebenslauf",
+      "wrong_section": "Eintrag in einen anderen Abschnitt verschoben",
+      "duplicate_item": "Eintrag doppelt aufgeführt",
+      "fixed_field": "Unternehmen, Einrichtung, Datum, Name, Überschrift oder Kontakt geändert",
+      "translation_not_allowed": "Bezeichnung geändert, obwohl die Lebenslauf-Sprache gleich geblieben ist",
+      "new_number": "Zahl nicht in diesem Eintrag deines Haupt-Lebenslaufs",
+      "skill_not_in_cv": "Fähigkeit oder Schlagwort nicht in deinem Haupt-Lebenslauf",
+      "gap_skill_mentioned": "Fähigkeit aus der Anzeige, die dein Lebenslauf nicht belegt",
+      "highlights_added": "Mehr Aufzählungspunkte als der Eintrag hat",
+      "too_long": "Text länger als im Lebenslauf zulässig"
+    },
+    "sections": {
+      "basics": "Persönliche Daten",
+      "work": "Berufserfahrung",
+      "education": "Ausbildung",
+      "skills": "Fähigkeiten",
+      "projects": "Projekte",
+      "certifications": "Zertifikate",
+      "languages": "Sprachen",
+      "awards": "Auszeichnungen",
+      "publications": "Publikationen",
+      "volunteer": "Ehrenamt",
+      "interests": "Interessen",
+      "custom_sections": "Eigene Abschnitte",
+      "cover_letter": "Anschreiben",
+      "custom": "Eigener Abschnitt"
+    }
+  },
+  "compare": {
+    "intro": "Dein Haupt-Lebenslauf neben dem angepassten, Eintrag für Eintrag. Umformulierte Wörter sind hervorgehoben.",
+    "main": "Haupt-Lebenslauf",
+    "tailored": "Angepasst",
+    "leftOut": "Aus dem angepassten Lebenslauf weggelassen",
+    "unchanged": "Unverändert",
+    "removed": "entfernt",
+    "added": "hinzugefügt",
+    "summary": "Zusammenfassung"
+  },
+  "editor": {
+    "title": "Angepassten Lebenslauf bearbeiten",
+    "hint": "Deine Bearbeitungen gehören dir: Fakten, die nicht im Haupt-Lebenslauf stehen, werden markiert, aber nie entfernt.",
+    "headline": "Überschrift",
+    "summary": "Kurzprofil",
+    "shown": "{{name}} anzeigen",
+    "moveUp": "{{name}} nach oben",
+    "moveDown": "{{name}} nach unten",
+    "leftOut": "Ausgeblendet",
+    "fields": {
+      "summary": "Zusammenfassung",
+      "description": "Beschreibung",
+      "highlights": "Aufzählungspunkte (einer pro Zeile)",
+      "keywords": "Schlagwörter (kommagetrennt)"
+    },
+    "save": "Änderungen speichern",
+    "saved": "Änderungen gespeichert",
+    "unsaved": "Ungespeicherte Änderungen",
+    "discard": "Änderungen verwerfen",
+    "conflict": "Dieser angepasste Lebenslauf wurde anderswo geändert. Lade ihn neu, um fortzufahren.",
+    "reload": "Neu laden"
+  },
+  "preview": {
+    "title": "Vorschau",
+    "frameTitle": "Vorschau des angepassten Lebenslaufs",
+    "note": "Der gespeicherte angepasste Lebenslauf so, wie er als PDF aussieht."
+  },
+  "letter": {
+    "intro": "Ein Anschreiben aus deinem angepassten Lebenslauf und in derselben Sprache. Es gelten dieselben Ehrlichkeitsregeln: Jeder Satz mit einem Fakt außerhalb deines Lebenslaufs wird entfernt.",
+    "tone": "Ton",
+    "tones": {
+      "formal": "Förmlich",
+      "friendly": "Freundlich",
+      "concise": "Prägnant"
+    },
+    "length": "Länge",
+    "lengths": {
+      "short": "Kurz (ca. 150 Wörter)",
+      "medium": "Mittel (ca. 300 Wörter)"
+    },
+    "write": "Anschreiben verfassen",
+    "writeNew": "Neues Schreiben verfassen",
+    "working": "Dein Anschreiben wird verfasst…",
+    "failed": "Das Anschreiben konnte nicht verfasst werden.",
+    "greeting": "Anrede",
+    "paragraphs": "Text (Leerzeile zwischen Absätzen)",
+    "closing": "Grußformel",
+    "signature": "Unterschrift",
+    "editTitle": "Schreiben bearbeiten",
+    "save": "Schreiben speichern",
+    "saved": "Schreiben gespeichert",
+    "conflict": "Dieses Schreiben wurde anderswo geändert. Lade es neu, um fortzufahren."
+  },
+  "prep": {
+    "title": "Gesprächsvorbereitung",
+    "intro": "Wahrscheinliche Fragen zu dieser Stelle, was du auf Basis deines Haupt-Lebenslaufs sagen kannst und wie du ehrlich über Lücken sprichst. Es gelten dieselben Ehrlichkeitsregeln: Jedes Argument verweist auf einen Eintrag in deinem Lebenslauf.",
+    "focus": "Schwerpunkt",
+    "focusHint": "Ohne Auswahl erhältst du eine bunte Mischung aus Fragen.",
+    "count": "Anzahl der Fragen",
+    "generate": "Auf Gespräch vorbereiten",
+    "generateNew": "Neue Version erstellen",
+    "working": "Deine Interviewfragen werden erstellt…",
+    "workingHint": "Das dauert meist unter einer Minute. Du kannst die Seite verlassen; das Ergebnis bleibt erhalten.",
+    "failed": "Die Gesprächsvorbereitung konnte nicht erstellt werden.",
+    "aiMissing": "KI ist nicht konfiguriert, daher kann keine neue Vorbereitung erstellt werden. Gespeicherte bleiben erhalten.",
+    "version": "Version",
+    "versionItem": "Version {{version}} · {{date}}",
+    "versionWorking": "Version {{version}} · {{status}}",
+    "questionsTitle": "Fragen",
+    "questionCount_one": "{{count}} Frage",
+    "questionCount_other": "{{count}} Fragen",
+    "categories": {
+      "role": "Die Rolle",
+      "technical": "Fachlich",
+      "behavioural": "Verhalten",
+      "motivation": "Motivation",
+      "company": "Das Unternehmen",
+      "gap": "Lücken in deinem Lebenslauf"
+    },
+    "whyTheyAsk": "Warum das gefragt wird",
+    "talkingPoints": "Gesprächspunkte",
+    "from": "Aus deinem Lebenslauf: {{items}}",
+    "outline": "Antwortskizze",
+    "gapRequirement": "Fehlende Anforderung: {{requirement}}",
+    "gapStrategy": "Wie du damit umgehst",
+    "notes": "Deine Notizen",
+    "answerDraft": "Deine Antwort",
+    "notesStatus": {
+      "saved": "Gespeichert",
+      "saving": "Wird gespeichert…",
+      "unsaved": "Ungespeicherte Änderungen",
+      "failed": "Nicht gespeichert. Wird bei der nächsten Änderung erneut versucht."
+    },
+    "askThem": "Fragen, die du stellen kannst",
+    "checklist": "Checkliste",
+    "checklistHint": "Hake ab, was du bereits geübt hast; wird mit deinen Notizen gespeichert.",
+    "honestyNone": "Jeder Gesprächspunkt stützt sich auf deinen Haupt-Lebenslauf.",
+    "honesty_one": "{{count}} KI-Vorschlag wurde verworfen, damit deine Antworten ehrlich bleiben.",
+    "honesty_other": "{{count}} KI-Vorschläge wurden verworfen, damit deine Antworten ehrlich bleiben.",
+    "showHonesty": "Was und warum",
+    "hideHonesty": "Ausblenden",
+    "droppedTitle": "Verworfene KI-Vorschläge",
+    "dropped": "Verworfen: {{text}}",
+    "rules": {
+      "unknown_evidence": "Gesprächspunkt verweist nicht auf einen Eintrag im Haupt-Lebenslauf",
+      "new_number": "Zahl nicht in den referenzierten Einträgen",
+      "skill_not_in_cv": "Fähigkeit oder Tool nicht im Haupt-Lebenslauf",
+      "gap_skill_mentioned": "Fähigkeit aus der Anzeige, die dein Lebenslauf nicht zeigt",
+      "gap_claimed": "Lücke als Erfahrung dargestellt",
+      "false_gap": "„Lücke“, die dein Lebenslauf tatsächlich abdeckt",
+      "too_long": "Text länger als zulässig",
+      "duplicate": "Doppelte Frage"
+    },
+    "practice": {
+      "start": "Üben",
+      "title": "Übungsmodus",
+      "position": "Frage {{current}} von {{total}}",
+      "show": "Skizze anzeigen",
+      "hide": "Skizze ausblenden",
+      "previous": "Vorherige Frage",
+      "next": "Nächste Frage",
+      "end": "Üben beenden",
+      "keys": "Antworte zuerst laut, dann vergleiche. Mit den Pfeiltasten wechselst du zwischen den Fragen."
+    },
+    "basic": {
+      "title": "Basis-Vorbereitung ohne KI",
+      "intro": "KI ist nicht konfiguriert; diese Fragen basieren auf den Anforderungen der Anzeige und deiner Übereinstimmung. Hinterlege einen KI-Schlüssel für auf die Stelle zugeschnittene Vorbereitung.",
+      "hint": "Tipp",
+      "questions": {
+        "experience_with": "Erzähle von deiner Erfahrung mit {{requirement}}.",
+        "gap": "Die Stelle verlangt {{requirement}}. Wie würdest du damit umgehen?",
+        "tell_me_about_yourself": "Erzählen Sie etwas über sich.",
+        "why_this_role": "Warum möchten Sie als {{title}} arbeiten?",
+        "why_this_role_general": "Warum möchten Sie diese Position?",
+        "why_this_company": "Warum möchten Sie bei {{company}} arbeiten?",
+        "proud_achievement": "Auf welchen Erfolg sind Sie am stolzesten?",
+        "handled_conflict": "Erzählen Sie von einer Meinungsverschiedenheit in Ihrem Team und wie Sie damit umgegangen sind.",
+        "learned_from_mistake": "Erzählen Sie von einem Fehler und was Sie daraus gelernt haben."
+      },
+      "hints": {
+        "pick_an_example": "Wähle einen dieser Einträge und nutze Situation, Aufgabe, Handlung, Ergebnis.",
+        "gap_framing": "Sage offen, dass du damit noch keine Erfahrung hast, nenne deine ähnlichste Erfahrung und wie du es lernst.",
+        "star": "Antworte mit einem echten Beispiel aus deinem Lebenslauf: Situation, Aufgabe, Handlung, Ergebnis.",
+        "motivation": "Verbinde die Stelle mit dem, was du als Nächstes tun möchtest.",
+        "short_story": "Zwei Minuten: Wo du stehst, was du gemacht hast und warum diese Stelle dazu passt."
+      },
+      "ask": {
+        "team_and_day": "Wie sieht ein typischer Tag im Team aus?",
+        "first_months": "Wie würden erfolgreiche erste drei Monate aussehen?",
+        "biggest_challenge": "Was ist aktuell die größte Herausforderung des Teams?",
+        "next_steps": "Wie sind die nächsten Schritte im Prozess?"
+      },
+      "checklist": {
+        "reread_listing": "Lies die Anforderungen und Aufgaben in der Stellenanzeige noch einmal durch.",
+        "research_company": "Informiere dich über Produkte, Neuigkeiten und Werte des Unternehmens.",
+        "prepare_examples": "Bereite zwei bis drei Geschichten aus deinem Lebenslauf vor.",
+        "prepare_questions": "Bereite Fragen vor, die du stellen möchtest.",
+        "check_logistics": "Prüfe Uhrzeit, Ort oder Link zum Videoanruf."
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "suggestions": [
+    {
+      "item_id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c0e2e01",
+      "field": "/highlights/0",
+      "kind": "missing_metric",
+      "message_code": "add_metric",
+      "proposed": "Cut the release time of the mobile app by [X%] with automated store uploads.",
+      "rationale": "A number shows how big the result was."
+    },
+    {
+      "item_id": "0193b3a4-6f3e-7c2a-9d1e-5b8f0c0e2e01",
+      "field": "/highlights/1",
+      "kind": "missing_metric",
+      "message_code": "add_metric",
+      "proposed": "Answered 500 support tickets a month.",
+      "rationale": "Say how much you did."
+    },
+    {
+      "item_id": null,
+      "field": "/summary",
+      "kind": "vague",
+      "message_code": "be_specific",
+      "proposed": "Mobile developer who ships calm, well-tested apps.",
+      "rationale": "Say what you build and how."
+    }
+  ]
+}

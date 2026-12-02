@@ -1,0 +1,149 @@
+{
+  "nav": {
+    "title": "Alerts"
+  },
+  "title": "Job alerts",
+  "description": "Every new discovered listing that matches your alert filter lands here and on your Discord channel, once: right away, in a daily digest, or both.",
+  "loading": "Loading…",
+  "delivery": {
+    "title": "Discord delivery",
+    "configured": "Webhook configured",
+    "notConfigured": "Webhook not configured",
+    "setupIntro": "Matches wait in the queue until a Discord webhook URL is provided via the secret key below:",
+    "setupPath": "DISCORD_WEBHOOK_URL",
+    "setupAfter": "Once configured and applied in your deployment or local secrets, waiting messages are delivered automatically.",
+    "pending": "Waiting",
+    "sent": "Sent",
+    "failed": "Failed",
+    "lastAttempt": "Last attempt {{time}}: {{result}}",
+    "noAttempt": "Nothing was sent yet.",
+    "sendTest": "Send a test message",
+    "testResult": "Test message: {{result}}",
+    "sendTestDigest": "Send a test digest",
+    "testDigestResult": "Test digest: {{result}}"
+  },
+  "result": {
+    "ok": "sent",
+    "not_configured": "no webhook configured",
+    "webhook_invalid": "the configured webhook does not hold a valid URL",
+    "rate_limited": "Discord asked to wait; it will be sent later",
+    "network": "Discord could not be reached; it will be tried again",
+    "timeout": "Discord did not answer in time; it will be tried again",
+    "discord_unavailable": "Discord had a problem; it will be tried again",
+    "invalid_payload": "Discord refused the message",
+    "webhook_unauthorized": "Discord refused the webhook",
+    "webhook_not_found": "Discord does not know this webhook",
+    "discord_rejected": "Discord refused the message",
+    "unknown": "result {{code}}"
+  },
+  "filter": {
+    "title": "Alert filter",
+    "group": {
+      "match": "What matches",
+      "who": "Languages, seniority and work mode",
+      "where": "Where",
+      "discord": "Discord messages"
+    },
+    "appliesLater": "Changes apply to listings discovered after you save; listings already checked are not looked at again.",
+    "keywords": "Keywords",
+    "keywordsHelp": "Used when no specific tech stack is picked below. Edited in your search profile.",
+    "editKeywords": "Edit the search terms",
+    "kind": {
+      "role": "role",
+      "skill": "skill"
+    },
+    "termWithKind": "{{term}} ({{kind}})",
+    "noTerms": "Your search profile has no terms yet, so nothing can match unless you pick skills below.",
+    "skills": "Tech stack / skills",
+    "skillsHelp": "Only alert on listings that match these technologies (at least the minimum below). Leave empty to match any role or skill from your search profile.",
+    "skillsPlaceholder": "Pick technologies (optional)",
+    "skillsNothingFound": "No technology found",
+    "minSkillOverlap": "Minimum skills in the tech stack",
+    "minSkillOverlapHelp": "How many selected skills (or search-profile skills when none are picked above) must appear on a listing, capped at the number selected.",
+    "exclusions": "Exclusions",
+    "exclusionsHelp": "A listing whose title contains any of these never matches. Press Enter after each.",
+    "exclusionsPlaceholder": "e.g. intern",
+    "allowedLanguages": "Languages you speak",
+    "allowedLanguagesHelp": "Leave empty to allow any language. Listings requiring a language outside this list are filtered out; listings with no stated language pass.",
+    "allowedLanguagesPlaceholder": "Any language",
+    "allowedLanguagesNothingFound": "No language found",
+    "seniorities": "Seniority",
+    "senioritiesHelp": "None ticked: any seniority. Listings that do not state one always pass.",
+    "seniority": {
+      "intern": "Intern",
+      "junior": "Junior",
+      "mid": "Mid",
+      "senior": "Senior",
+      "lead": "Lead"
+    },
+    "workModes": "Work modes",
+    "workMode": {
+      "remote": "Remote",
+      "hybrid": "Hybrid",
+      "onsite": "On-site"
+    },
+    "areas": "Areas for hybrid and on-site jobs",
+    "areasHelp": "A hybrid or on-site listing matches when one of its cities lies within the radius of an area. A listing with only a country of these areas matches and is marked “location unclear”.",
+    "area": {
+      "label": "Name",
+      "city": "City",
+      "country": "Country code",
+      "radius": "Radius (km)",
+      "remove": "Remove area {{label}}",
+      "add": "Add an area",
+      "row": "Area {{number}}"
+    },
+    "noAreas": "No areas: hybrid and on-site listings never match.",
+    "remoteCountries": "Remote work from",
+    "remoteCountriesHelp": "Two-letter country codes. A remote listing matches unless it is restricted to places that exclude all of them. Press Enter after each.",
+    "discord": {
+      "mode": "How matches reach Discord",
+      "modeHelp": "The alert inbox here always gets every match, independent from your Reminders inbox.",
+      "modes": {
+        "instant": "One message per listing",
+        "digest": "One daily digest",
+        "both": "Both"
+      },
+      "modesHelp": {
+        "instant": "Each match arrives as soon as it is found.",
+        "digest": "One message a day with every listing matched since the previous digest. A day without matches sends nothing.",
+        "both": "Each match right away, and the daily digest as well."
+      },
+      "time": "Digest time",
+      "timeHelp": "Local time of day, 24-hour.",
+      "timeZone": "Time zone",
+      "timeZoneHelp": "Type to search, such as Budapest. The digest follows this zone through daylight saving changes.",
+      "noTimeZone": "No time zone with this name"
+    },
+    "save": "Save the filter",
+    "saved": "The filter was saved."
+  },
+  "inbox": {
+    "title": "Matched listings",
+    "unread": "{{formatted}} unread",
+    "markAllRead": "Mark all as read",
+    "empty": "No listing matched yet.",
+    "new": "New",
+    "matchedAt": "Matched {{time}}",
+    "loadMore": "Show more",
+    "loadingMore": "Loading more",
+    "allShown": "That is all.",
+    "remoteFrom": "Remote: {{scope}}",
+    "cityInCountry": "{{city}}, {{country}}",
+    "locationUnclear": "{{places}} (location unclear)",
+    "nearArea": "{{places}} (near {{area}})",
+    "anywhere": "anywhere",
+    "notStated": "not stated",
+    "delivery": "{{channel}}: {{state}}",
+    "channel": {
+      "discord": "Discord"
+    },
+    "state": {
+      "pending": "waiting",
+      "sent": "sent",
+      "failed": "failed",
+      "cancelled": "cancelled"
+    },
+    "stateWithReason": "{{state}} ({{reason}})"
+  }
+}

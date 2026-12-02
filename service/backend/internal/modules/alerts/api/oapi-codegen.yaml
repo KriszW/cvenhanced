@@ -1,0 +1,11 @@
+# Server types for the `alerts` tag of service/api/openapi.yaml: go generate ./...
+# Each module generates its own package from its own tag the same way (service/backend/README.md),
+# so a module's handlers depend only on its own generated types.
+package: api
+output: api.gen.go
+generate:
+  models: true
+  chi-server: true
+  strict-server: true
+output-options:
+  include-tags: [alerts]

@@ -1,0 +1,57 @@
+# Redocly CLI lint configuration for the API contract. Strict: every rule of the recommended set
+# is an error, plus the rules below. Run (from the repository root, Git Bash):
+#   docker run --rm -v "$PWD/service/api":/spec -w /spec redocly/cli:2.84.0 lint openapi.yaml
+extends:
+  - recommended-strict
+
+rules:
+  # Every operation is documented, identified and tagged with its module.
+  operation-description: error
+  operation-summary: error
+  operation-operationId: error
+  operation-operationId-unique: error
+  operation-operationId-url-safe: error
+  operation-singular-tag: error
+  operation-tag-defined: error
+  tag-description: error
+  # Errors and parameters.
+  operation-4xx-response: error
+  operation-2xx-response: error
+  operation-parameters-unique: error
+  path-parameters-defined: error
+  parameter-description: error
+  no-invalid-media-type-examples: error
+  no-invalid-parameter-examples: error
+  no-invalid-schema-examples: error
+  no-unused-components: error
+  no-ambiguous-paths: error
+  no-identical-paths: error
+  no-http-verbs-in-paths: error
+  paths-kebab-case: error
+  security-defined: error
+  # Every operation states the access it needs (see the backend's guard test).
+  rule/operation-x-permission:
+    subject:
+      type: Operation
+      property: x-permission
+    assertions:
+      defined: true
+      pattern: '^(public|signed-in|[a-z]+(\.[a-z_]+)+)$'
+    message: Every operation needs x-permission (public, signed-in or a permission name such as module.action).
+    severity: error
+  # Every /api path is versioned.
+  rule/paths-versioned:
+    subject:
+      type: Paths
+    assertions:
+      pattern: '^/api/v1/'
+    message: Every path starts with /api/v1/.
+    severity: error
+  # Wire names are snake_case.
+  rule/property-snake-case:
+    subject:
+      type: SchemaProperties
+    assertions:
+      casing: snake_case
+    message: Property names are snake_case.
+    severity: error

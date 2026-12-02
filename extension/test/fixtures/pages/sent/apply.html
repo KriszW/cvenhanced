@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Synthetic separate application page for auto-applied browser tests (A-09): reached from
+     /sent/listing-with-newsletter.html; submits to /sent/thanks.html. Fictional data (D-24). -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Application – Danube Pay Kft.</title>
+  </head>
+  <body>
+    <main>
+      <h1>Submit your application</h1>
+      <form id="separate_apply_form" action="/sent/thanks.html" method="get">
+        <div>
+          <label for="full_name">Full name</label>
+          <input id="full_name" name="full_name" type="text" required />
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required />
+        </div>
+        <div>
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" />
+        </div>
+        <div>
+          <label for="location">Location</label>
+          <input id="location" name="location" type="text" />
+        </div>
+        <div>
+          <label for="resume">Resume / CV</label>
+          <input id="resume" name="resume" type="file" accept=".pdf,.docx" />
+        </div>
+        <button type="submit" id="submit_separate">Submit application</button>
+      </form>
+    </main>
+  </body>
+</html>
